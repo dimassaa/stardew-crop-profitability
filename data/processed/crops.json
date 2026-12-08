@@ -1,0 +1,1776 @@
+[
+ {
+  "id": "sve:ancient_ferns",
+  "name": "Ancient Ferns",
+  "mod": "sve",
+  "seasons": [
+   "summer"
+  ],
+  "phases": [
+   2,
+   2,
+   2,
+   3,
+   3
+  ],
+  "regrow_days": null,
+  "seed_price": null,
+  "availability": "rare",
+  "sell_price": 145,
+  "harvest_min": 2,
+  "harvest_max": 4,
+  "harvest_max_increase_per_level": 0.03,
+  "extra_harvest_chance": 0.05,
+  "artisan_product": "juice",
+  "icon": "Ancient Fiber.png",
+  "source_url": "https://raw.githubusercontent.com/FlashShifter/StardewValleyExpanded/7481ed586043802876d047d09aeaa3a6b7834858/Stardew%20Valley%20Expanded/%5BCP%5D%20Stardew%20Valley%20Expanded/code/Items/Crops.json",
+  "source_version": "1.15.11@7481ed586043802876d047d09aeaa3a6b7834858",
+  "notes": "seed FlashShifter.StardewValleyExpandedCP_Ancient_Ferns_Seed has no gold price and no fetched shop sells it",
+  "wiki_gpd": null
+ },
+ {
+  "id": "sve:butternut_squash",
+  "name": "Butternut Squash",
+  "mod": "sve",
+  "seasons": [
+   "summer"
+  ],
+  "phases": [
+   1,
+   2,
+   3,
+   3,
+   3
+  ],
+  "regrow_days": null,
+  "seed_price": 30,
+  "availability": "shop",
+  "sell_price": 200,
+  "harvest_min": 1,
+  "harvest_max": 1,
+  "harvest_max_increase_per_level": 0.0,
+  "extra_harvest_chance": 0.0,
+  "artisan_product": "juice",
+  "icon": "Butternut Squash.png",
+  "source_url": "https://raw.githubusercontent.com/FlashShifter/StardewValleyExpanded/7481ed586043802876d047d09aeaa3a6b7834858/Stardew%20Valley%20Expanded/%5BCP%5D%20Stardew%20Valley%20Expanded/code/Items/Crops.json",
+  "source_version": "1.15.11@7481ed586043802876d047d09aeaa3a6b7834858",
+  "notes": "seed FlashShifter.StardewValleyExpandedCP_Butternut_Squash_Seed sold at shop:vanilla/Pierre for 30; mod data HarvestMinStack/HarvestMaxStack=0/0; Crop.Harvest yields one unit, stored 1/1",
+  "wiki_gpd": null
+ },
+ {
+  "id": "sve:cucumber",
+  "name": "Cucumber",
+  "mod": "sve",
+  "seasons": [
+   "spring"
+  ],
+  "phases": [
+   1,
+   2,
+   3,
+   3,
+   3
+  ],
+  "regrow_days": 2,
+  "seed_price": 75,
+  "availability": "shop",
+  "sell_price": 35,
+  "harvest_min": 2,
+  "harvest_max": 3,
+  "harvest_max_increase_per_level": 0.03,
+  "extra_harvest_chance": 0.2,
+  "artisan_product": "juice",
+  "icon": "Cucumber.png",
+  "source_url": "https://raw.githubusercontent.com/FlashShifter/StardewValleyExpanded/7481ed586043802876d047d09aeaa3a6b7834858/Stardew%20Valley%20Expanded/%5BCP%5D%20Stardew%20Valley%20Expanded/code/Items/Crops.json",
+  "source_version": "1.15.11@7481ed586043802876d047d09aeaa3a6b7834858",
+  "notes": "seed FlashShifter.StardewValleyExpandedCP_Cucumber_Seed sold at shop:vanilla/Pierre for 75",
+  "wiki_gpd": null
+ },
+ {
+  "id": "sve:fungus",
+  "name": "Fungus",
+  "mod": "sve",
+  "seasons": [
+   "fall"
+  ],
+  "phases": [
+   2,
+   2,
+   3,
+   3,
+   3
+  ],
+  "regrow_days": null,
+  "seed_price": null,
+  "availability": "rare",
+  "sell_price": 850,
+  "harvest_min": 1,
+  "harvest_max": 1,
+  "harvest_max_increase_per_level": 0.05,
+  "extra_harvest_chance": 0.0,
+  "artisan_product": "juice",
+  "icon": "Monster Mushroom.png",
+  "source_url": "https://raw.githubusercontent.com/FlashShifter/StardewValleyExpanded/7481ed586043802876d047d09aeaa3a6b7834858/Stardew%20Valley%20Expanded/%5BCP%5D%20Stardew%20Valley%20Expanded/code/Items/Crops.json",
+  "source_version": "1.15.11@7481ed586043802876d047d09aeaa3a6b7834858",
+  "notes": "seed FlashShifter.StardewValleyExpandedCP_Fungus_Seed has no gold price and no fetched shop sells it; mod data HarvestMinStack/HarvestMaxStack=0/0; Crop.Harvest yields one unit, stored 1/1",
+  "wiki_gpd": null
+ },
+ {
+  "id": "sve:gold_carrot",
+  "name": "Gold Carrot",
+  "mod": "sve",
+  "seasons": [
+   "spring",
+   "summer",
+   "fall"
+  ],
+  "phases": [
+   1,
+   1,
+   2,
+   2
+  ],
+  "regrow_days": null,
+  "seed_price": null,
+  "availability": "rare",
+  "sell_price": 1000,
+  "harvest_min": 1,
+  "harvest_max": 1,
+  "harvest_max_increase_per_level": 0.0,
+  "extra_harvest_chance": 0.0,
+  "artisan_product": "juice",
+  "icon": "Gold Carrot.png",
+  "source_url": "https://raw.githubusercontent.com/FlashShifter/StardewValleyExpanded/7481ed586043802876d047d09aeaa3a6b7834858/Stardew%20Valley%20Expanded/%5BCP%5D%20Stardew%20Valley%20Expanded/code/Items/Crops.json",
+  "source_version": "1.15.11@7481ed586043802876d047d09aeaa3a6b7834858",
+  "notes": "seed FlashShifter.StardewValleyExpandedCP_Gold_Carrot_Seed has no gold price; non-gold offers at shop:vanilla/DesertTrader (shop:vanilla/DesertTrader: (O)336); mod data HarvestMinStack/HarvestMaxStack=0/0; Crop.Harvest yields one unit, stored 1/1",
+  "wiki_gpd": null
+ },
+ {
+  "id": "sve:joja_berry",
+  "name": "Joja Berry",
+  "mod": "sve",
+  "seasons": [
+   "spring",
+   "summer",
+   "fall"
+  ],
+  "phases": [
+   5,
+   5,
+   5,
+   5,
+   5
+  ],
+  "regrow_days": 4,
+  "seed_price": 6500,
+  "availability": "shop",
+  "sell_price": 650,
+  "harvest_min": 1,
+  "harvest_max": 1,
+  "harvest_max_increase_per_level": 0.05,
+  "extra_harvest_chance": 0.15,
+  "artisan_product": "wine",
+  "icon": "Joja Berry.png",
+  "source_url": "https://raw.githubusercontent.com/FlashShifter/StardewValleyExpanded/7481ed586043802876d047d09aeaa3a6b7834858/Stardew%20Valley%20Expanded/%5BCP%5D%20Stardew%20Valley%20Expanded/code/Items/Crops.json",
+  "source_version": "1.15.11@7481ed586043802876d047d09aeaa3a6b7834858",
+  "notes": "seed FlashShifter.StardewValleyExpandedCP_Joja_Berry_Starter sold at shop:SVE/ZoeyVendor for 6500",
+  "wiki_gpd": null
+ },
+ {
+  "id": "sve:joja_veggie",
+  "name": "Joja Veggie",
+  "mod": "sve",
+  "seasons": [
+   "spring",
+   "summer",
+   "fall"
+  ],
+  "phases": [
+   2,
+   3,
+   4,
+   4
+  ],
+  "regrow_days": null,
+  "seed_price": 600,
+  "availability": "shop",
+  "sell_price": 1140,
+  "harvest_min": 1,
+  "harvest_max": 1,
+  "harvest_max_increase_per_level": 0.02,
+  "extra_harvest_chance": 0.1,
+  "artisan_product": "juice",
+  "icon": "Joja Veggie.png",
+  "source_url": "https://raw.githubusercontent.com/FlashShifter/StardewValleyExpanded/7481ed586043802876d047d09aeaa3a6b7834858/Stardew%20Valley%20Expanded/%5BCP%5D%20Stardew%20Valley%20Expanded/code/Items/Crops.json",
+  "source_version": "1.15.11@7481ed586043802876d047d09aeaa3a6b7834858",
+  "notes": "seed FlashShifter.StardewValleyExpandedCP_Joja_Veggie_Seeds sold at shop:SVE/ZoeyVendor for 600",
+  "wiki_gpd": null
+ },
+ {
+  "id": "sve:shrub",
+  "name": "Shrub",
+  "mod": "sve",
+  "seasons": [
+   "spring",
+   "summer"
+  ],
+  "phases": [
+   2,
+   2,
+   3,
+   3,
+   3
+  ],
+  "regrow_days": 4,
+  "seed_price": null,
+  "availability": "rare",
+  "sell_price": 75,
+  "harvest_min": 2,
+  "harvest_max": 4,
+  "harvest_max_increase_per_level": 0.02,
+  "extra_harvest_chance": 0.03,
+  "artisan_product": "wine",
+  "icon": "Salal Berry.png",
+  "source_url": "https://raw.githubusercontent.com/FlashShifter/StardewValleyExpanded/7481ed586043802876d047d09aeaa3a6b7834858/Stardew%20Valley%20Expanded/%5BCP%5D%20Stardew%20Valley%20Expanded/code/Items/Crops.json",
+  "source_version": "1.15.11@7481ed586043802876d047d09aeaa3a6b7834858",
+  "notes": "seed FlashShifter.StardewValleyExpandedCP_Shrub_Seed has no gold price and no fetched shop sells it",
+  "wiki_gpd": null
+ },
+ {
+  "id": "sve:slime",
+  "name": "Slime",
+  "mod": "sve",
+  "seasons": [
+   "spring"
+  ],
+  "phases": [
+   2,
+   3,
+   2,
+   3,
+   3
+  ],
+  "regrow_days": 4,
+  "seed_price": null,
+  "availability": "rare",
+  "sell_price": 65,
+  "harvest_min": 1,
+  "harvest_max": 3,
+  "harvest_max_increase_per_level": 0.03,
+  "extra_harvest_chance": 0.1,
+  "artisan_product": "wine",
+  "icon": "Slime Berry.png",
+  "source_url": "https://raw.githubusercontent.com/FlashShifter/StardewValleyExpanded/7481ed586043802876d047d09aeaa3a6b7834858/Stardew%20Valley%20Expanded/%5BCP%5D%20Stardew%20Valley%20Expanded/code/Items/Crops.json",
+  "source_version": "1.15.11@7481ed586043802876d047d09aeaa3a6b7834858",
+  "notes": "seed FlashShifter.StardewValleyExpandedCP_Slime_Seed has no gold price and no fetched shop sells it",
+  "wiki_gpd": null
+ },
+ {
+  "id": "sve:stalk",
+  "name": "Stalk",
+  "mod": "sve",
+  "seasons": [
+   "summer"
+  ],
+  "phases": [
+   3,
+   6,
+   6,
+   5,
+   5
+  ],
+  "regrow_days": null,
+  "seed_price": null,
+  "availability": "rare",
+  "sell_price": 1525,
+  "harvest_min": 1,
+  "harvest_max": 1,
+  "harvest_max_increase_per_level": 0.07,
+  "extra_harvest_chance": 0.0,
+  "artisan_product": "wine",
+  "icon": "Monster Fruit.png",
+  "source_url": "https://raw.githubusercontent.com/FlashShifter/StardewValleyExpanded/7481ed586043802876d047d09aeaa3a6b7834858/Stardew%20Valley%20Expanded/%5BCP%5D%20Stardew%20Valley%20Expanded/code/Items/Crops.json",
+  "source_version": "1.15.11@7481ed586043802876d047d09aeaa3a6b7834858",
+  "notes": "seed FlashShifter.StardewValleyExpandedCP_Stalk_Seed has no gold price and no fetched shop sells it; mod data HarvestMinStack/HarvestMaxStack=0/0; Crop.Harvest yields one unit, stored 1/1",
+  "wiki_gpd": null
+ },
+ {
+  "id": "sve:sweet_potato",
+  "name": "Sweet Potato",
+  "mod": "sve",
+  "seasons": [
+   "fall"
+  ],
+  "phases": [
+   1,
+   2,
+   3,
+   3,
+   3
+  ],
+  "regrow_days": null,
+  "seed_price": 45,
+  "availability": "shop",
+  "sell_price": 280,
+  "harvest_min": 1,
+  "harvest_max": 1,
+  "harvest_max_increase_per_level": 0.0,
+  "extra_harvest_chance": 0.0,
+  "artisan_product": "juice",
+  "icon": "Sweet Potato.png",
+  "source_url": "https://raw.githubusercontent.com/FlashShifter/StardewValleyExpanded/7481ed586043802876d047d09aeaa3a6b7834858/Stardew%20Valley%20Expanded/%5BCP%5D%20Stardew%20Valley%20Expanded/code/Items/Crops.json",
+  "source_version": "1.15.11@7481ed586043802876d047d09aeaa3a6b7834858",
+  "notes": "seed FlashShifter.StardewValleyExpandedCP_Sweet_Potato_Seed sold at shop:vanilla/Pierre for 45; mod data HarvestMinStack/HarvestMaxStack=0/0; Crop.Harvest yields one unit, stored 1/1",
+  "wiki_gpd": null
+ },
+ {
+  "id": "sve:void",
+  "name": "Void",
+  "mod": "sve",
+  "seasons": [
+   "winter"
+  ],
+  "phases": [
+   2,
+   2,
+   2,
+   2
+  ],
+  "regrow_days": null,
+  "seed_price": null,
+  "availability": "rare",
+  "sell_price": 235,
+  "harvest_min": 1,
+  "harvest_max": 1,
+  "harvest_max_increase_per_level": 0.02,
+  "extra_harvest_chance": 0.0,
+  "artisan_product": "juice",
+  "icon": "Void Root.png",
+  "source_url": "https://raw.githubusercontent.com/FlashShifter/StardewValleyExpanded/7481ed586043802876d047d09aeaa3a6b7834858/Stardew%20Valley%20Expanded/%5BCP%5D%20Stardew%20Valley%20Expanded/code/Items/Crops.json",
+  "source_version": "1.15.11@7481ed586043802876d047d09aeaa3a6b7834858",
+  "notes": "seed FlashShifter.StardewValleyExpandedCP_Void_Seed has no gold price and no fetched shop sells it; mod data HarvestMinStack/HarvestMaxStack=0/0; Crop.Harvest yields one unit, stored 1/1",
+  "wiki_gpd": null
+ },
+ {
+  "id": "vanilla:amaranth",
+  "name": "Amaranth",
+  "mod": "vanilla",
+  "seasons": [
+   "fall"
+  ],
+  "phases": [
+   1,
+   2,
+   2,
+   2
+  ],
+  "regrow_days": null,
+  "seed_price": 70,
+  "availability": "shop",
+  "sell_price": 150,
+  "harvest_min": 1,
+  "harvest_max": 1,
+  "harvest_max_increase_per_level": 0.0,
+  "extra_harvest_chance": 0.0,
+  "artisan_product": "juice",
+  "icon": "Amaranth.png",
+  "source_url": "https://stardewvalleywiki.com/Crops",
+  "source_version": "revid:193979",
+  "notes": "",
+  "wiki_gpd": [
+   11.43
+  ]
+ },
+ {
+  "id": "vanilla:ancient_fruit",
+  "name": "Ancient Fruit",
+  "mod": "vanilla",
+  "seasons": [
+   "spring",
+   "summer",
+   "fall"
+  ],
+  "phases": [
+   2,
+   7,
+   7,
+   7,
+   5
+  ],
+  "regrow_days": 7,
+  "seed_price": null,
+  "availability": "special",
+  "sell_price": 550,
+  "harvest_min": 1,
+  "harvest_max": 1,
+  "harvest_max_increase_per_level": 0.0,
+  "extra_harvest_chance": 0.0,
+  "artisan_product": "wine",
+  "icon": "Ancient Fruit.png",
+  "source_url": "https://stardewvalleywiki.com/Crops",
+  "source_version": "revid:193979",
+  "notes": "seed is crafted, no gold price",
+  "wiki_gpd": [
+   57.14
+  ]
+ },
+ {
+  "id": "vanilla:artichoke",
+  "name": "Artichoke",
+  "mod": "vanilla",
+  "seasons": [
+   "fall"
+  ],
+  "phases": [
+   2,
+   2,
+   1,
+   2,
+   1
+  ],
+  "regrow_days": null,
+  "seed_price": 30,
+  "availability": "shop",
+  "sell_price": 160,
+  "harvest_min": 1,
+  "harvest_max": 1,
+  "harvest_max_increase_per_level": 0.0,
+  "extra_harvest_chance": 0.0,
+  "artisan_product": "juice",
+  "icon": "Artichoke.png",
+  "source_url": "https://stardewvalleywiki.com/Crops",
+  "source_version": "revid:193979",
+  "notes": "",
+  "wiki_gpd": [
+   16.25
+  ]
+ },
+ {
+  "id": "vanilla:beet",
+  "name": "Beet",
+  "mod": "vanilla",
+  "seasons": [
+   "fall"
+  ],
+  "phases": [
+   1,
+   1,
+   2,
+   2
+  ],
+  "regrow_days": null,
+  "seed_price": 20,
+  "availability": "shop",
+  "sell_price": 100,
+  "harvest_min": 1,
+  "harvest_max": 1,
+  "harvest_max_increase_per_level": 0.0,
+  "extra_harvest_chance": 0.0,
+  "artisan_product": "juice",
+  "icon": "Beet.png",
+  "source_url": "https://stardewvalleywiki.com/Crops",
+  "source_version": "revid:193979",
+  "notes": "",
+  "wiki_gpd": [
+   13.33
+  ]
+ },
+ {
+  "id": "vanilla:blue_jazz",
+  "name": "Blue Jazz",
+  "mod": "vanilla",
+  "seasons": [
+   "spring"
+  ],
+  "phases": [
+   1,
+   2,
+   2,
+   2
+  ],
+  "regrow_days": null,
+  "seed_price": 30,
+  "availability": "shop",
+  "sell_price": 50,
+  "harvest_min": 1,
+  "harvest_max": 1,
+  "harvest_max_increase_per_level": 0.0,
+  "extra_harvest_chance": 0.0,
+  "artisan_product": null,
+  "icon": "Blue Jazz.png",
+  "source_url": "https://stardewvalleywiki.com/Crops",
+  "source_version": "revid:193979",
+  "notes": "",
+  "wiki_gpd": [
+   2.86
+  ]
+ },
+ {
+  "id": "vanilla:blueberry",
+  "name": "Blueberry",
+  "mod": "vanilla",
+  "seasons": [
+   "summer"
+  ],
+  "phases": [
+   1,
+   3,
+   3,
+   4,
+   2
+  ],
+  "regrow_days": 4,
+  "seed_price": 80,
+  "availability": "shop",
+  "sell_price": 50,
+  "harvest_min": 3,
+  "harvest_max": 3,
+  "harvest_max_increase_per_level": 0.0,
+  "extra_harvest_chance": 0.02,
+  "artisan_product": "wine",
+  "icon": "Blueberry.png",
+  "source_url": "https://stardewvalleywiki.com/Crops",
+  "source_version": "revid:193979",
+  "notes": "",
+  "wiki_gpd": [
+   20.8
+  ]
+ },
+ {
+  "id": "vanilla:bok_choy",
+  "name": "Bok Choy",
+  "mod": "vanilla",
+  "seasons": [
+   "fall"
+  ],
+  "phases": [
+   1,
+   1,
+   1,
+   1
+  ],
+  "regrow_days": null,
+  "seed_price": 50,
+  "availability": "shop",
+  "sell_price": 80,
+  "harvest_min": 1,
+  "harvest_max": 1,
+  "harvest_max_increase_per_level": 0.0,
+  "extra_harvest_chance": 0.0,
+  "artisan_product": "juice",
+  "icon": "Bok Choy.png",
+  "source_url": "https://stardewvalleywiki.com/Crops",
+  "source_version": "revid:193979",
+  "notes": "",
+  "wiki_gpd": [
+   7.5
+  ]
+ },
+ {
+  "id": "vanilla:broccoli",
+  "name": "Broccoli",
+  "mod": "vanilla",
+  "seasons": [
+   "fall"
+  ],
+  "phases": [
+   2,
+   2,
+   2,
+   2
+  ],
+  "regrow_days": 4,
+  "seed_price": null,
+  "availability": "rare",
+  "sell_price": 70,
+  "harvest_min": 1,
+  "harvest_max": 1,
+  "harvest_max_increase_per_level": 0.0,
+  "extra_harvest_chance": 0.0,
+  "artisan_product": "juice",
+  "icon": "Broccoli.png",
+  "source_url": "https://stardewvalleywiki.com/Crops",
+  "source_version": "revid:193979",
+  "notes": "seed source not printed on the Crops page",
+  "wiki_gpd": [
+   14.58
+  ]
+ },
+ {
+  "id": "vanilla:cactus_fruit",
+  "name": "Cactus Fruit",
+  "mod": "vanilla",
+  "seasons": [
+   "spring",
+   "summer",
+   "fall",
+   "winter"
+  ],
+  "phases": [
+   2,
+   2,
+   2,
+   3,
+   3
+  ],
+  "regrow_days": 3,
+  "seed_price": 150,
+  "availability": "shop",
+  "sell_price": 75,
+  "harvest_min": 1,
+  "harvest_max": 1,
+  "harvest_max_increase_per_level": 0.0,
+  "extra_harvest_chance": 0.0,
+  "artisan_product": null,
+  "icon": "Cactus Fruit.png",
+  "source_url": "https://stardewvalleywiki.com/Crops",
+  "source_version": "revid:193979",
+  "notes": "no '<season> crops' category; page section seasons kept; not plantable on the outdoor farm (greenhouse/Ginger Island); seasons denote year-round growth; crop page states no fruit/vegetable/flower type; artisan product left unset",
+  "wiki_gpd": [
+   11.11,
+   24.11
+  ]
+ },
+ {
+  "id": "vanilla:carrot",
+  "name": "Carrot",
+  "mod": "vanilla",
+  "seasons": [
+   "spring"
+  ],
+  "phases": [
+   1,
+   1,
+   1
+  ],
+  "regrow_days": null,
+  "seed_price": null,
+  "availability": "rare",
+  "sell_price": 35,
+  "harvest_min": 1,
+  "harvest_max": 1,
+  "harvest_max_increase_per_level": 0.0,
+  "extra_harvest_chance": 0.0,
+  "artisan_product": "juice",
+  "icon": "Carrot.png",
+  "source_url": "https://stardewvalleywiki.com/Crops",
+  "source_version": "revid:193979",
+  "notes": "seed source not printed on the Crops page",
+  "wiki_gpd": [
+   11.67
+  ]
+ },
+ {
+  "id": "vanilla:cauliflower",
+  "name": "Cauliflower",
+  "mod": "vanilla",
+  "seasons": [
+   "spring"
+  ],
+  "phases": [
+   1,
+   2,
+   4,
+   4,
+   1
+  ],
+  "regrow_days": null,
+  "seed_price": 80,
+  "availability": "shop",
+  "sell_price": 175,
+  "harvest_min": 1,
+  "harvest_max": 1,
+  "harvest_max_increase_per_level": 0.0,
+  "extra_harvest_chance": 0.0,
+  "artisan_product": "juice",
+  "icon": "Cauliflower.png",
+  "source_url": "https://stardewvalleywiki.com/Crops",
+  "source_version": "revid:193979",
+  "notes": "",
+  "wiki_gpd": [
+   7.92
+  ]
+ },
+ {
+  "id": "vanilla:coffee_bean",
+  "name": "Coffee Bean",
+  "mod": "vanilla",
+  "seasons": [
+   "spring",
+   "summer"
+  ],
+  "phases": [
+   1,
+   2,
+   2,
+   3,
+   2
+  ],
+  "regrow_days": 2,
+  "seed_price": 2500,
+  "availability": "rare",
+  "sell_price": 15,
+  "harvest_min": 4,
+  "harvest_max": 4,
+  "harvest_max_increase_per_level": 0.0,
+  "extra_harvest_chance": 0.02,
+  "artisan_product": "coffee",
+  "icon": "Coffee Bean.png",
+  "source_url": "https://stardewvalleywiki.com/Crops",
+  "source_version": "revid:193979",
+  "notes": "page prints 3 gold/day values (variants kept in order); page intro lists this crop as multi-season; section prints no season list",
+  "wiki_gpd": [
+   -20.74,
+   20.77,
+   25.56
+  ]
+ },
+ {
+  "id": "vanilla:corn",
+  "name": "Corn",
+  "mod": "vanilla",
+  "seasons": [
+   "summer",
+   "fall"
+  ],
+  "phases": [
+   2,
+   3,
+   3,
+   3,
+   3
+  ],
+  "regrow_days": 4,
+  "seed_price": 150,
+  "availability": "shop",
+  "sell_price": 50,
+  "harvest_min": 1,
+  "harvest_max": 1,
+  "harvest_max_increase_per_level": 0.0,
+  "extra_harvest_chance": 0.0,
+  "artisan_product": "juice",
+  "icon": "Corn.png",
+  "source_url": "https://stardewvalleywiki.com/Crops",
+  "source_version": "revid:193979",
+  "notes": "",
+  "wiki_gpd": [
+   1.92,
+   7.41
+  ]
+ },
+ {
+  "id": "vanilla:cranberries",
+  "name": "Cranberries",
+  "mod": "vanilla",
+  "seasons": [
+   "fall"
+  ],
+  "phases": [
+   1,
+   2,
+   1,
+   1,
+   2
+  ],
+  "regrow_days": 5,
+  "seed_price": 240,
+  "availability": "shop",
+  "sell_price": 75,
+  "harvest_min": 2,
+  "harvest_max": 2,
+  "harvest_max_increase_per_level": 0.0,
+  "extra_harvest_chance": 0.1,
+  "artisan_product": "wine",
+  "icon": "Cranberries.png",
+  "source_url": "https://stardewvalleywiki.com/Crops",
+  "source_version": "revid:193979",
+  "notes": "",
+  "wiki_gpd": [
+   18.89
+  ]
+ },
+ {
+  "id": "vanilla:eggplant",
+  "name": "Eggplant",
+  "mod": "vanilla",
+  "seasons": [
+   "fall"
+  ],
+  "phases": [
+   1,
+   1,
+   1,
+   1,
+   1
+  ],
+  "regrow_days": 5,
+  "seed_price": 20,
+  "availability": "shop",
+  "sell_price": 60,
+  "harvest_min": 1,
+  "harvest_max": 1,
+  "harvest_max_increase_per_level": 0.0,
+  "extra_harvest_chance": 0.002,
+  "artisan_product": "juice",
+  "icon": "Eggplant.png",
+  "source_url": "https://stardewvalleywiki.com/Crops",
+  "source_version": "revid:193979",
+  "notes": "",
+  "wiki_gpd": [
+   11.2
+  ]
+ },
+ {
+  "id": "vanilla:fairy_rose",
+  "name": "Fairy Rose",
+  "mod": "vanilla",
+  "seasons": [
+   "fall"
+  ],
+  "phases": [
+   1,
+   4,
+   4,
+   3
+  ],
+  "regrow_days": null,
+  "seed_price": 200,
+  "availability": "shop",
+  "sell_price": 290,
+  "harvest_min": 1,
+  "harvest_max": 1,
+  "harvest_max_increase_per_level": 0.0,
+  "extra_harvest_chance": 0.0,
+  "artisan_product": null,
+  "icon": "Fairy Rose.png",
+  "source_url": "https://stardewvalleywiki.com/Crops",
+  "source_version": "revid:193979",
+  "notes": "",
+  "wiki_gpd": [
+   7.5
+  ]
+ },
+ {
+  "id": "vanilla:fiber",
+  "name": "Fiber",
+  "mod": "vanilla",
+  "seasons": [
+   "spring",
+   "summer",
+   "fall",
+   "winter"
+  ],
+  "phases": [
+   1,
+   2,
+   2,
+   2
+  ],
+  "regrow_days": null,
+  "seed_price": null,
+  "availability": "special",
+  "sell_price": 1,
+  "harvest_min": 4,
+  "harvest_max": 7,
+  "harvest_max_increase_per_level": 0.0,
+  "extra_harvest_chance": 0.01,
+  "artisan_product": null,
+  "icon": "Fiber.png",
+  "source_url": "https://stardewvalleywiki.com/Crops",
+  "source_version": "revid:193979",
+  "notes": "flat sell price, no quality tiers; seed is crafted, no gold price; no '<season> crops' category; page section seasons kept; crop page states no fruit/vegetable/flower type; artisan product left unset",
+  "wiki_gpd": null
+ },
+ {
+  "id": "vanilla:garlic",
+  "name": "Garlic",
+  "mod": "vanilla",
+  "seasons": [
+   "spring"
+  ],
+  "phases": [
+   1,
+   1,
+   1,
+   1
+  ],
+  "regrow_days": null,
+  "seed_price": 40,
+  "availability": "shop",
+  "sell_price": 60,
+  "harvest_min": 1,
+  "harvest_max": 1,
+  "harvest_max_increase_per_level": 0.0,
+  "extra_harvest_chance": 0.0,
+  "artisan_product": "juice",
+  "icon": "Garlic.png",
+  "source_url": "https://stardewvalleywiki.com/Crops",
+  "source_version": "revid:193979",
+  "notes": "",
+  "wiki_gpd": [
+   5.0
+  ]
+ },
+ {
+  "id": "vanilla:grape",
+  "name": "Grape",
+  "mod": "vanilla",
+  "seasons": [
+   "fall"
+  ],
+  "phases": [
+   1,
+   1,
+   2,
+   3,
+   3
+  ],
+  "regrow_days": 3,
+  "seed_price": 60,
+  "availability": "shop",
+  "sell_price": 80,
+  "harvest_min": 1,
+  "harvest_max": 1,
+  "harvest_max_increase_per_level": 0.0,
+  "extra_harvest_chance": 0.0,
+  "artisan_product": "wine",
+  "icon": "Grape.png",
+  "source_url": "https://stardewvalleywiki.com/Crops",
+  "source_version": "revid:193979",
+  "notes": "",
+  "wiki_gpd": [
+   16.8
+  ]
+ },
+ {
+  "id": "vanilla:green_bean",
+  "name": "Green Bean",
+  "mod": "vanilla",
+  "seasons": [
+   "spring"
+  ],
+  "phases": [
+   1,
+   1,
+   1,
+   3,
+   4
+  ],
+  "regrow_days": 3,
+  "seed_price": 60,
+  "availability": "shop",
+  "sell_price": 40,
+  "harvest_min": 1,
+  "harvest_max": 1,
+  "harvest_max_increase_per_level": 0.0,
+  "extra_harvest_chance": 0.0,
+  "artisan_product": "juice",
+  "icon": "Green Bean.png",
+  "source_url": "https://stardewvalleywiki.com/Crops",
+  "source_version": "revid:193979",
+  "notes": "",
+  "wiki_gpd": [
+   7.2
+  ]
+ },
+ {
+  "id": "vanilla:hops",
+  "name": "Hops",
+  "mod": "vanilla",
+  "seasons": [
+   "summer"
+  ],
+  "phases": [
+   1,
+   1,
+   2,
+   3,
+   4
+  ],
+  "regrow_days": 1,
+  "seed_price": 60,
+  "availability": "shop",
+  "sell_price": 25,
+  "harvest_min": 1,
+  "harvest_max": 1,
+  "harvest_max_increase_per_level": 0.0,
+  "extra_harvest_chance": 0.0,
+  "artisan_product": "ale",
+  "icon": "Hops.png",
+  "source_url": "https://stardewvalleywiki.com/Crops",
+  "source_version": "revid:193979",
+  "notes": "",
+  "wiki_gpd": [
+   13.52
+  ]
+ },
+ {
+  "id": "vanilla:hot_pepper",
+  "name": "Hot Pepper",
+  "mod": "vanilla",
+  "seasons": [
+   "summer"
+  ],
+  "phases": [
+   1,
+   1,
+   1,
+   1,
+   1
+  ],
+  "regrow_days": 3,
+  "seed_price": 40,
+  "availability": "shop",
+  "sell_price": 40,
+  "harvest_min": 1,
+  "harvest_max": 1,
+  "harvest_max_increase_per_level": 0.0,
+  "extra_harvest_chance": 0.03,
+  "artisan_product": "wine",
+  "icon": "Hot Pepper.png",
+  "source_url": "https://stardewvalleywiki.com/Crops",
+  "source_version": "revid:193979",
+  "notes": "",
+  "wiki_gpd": [
+   10.77
+  ]
+ },
+ {
+  "id": "vanilla:kale",
+  "name": "Kale",
+  "mod": "vanilla",
+  "seasons": [
+   "spring"
+  ],
+  "phases": [
+   1,
+   2,
+   2,
+   1
+  ],
+  "regrow_days": null,
+  "seed_price": 70,
+  "availability": "shop",
+  "sell_price": 110,
+  "harvest_min": 1,
+  "harvest_max": 1,
+  "harvest_max_increase_per_level": 0.0,
+  "extra_harvest_chance": 0.0,
+  "artisan_product": "juice",
+  "icon": "Kale.png",
+  "source_url": "https://stardewvalleywiki.com/Crops",
+  "source_version": "revid:193979",
+  "notes": "",
+  "wiki_gpd": [
+   6.67
+  ]
+ },
+ {
+  "id": "vanilla:melon",
+  "name": "Melon",
+  "mod": "vanilla",
+  "seasons": [
+   "summer"
+  ],
+  "phases": [
+   1,
+   2,
+   3,
+   3,
+   3
+  ],
+  "regrow_days": null,
+  "seed_price": 80,
+  "availability": "shop",
+  "sell_price": 250,
+  "harvest_min": 1,
+  "harvest_max": 1,
+  "harvest_max_increase_per_level": 0.0,
+  "extra_harvest_chance": 0.0,
+  "artisan_product": "wine",
+  "icon": "Melon.png",
+  "source_url": "https://stardewvalleywiki.com/Crops",
+  "source_version": "revid:193979",
+  "notes": "",
+  "wiki_gpd": [
+   14.17
+  ]
+ },
+ {
+  "id": "vanilla:parsnip",
+  "name": "Parsnip",
+  "mod": "vanilla",
+  "seasons": [
+   "spring"
+  ],
+  "phases": [
+   1,
+   1,
+   1,
+   1
+  ],
+  "regrow_days": null,
+  "seed_price": 20,
+  "availability": "shop",
+  "sell_price": 35,
+  "harvest_min": 1,
+  "harvest_max": 1,
+  "harvest_max_increase_per_level": 0.0,
+  "extra_harvest_chance": 0.0,
+  "artisan_product": "juice",
+  "icon": "Parsnip.png",
+  "source_url": "https://stardewvalleywiki.com/Crops",
+  "source_version": "revid:193979",
+  "notes": "",
+  "wiki_gpd": [
+   3.75
+  ]
+ },
+ {
+  "id": "vanilla:pineapple",
+  "name": "Pineapple",
+  "mod": "vanilla",
+  "seasons": [
+   "summer"
+  ],
+  "phases": [
+   1,
+   3,
+   3,
+   4,
+   3
+  ],
+  "regrow_days": 7,
+  "seed_price": null,
+  "availability": "rare",
+  "sell_price": 300,
+  "harvest_min": 1,
+  "harvest_max": 1,
+  "harvest_max_increase_per_level": 0.0,
+  "extra_harvest_chance": 0.0,
+  "artisan_product": "wine",
+  "icon": "Pineapple.png",
+  "source_url": "https://stardewvalleywiki.com/Crops",
+  "source_version": "revid:193979",
+  "notes": "Island Trader barter: Magma Cap x1; no gold price; no '<season> crops' category; page section seasons kept",
+  "wiki_gpd": [
+   28.57
+  ]
+ },
+ {
+  "id": "vanilla:poppy",
+  "name": "Poppy",
+  "mod": "vanilla",
+  "seasons": [
+   "summer"
+  ],
+  "phases": [
+   1,
+   2,
+   2,
+   2
+  ],
+  "regrow_days": null,
+  "seed_price": 100,
+  "availability": "shop",
+  "sell_price": 140,
+  "harvest_min": 1,
+  "harvest_max": 1,
+  "harvest_max_increase_per_level": 0.0,
+  "extra_harvest_chance": 0.0,
+  "artisan_product": null,
+  "icon": "Poppy.png",
+  "source_url": "https://stardewvalleywiki.com/Crops",
+  "source_version": "revid:193979",
+  "notes": "",
+  "wiki_gpd": [
+   5.71
+  ]
+ },
+ {
+  "id": "vanilla:potato",
+  "name": "Potato",
+  "mod": "vanilla",
+  "seasons": [
+   "spring"
+  ],
+  "phases": [
+   1,
+   1,
+   1,
+   2,
+   1
+  ],
+  "regrow_days": null,
+  "seed_price": 50,
+  "availability": "shop",
+  "sell_price": 80,
+  "harvest_min": 1,
+  "harvest_max": 1,
+  "harvest_max_increase_per_level": 0.0,
+  "extra_harvest_chance": 0.2,
+  "artisan_product": "juice",
+  "icon": "Potato.png",
+  "source_url": "https://stardewvalleywiki.com/Crops",
+  "source_version": "revid:193979",
+  "notes": "",
+  "wiki_gpd": [
+   5.0,
+   8.33
+  ]
+ },
+ {
+  "id": "vanilla:powdermelon",
+  "name": "Powdermelon",
+  "mod": "vanilla",
+  "seasons": [
+   "winter"
+  ],
+  "phases": [
+   1,
+   2,
+   1,
+   2,
+   1
+  ],
+  "regrow_days": null,
+  "seed_price": null,
+  "availability": "rare",
+  "sell_price": 60,
+  "harvest_min": 1,
+  "harvest_max": 1,
+  "harvest_max_increase_per_level": 0.0,
+  "extra_harvest_chance": 0.0,
+  "artisan_product": "wine",
+  "icon": "Powdermelon.png",
+  "source_url": "https://stardewvalleywiki.com/Crops",
+  "source_version": "revid:193979",
+  "notes": "seed source not printed on the Crops page; no '<season> crops' category; page section seasons kept",
+  "wiki_gpd": [
+   8.57
+  ]
+ },
+ {
+  "id": "vanilla:pumpkin",
+  "name": "Pumpkin",
+  "mod": "vanilla",
+  "seasons": [
+   "fall"
+  ],
+  "phases": [
+   1,
+   2,
+   3,
+   4,
+   3
+  ],
+  "regrow_days": null,
+  "seed_price": 100,
+  "availability": "shop",
+  "sell_price": 320,
+  "harvest_min": 1,
+  "harvest_max": 1,
+  "harvest_max_increase_per_level": 0.0,
+  "extra_harvest_chance": 0.0,
+  "artisan_product": "juice",
+  "icon": "Pumpkin.png",
+  "source_url": "https://stardewvalleywiki.com/Crops",
+  "source_version": "revid:193979",
+  "notes": "",
+  "wiki_gpd": [
+   16.92
+  ]
+ },
+ {
+  "id": "vanilla:radish",
+  "name": "Radish",
+  "mod": "vanilla",
+  "seasons": [
+   "summer"
+  ],
+  "phases": [
+   2,
+   1,
+   2,
+   1
+  ],
+  "regrow_days": null,
+  "seed_price": 40,
+  "availability": "shop",
+  "sell_price": 90,
+  "harvest_min": 1,
+  "harvest_max": 1,
+  "harvest_max_increase_per_level": 0.0,
+  "extra_harvest_chance": 0.0,
+  "artisan_product": "juice",
+  "icon": "Radish.png",
+  "source_url": "https://stardewvalleywiki.com/Crops",
+  "source_version": "revid:193979",
+  "notes": "",
+  "wiki_gpd": [
+   8.33
+  ]
+ },
+ {
+  "id": "vanilla:red_cabbage",
+  "name": "Red Cabbage",
+  "mod": "vanilla",
+  "seasons": [
+   "summer"
+  ],
+  "phases": [
+   2,
+   1,
+   2,
+   2,
+   2
+  ],
+  "regrow_days": null,
+  "seed_price": 100,
+  "availability": "shop",
+  "sell_price": 260,
+  "harvest_min": 1,
+  "harvest_max": 1,
+  "harvest_max_increase_per_level": 0.0,
+  "extra_harvest_chance": 0.0,
+  "artisan_product": "juice",
+  "icon": "Red Cabbage.png",
+  "source_url": "https://stardewvalleywiki.com/Crops",
+  "source_version": "revid:193979",
+  "notes": "",
+  "wiki_gpd": [
+   17.78
+  ]
+ },
+ {
+  "id": "vanilla:rhubarb",
+  "name": "Rhubarb",
+  "mod": "vanilla",
+  "seasons": [
+   "spring"
+  ],
+  "phases": [
+   2,
+   2,
+   2,
+   3,
+   4
+  ],
+  "regrow_days": null,
+  "seed_price": 100,
+  "availability": "shop",
+  "sell_price": 220,
+  "harvest_min": 1,
+  "harvest_max": 1,
+  "harvest_max_increase_per_level": 0.0,
+  "extra_harvest_chance": 0.0,
+  "artisan_product": "wine",
+  "icon": "Rhubarb.png",
+  "source_url": "https://stardewvalleywiki.com/Crops",
+  "source_version": "revid:193979",
+  "notes": "",
+  "wiki_gpd": [
+   9.23
+  ]
+ },
+ {
+  "id": "vanilla:starfruit",
+  "name": "Starfruit",
+  "mod": "vanilla",
+  "seasons": [
+   "summer"
+  ],
+  "phases": [
+   2,
+   3,
+   2,
+   3,
+   3
+  ],
+  "regrow_days": null,
+  "seed_price": 400,
+  "availability": "shop",
+  "sell_price": 750,
+  "harvest_min": 1,
+  "harvest_max": 1,
+  "harvest_max_increase_per_level": 0.0,
+  "extra_harvest_chance": 0.0,
+  "artisan_product": "wine",
+  "icon": "Starfruit.png",
+  "source_url": "https://stardewvalleywiki.com/Crops",
+  "source_version": "revid:193979",
+  "notes": "",
+  "wiki_gpd": [
+   26.92
+  ]
+ },
+ {
+  "id": "vanilla:strawberry",
+  "name": "Strawberry",
+  "mod": "vanilla",
+  "seasons": [
+   "spring"
+  ],
+  "phases": [
+   1,
+   1,
+   2,
+   2,
+   2
+  ],
+  "regrow_days": 4,
+  "seed_price": 100,
+  "availability": "festival",
+  "sell_price": 120,
+  "harvest_min": 1,
+  "harvest_max": 1,
+  "harvest_max_increase_per_level": 0.0,
+  "extra_harvest_chance": 0.02,
+  "artisan_product": "wine",
+  "icon": "Strawberry.png",
+  "source_url": "https://stardewvalleywiki.com/Crops",
+  "source_version": "revid:193979",
+  "notes": "",
+  "wiki_gpd": [
+   20.83,
+   11.67
+  ]
+ },
+ {
+  "id": "vanilla:summer_spangle",
+  "name": "Summer Spangle",
+  "mod": "vanilla",
+  "seasons": [
+   "summer"
+  ],
+  "phases": [
+   1,
+   2,
+   3,
+   2
+  ],
+  "regrow_days": null,
+  "seed_price": 50,
+  "availability": "shop",
+  "sell_price": 90,
+  "harvest_min": 1,
+  "harvest_max": 1,
+  "harvest_max_increase_per_level": 0.0,
+  "extra_harvest_chance": 0.0,
+  "artisan_product": null,
+  "icon": "Summer Spangle.png",
+  "source_url": "https://stardewvalleywiki.com/Crops",
+  "source_version": "revid:193979",
+  "notes": "",
+  "wiki_gpd": [
+   5.0
+  ]
+ },
+ {
+  "id": "vanilla:summer_squash",
+  "name": "Summer Squash",
+  "mod": "vanilla",
+  "seasons": [
+   "summer"
+  ],
+  "phases": [
+   1,
+   1,
+   1,
+   2,
+   1
+  ],
+  "regrow_days": 3,
+  "seed_price": null,
+  "availability": "rare",
+  "sell_price": 45,
+  "harvest_min": 1,
+  "harvest_max": 1,
+  "harvest_max_increase_per_level": 0.0,
+  "extra_harvest_chance": 0.0,
+  "artisan_product": "juice",
+  "icon": "Summer Squash.png",
+  "source_url": "https://stardewvalleywiki.com/Crops",
+  "source_version": "revid:193979",
+  "notes": "seed source not printed on the Crops page",
+  "wiki_gpd": [
+   13.33
+  ]
+ },
+ {
+  "id": "vanilla:sunflower",
+  "name": "Sunflower",
+  "mod": "vanilla",
+  "seasons": [
+   "summer",
+   "fall"
+  ],
+  "phases": [
+   1,
+   2,
+   3,
+   2
+  ],
+  "regrow_days": null,
+  "seed_price": 200,
+  "availability": "shop",
+  "sell_price": 80,
+  "harvest_min": 1,
+  "harvest_max": 1,
+  "harvest_max_increase_per_level": 0.0,
+  "extra_harvest_chance": 0.0,
+  "artisan_product": null,
+  "icon": "Sunflower.png",
+  "source_url": "https://stardewvalleywiki.com/Crops",
+  "source_version": "revid:193979",
+  "notes": "",
+  "wiki_gpd": [
+   -15.0,
+   -5.63
+  ]
+ },
+ {
+  "id": "vanilla:sweet_gem_berry",
+  "name": "Sweet Gem Berry",
+  "mod": "vanilla",
+  "seasons": [
+   "fall"
+  ],
+  "phases": [
+   2,
+   4,
+   6,
+   6,
+   6
+  ],
+  "regrow_days": null,
+  "seed_price": 1000,
+  "availability": "rare",
+  "sell_price": 3000,
+  "harvest_min": 1,
+  "harvest_max": 1,
+  "harvest_max_increase_per_level": 0.0,
+  "extra_harvest_chance": 0.0,
+  "artisan_product": null,
+  "icon": "Sweet Gem Berry.png",
+  "source_url": "https://stardewvalleywiki.com/Crops",
+  "source_version": "revid:193979",
+  "notes": "crop page states no fruit/vegetable/flower type; artisan product left unset",
+  "wiki_gpd": [
+   83.33
+  ]
+ },
+ {
+  "id": "vanilla:taro_root",
+  "name": "Taro Root",
+  "mod": "vanilla",
+  "seasons": [
+   "summer"
+  ],
+  "phases": [
+   1,
+   2,
+   3,
+   4
+  ],
+  "regrow_days": null,
+  "seed_price": null,
+  "availability": "rare",
+  "sell_price": 100,
+  "harvest_min": 1,
+  "harvest_max": 1,
+  "harvest_max_increase_per_level": 0.0,
+  "extra_harvest_chance": 0.0,
+  "artisan_product": "juice",
+  "icon": "Taro Root.png",
+  "source_url": "https://stardewvalleywiki.com/Crops",
+  "source_version": "revid:193979",
+  "notes": "Island Trader barter: Bone Fragment x2; no gold price; no '<season> crops' category; page section seasons kept",
+  "wiki_gpd": [
+   10.0,
+   14.29
+  ]
+ },
+ {
+  "id": "vanilla:tea_leaves",
+  "name": "Tea Leaves",
+  "mod": "vanilla",
+  "seasons": [
+   "spring",
+   "summer",
+   "fall",
+   "winter"
+  ],
+  "phases": [
+   10,
+   10
+  ],
+  "regrow_days": 1,
+  "seed_price": null,
+  "availability": "special",
+  "sell_price": 50,
+  "harvest_min": 1,
+  "harvest_max": 1,
+  "harvest_max_increase_per_level": 0.0,
+  "extra_harvest_chance": 0.0,
+  "artisan_product": "tea",
+  "icon": "Tea Leaves.png",
+  "source_url": "https://stardewvalleywiki.com/Crops",
+  "source_version": "revid:193979",
+  "notes": "seed is crafted, no gold price; no '<season> crops' category; page section seasons kept",
+  "wiki_gpd": null
+ },
+ {
+  "id": "vanilla:tomato",
+  "name": "Tomato",
+  "mod": "vanilla",
+  "seasons": [
+   "summer"
+  ],
+  "phases": [
+   2,
+   2,
+   2,
+   2,
+   3
+  ],
+  "regrow_days": 4,
+  "seed_price": 50,
+  "availability": "shop",
+  "sell_price": 60,
+  "harvest_min": 1,
+  "harvest_max": 1,
+  "harvest_max_increase_per_level": 0.0,
+  "extra_harvest_chance": 0.05,
+  "artisan_product": "juice",
+  "icon": "Tomato.png",
+  "source_url": "https://stardewvalleywiki.com/Crops",
+  "source_version": "revid:193979",
+  "notes": "",
+  "wiki_gpd": [
+   9.26
+  ]
+ },
+ {
+  "id": "vanilla:tulip",
+  "name": "Tulip",
+  "mod": "vanilla",
+  "seasons": [
+   "spring"
+  ],
+  "phases": [
+   1,
+   1,
+   2,
+   2
+  ],
+  "regrow_days": null,
+  "seed_price": 20,
+  "availability": "shop",
+  "sell_price": 30,
+  "harvest_min": 1,
+  "harvest_max": 1,
+  "harvest_max_increase_per_level": 0.0,
+  "extra_harvest_chance": 0.0,
+  "artisan_product": null,
+  "icon": "Tulip.png",
+  "source_url": "https://stardewvalleywiki.com/Crops",
+  "source_version": "revid:193979",
+  "notes": "",
+  "wiki_gpd": [
+   1.67
+  ]
+ },
+ {
+  "id": "vanilla:unmilled_rice",
+  "name": "Unmilled Rice",
+  "mod": "vanilla",
+  "seasons": [
+   "spring"
+  ],
+  "phases": [
+   1,
+   2,
+   2,
+   3
+  ],
+  "regrow_days": null,
+  "seed_price": 40,
+  "availability": "shop",
+  "sell_price": 30,
+  "harvest_min": 1,
+  "harvest_max": 1,
+  "harvest_max_increase_per_level": 0.0,
+  "extra_harvest_chance": 0.1,
+  "artisan_product": "juice",
+  "icon": "Unmilled Rice.png",
+  "source_url": "https://stardewvalleywiki.com/Crops",
+  "source_version": "revid:193979",
+  "notes": "",
+  "wiki_gpd": [
+   -1.25,
+   -1.67
+  ]
+ },
+ {
+  "id": "vanilla:wheat",
+  "name": "Wheat",
+  "mod": "vanilla",
+  "seasons": [
+   "summer",
+   "fall"
+  ],
+  "phases": [
+   1,
+   1,
+   1,
+   1
+  ],
+  "regrow_days": null,
+  "seed_price": 10,
+  "availability": "shop",
+  "sell_price": 25,
+  "harvest_min": 1,
+  "harvest_max": 1,
+  "harvest_max_increase_per_level": 0.0,
+  "extra_harvest_chance": 0.0,
+  "artisan_product": "beer",
+  "icon": "Wheat.png",
+  "source_url": "https://stardewvalleywiki.com/Crops",
+  "source_version": "revid:193979",
+  "notes": "",
+  "wiki_gpd": [
+   3.75
+  ]
+ },
+ {
+  "id": "vanilla:yam",
+  "name": "Yam",
+  "mod": "vanilla",
+  "seasons": [
+   "fall"
+  ],
+  "phases": [
+   1,
+   3,
+   3,
+   3
+  ],
+  "regrow_days": null,
+  "seed_price": 60,
+  "availability": "shop",
+  "sell_price": 160,
+  "harvest_min": 1,
+  "harvest_max": 1,
+  "harvest_max_increase_per_level": 0.0,
+  "extra_harvest_chance": 0.0,
+  "artisan_product": "juice",
+  "icon": "Yam.png",
+  "source_url": "https://stardewvalleywiki.com/Crops",
+  "source_version": "revid:193979",
+  "notes": "",
+  "wiki_gpd": [
+   10.0
+  ]
+ }
+]
