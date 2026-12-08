@@ -294,7 +294,7 @@ git commit -m "feat: add vanilla crop types and season variants"
 - Produce price from `Data/Objects` `Price` (fallback: `Name` lookup in the parse result; if unresolved, `sell_price = 0` is forbidden — raise and list the item id).
 - Categories from the object `Category`/`Type`: fruit → `wine`, vegetable → `juice`; explicit overrides by item name for wheat (`beer`), hops (`ale`), coffee bean (`coffee`), tea leaves (`tea`); flowers/no-category → `None`.
 - `phases = tuple(DaysInPhase)`; `regrow_days = RegrowDays if > 0 else None`; `harvest_min = HarvestMinStack`, `harvest_max = HarvestMaxStack`, `harvest_max_increase_per_level = HarvestMaxIncreasePerFarmingLevel`, `extra_harvest_chance = ExtraHarvestChance`.
-- Crops with `HarvestMaxStack == 0` (Fungus, Void Root in 1.15.11) are kept in the dataset with `notes = "zero-yield in mod data; unmodelled"` and excluded from rankings, never dropped silently.
+- `HarvestMinStack/HarvestMaxStack = 0` appears for six SVE crops, but `Crop.Harvest` keeps the count at 1 unless a stack exceeds 1: store effective `(1, 1)` and put `raw stacks 0/0` in `notes`. Never store 0 units.
 
 - [ ] **Step 1: Write failing tests**
 
@@ -313,7 +313,8 @@ def test_exact_crop_set():
     crops = parse_sve_crops(RAW)
     assert len(crops) == 12
     assert {c.id for c in crops} == SVE_IDS  # pinned from code/Items/Crops.json
-    assert {c.id for c in crops if c.harvest_max == 0} == {"sve:fungus", "sve:void"}
+    assert min(c.harvest_min for c in crops) >= 1
+    assert sum("raw stacks 0/0" in c.notes for c in crops) == 6
 
 def test_scale_and_prices():
     crops = parse_sve_crops(RAW)
@@ -365,7 +366,7 @@ git commit -m "feat: parse Stardew Valley Expanded crops from mod data"
 - `write_dataset(crops, out_dir: Path) -> None` — JSON list of dataclass dicts + CSV with the same columns, stable order.
 - `check_schema(crops) -> list[str]` — returns human-readable issues; empty means OK.
 
-Schema checks: unique `id`, unique `(mod, name)`, `seasons ⊆ {spring,summer,fall,winter}`, `phases` non-empty positive integers, `sell_price > 0`, `seed_price is None or > 0`, `0 <= harvest_min <= harvest_max`, `extra_harvest_chance ∈ [0,1)`, `availability ∈ {shop,festival,rare,special}`, every `artisan_product` in the allowed set, provenance non-empty. A crop with `harvest_max == 0` is allowed only when its notes say `zero-yield`. Vanilla ≥ 30 rows, SVE exactly 12 rows.
+Schema checks: unique `id`, unique `(mod, name)`, `seasons ⊆ {spring,summer,fall,winter}`, `phases` non-empty positive integers, `sell_price > 0`, `seed_price is None or > 0`, `1 <= harvest_min <= harvest_max`, `extra_harvest_chance ∈ [0,1)`, `availability ∈ {shop,festival,rare,special}`, every `artisan_product` in the allowed set, provenance non-empty. Vanilla ≥ 30 rows, SVE exactly 12 rows.
 
 - [ ] **Step 1: Write failing tests**
 
@@ -386,7 +387,7 @@ def test_real_dataset_has_both_mods():
 
 Run: `.venv/bin/pytest tests/test_build_dataset.py -q` → PASS.
 Run: `.venv/bin/python -m scripts.build_dataset`
-Expected: `data/processed/crops.json` with ≥45 rows (≥30 vanilla + 12 SVE); `crops.csv` header identical to JSON keys; spot-check Potato and Ancient Ferns; the two zero-yield SVE rows are present with the flag.
+Expected: `data/processed/crops.json` with ≥45 rows (≥30 vanilla + 12 SVE); `crops.csv` header identical to JSON keys; spot-check Potato and Ancient Ferns; the six SVE `raw stacks 0/0` notes are present.
 
 - [ ] **Step 5: Commit**
 
@@ -538,8 +539,8 @@ git commit -m "feat: add profitability model with exact 1.6 crop mechanics"
 Checks:
 1. Schema (reuse `check_schema`).
 2. For every vanilla crop with `wiki_gpd` and a known seed price: run `simulate_cycle` for each start season at Farming 0, with and without extra produce, then require *every* printed value to match at least one computed value within 0.11; record which variant matched. Crops with `seed_price is None` are skipped and listed as `not_validated:no_seed_price` (their printed value assumes free seeds).
-3. SVE rows: 5 net-ranked; 7 with `seed_price is None` flagged `seed_unknown` and ranked by gross only; never treated as zero; the 2 zero-yield rows are unmodelled.
-4. Coverage: ≥30 vanilla rows with a printed gold/day value were checked; exactly 12 SVE rows present, with the 7 seed-price gaps and 2 zero-yield rows flagged rather than failed.
+3. SVE rows: 5 net-ranked; 7 with `seed_price is None` flagged `seed_unknown` and ranked by gross only; never treated as zero.
+4. Coverage: ≥30 vanilla rows with a printed gold/day value were checked; exactly 12 SVE rows present, with the 7 seed-price gaps flagged rather than failed.
 5. Provenance present on every row.
 
 - [ ] **Step 1: Write failing tests**
@@ -734,7 +735,7 @@ git commit -m "feat: build offline crop profitability dashboard"
 
 **Interfaces:**
 - `export_charts(summary, data_pack, out_dir)` — matplotlib, 2× DPI, palette from `styles.css` tokens, no chartjunk, direct labels.
-- README sections: what this answers, top-5 per season (raw) and top-5 processed, methodology in five bullets, assumptions, data sources and versions, validation result, SVE coverage (12 crops: 5 net-ranked, 7 gross-only, 2 zero-yield, 1 winter), how to reproduce (`venv`, `python -m scripts.fetch`, build, validate, export, open dashboard), out of scope, icon provenance.
+- README sections: what this answers, top-5 per season (raw) and top-5 processed, methodology in five bullets, assumptions, data sources and versions, validation result, SVE coverage (12 crops: 5 net-ranked, 7 gross-only, 1 winter), how to reproduce (`venv`, `python -m scripts.fetch`, build, validate, export, open dashboard), out of scope, icon provenance.
 - `AGENTS.md`: durable rules — every number traceable; SVE wiki blocked, use the repo; primary metric definition; tests offline; dashboard offline; palette tokens; commit format.
 
 - [ ] **Step 1: Write a failing test for chart output**

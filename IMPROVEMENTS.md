@@ -32,7 +32,7 @@ Ledger rule: decisions are recorded when made; risks are never deleted, only res
 - **R9 — Assets licensing.** Icons are game/mod assets used for a private research artifact; README notes provenance and non-commercial use.
 - **R10 — Machine throughput assumption.** Processed per-tile numbers assume unlimited kegs/jars; real farms are machine-bound. Mitigation: separate machine ROI table and a visible assumption note.
 - **R11 — SVE files are JSON5.** `content.json`, `Objects.json`, and shop files carry a UTF-8 BOM and `//` comments; plain `json.load` fails. Mitigation: comment-aware loader with string-safe stripping, tested.
-- **R12 — SVE zero-yield crops.** Fungus and Void Seed define `HarvestMinStack/MaxStack = 0`; they are kept for completeness, marked unmodelled, and excluded from rankings.
+- **R12 — SVE `0/0` stacks (resolved).** Six SVE crops define `HarvestMinStack/MaxStack = 0`. `Crop.harvest` keeps the count at 1 unless a stack exceeds 1, so the parser normalises to `(1,1)` and records the raw values in notes. No zero-yield rows exist.
 
 ## Deferred
 

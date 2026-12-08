@@ -21,7 +21,7 @@ Determine which Stardew Valley crops are most profitable to plant, with numbers 
 - **Lifetime:** one-off study; data pinned to game/mod versions.
 - **Quality bar:** every number traceable to a source row; all model code tested; validation failures block release.
 - **Security/privacy:** no backend, no user data, no external requests at runtime.
-- **Scale:** ~40 vanilla crops + 12 SVE crops. Of the SVE set, 5 have a gold seed price and are net-ranked; 7 have no gold seed price (barter, drops, festivals) and are gross-ranked with a visible `seed cost unknown` flag; 2 of those are zero-yield in the mod data and listed as unmodelled; 1 is winter-only and listed as out-of-window. Dataset under 2 MB; dashboard loads instantly.
+- **Scale:** ~40 vanilla crops + 12 SVE crops. Of the SVE set, 5 have a gold seed price and are net-ranked; 7 have no gold seed price (barter, drops, festivals) and are gross-ranked with a visible `seed cost unknown` flag; 1 is winter-only and listed as out-of-window. `HarvestMinStack/MaxStack = 0` in the mod data means one unit, not zero (game code), and is normalised to 1. Dataset under 2 MB; dashboard loads instantly.
 - **Out of scope:** greenhouse, Ginger Island, winter-only crops (standard farm outdoor; SVE Shadow Crop is listed as out-of-window), RNG variance, Seed Maker, other mods, labor costs.
 - **Time:** no hard cap; estimate 4–6 h of agent work. Unknowns: quality-table extraction, SVE spritesheet slicing, growth-rounding verification.
 - **Acceptance owner:** user reviews the plan and the final dashboard; orchestrator reviews every task.
