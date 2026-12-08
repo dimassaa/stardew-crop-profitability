@@ -26,7 +26,7 @@ Deluxe fertilizer, Farming 10, standard farm outdoor soil, net gold per day per 
 | Summer | Joja Veggie | 102.52 | 56 d | Joja Berry | 342.75 | 56 d |
 | Fall | Sweet Gem Berry | 143.67 | 28 d | Joja Veggie | 242.14 | 28 d |
 
-The 84-day entries are multi-season crops, not 28-day crops: they are planted in spring and keep producing through fall, so the denominator carries the whole window and the seed cost. The dashboard marks those rows with an `84d` chip. SVE rows are single-source from the pinned mod repository; see [Data provenance](#data-provenance).
+The 84-day entries are multi-season crops, not 28-day crops: they are planted in spring and keep producing through fall, so the denominator carries the whole window and the seed cost. The dashboard marks those rows with an `84d` chip. SVE rows are single-source from the pinned mod repository; see [Data provenance](#data-provenance-and-validation).
 
 ## The dashboard
 
