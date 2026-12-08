@@ -1,0 +1,8 @@
+{
+ "name": "shop:vanilla/Clint",
+ "content": "{\n    \"Changes\": [\n        {\n            \"Action\": \"EditData\",\n            \"Target\": \"Data/Shops\",\n            \"Priority\": \"Early - 100\",\n            \"TargetField\": [ \"Blacksmith\", \"Items\" ],\n            \"Entries\": {\n                \"FlashShifter.StardewValleyExpandedCP_Anvil\": {\n                    \"Id\": \"FlashShifter.StardewValleyExpandedCP_Anvil\",\n                    \"ItemId\": \"FlashShifter.StardewValleyExpandedCP_Anvil\",\n                    \"Price\": \"8000\"\n                }\n            }\n        }\n    ]\n}\n",
+ "source_url": "https://raw.githubusercontent.com/FlashShifter/StardewValleyExpanded/7481ed586043802876d047d09aeaa3a6b7834858/Stardew%20Valley%20Expanded/%5BCP%5D%20Stardew%20Valley%20Expanded/code/Shops/vanilla/Clint.json",
+ "source_version": "1.15.11@7481ed586043802876d047d09aeaa3a6b7834858",
+ "fetched_at": "2026-12-08T09:42:29Z",
+ "sha256": "a2dcec8eb5a82716742583d7df755a1d28196948020933a1d92fa1e1ea449729"
+}

@@ -1,0 +1,8 @@
+{
+ "name": "shop:vanilla/DesertTrader",
+ "content": "{\n    \"Changes\": [\n        {\n            \"Action\": \"EditData\",\n            \"Target\": \"Data/Shops\",\n            \"Priority\": \"Early - 100\",\n            \"TargetField\": [ \"DesertTrade\", \"Items\" ],\n            \"Entries\": {\n                \"FlashShifter.StardewValleyExpandedCP_Gold_Carrot_Seed\": {\n                    \"Id\": \"FlashShifter.StardewValleyExpandedCP_Gold_Carrot_Seed\",\n                    \"ItemId\": \"FlashShifter.StardewValleyExpandedCP_Gold_Carrot_Seed\",\n                    \"TradeItemId\": \"(O)336\",\n                    \"TradeItemAmount\": 3,\n                    \"AvailableStock\": 2\n                }\n            }\n        }\n    ]\n}\n",
+ "source_url": "https://raw.githubusercontent.com/FlashShifter/StardewValleyExpanded/7481ed586043802876d047d09aeaa3a6b7834858/Stardew%20Valley%20Expanded/%5BCP%5D%20Stardew%20Valley%20Expanded/code/Shops/vanilla/DesertTrader.json",
+ "source_version": "1.15.11@7481ed586043802876d047d09aeaa3a6b7834858",
+ "fetched_at": "2026-12-08T09:42:29Z",
+ "sha256": "c5bf91b85ac40534d4d07a04eea239924faf666129a3f3043f4fc6959a6d2de1"
+}

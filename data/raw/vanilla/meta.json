@@ -1,0 +1,31 @@
+{
+ "fetched_at": "2026-12-08T09:42:26Z",
+ "source": "https://stardewvalleywiki.com",
+ "api": "https://stardewvalleywiki.com/mediawiki/api.php",
+ "pages": {
+  "crops": {
+   "title": "Crops",
+   "source_url": "https://stardewvalleywiki.com/Crops",
+   "source_version": "revid:193979",
+   "revid": 193979,
+   "file": "crops.json",
+   "sha256": "8d3afffd98993e10646f4aca6450260adfc565cc3eb34c578fc629a6d54f4ac4"
+  },
+  "fertilizer": {
+   "title": "Fertilizer",
+   "source_url": "https://stardewvalleywiki.com/Fertilizer",
+   "source_version": "revid:194274",
+   "revid": 194274,
+   "file": "fertilizer.json",
+   "sha256": "70e7db6b4c16572a1f62e22c6a5330c7cec762c19b68d160b1a0fb6ad16e38de"
+  },
+  "farm_maps": {
+   "title": "Farm_Maps",
+   "source_url": "https://stardewvalleywiki.com/Farm_Maps",
+   "source_version": "revid:195262",
+   "revid": 195262,
+   "file": "farm_maps.json",
+   "sha256": "ed96c1298b166666af3283a087c56884447c69308901d9c454bae1d41a57200d"
+  }
+ }
+}

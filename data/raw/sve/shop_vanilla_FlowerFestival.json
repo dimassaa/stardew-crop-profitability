@@ -1,0 +1,8 @@
+{
+ "name": "shop:vanilla/FlowerFestival",
+ "content": "{\n    \"Changes\": [\n        {\n            \"Action\": \"EditData\",\n            \"Target\": \"Data/Shops\",\n            \"Priority\": \"Early - 100\",\n            \"TargetField\": [ \"Festival_FlowerDance_Pierre\", \"Items\" ],\n            \"Entries\": {\n                \"FlashShifter.StardewValleyExpandedCP_Decorative_Tulips\": {\n                    \"Id\": \"FlashShifter.StardewValleyExpandedCP_Decorative_Tulips\",\n                    \"ItemId\": \"FlashShifter.StardewValleyExpandedCP_Decorative_Tulips\",\n                    \"Price\": \"400\"\n                },\n                \"FlashShifter.StardewValleyExpandedCP_Decorative_Sunflower\": {\n                    \"Id\": \"FlashShifter.StardewValleyExpandedCP_Decorative_Sunflower\",\n                    \"ItemId\": \"FlashShifter.StardewValleyExpandedCP_Decorative_Sunflower\",\n                    \"Price\": \"500\"\n                },\n                \"FlashShifter.StardewValleyExpandedCP_Decorative_Fairy_Rose\": {\n                    \"Id\": \"FlashShifter.StardewValleyExpandedCP_Decorative_Fairy_Rose\",\n                    \"ItemId\": \"FlashShifter.StardewValleyExpandedCP_Decorative_Fairy_Rose\",\n                    \"Price\": \"600\"\n                }\n            }\n        }\n    ]\n}\n",
+ "source_url": "https://raw.githubusercontent.com/FlashShifter/StardewValleyExpanded/7481ed586043802876d047d09aeaa3a6b7834858/Stardew%20Valley%20Expanded/%5BCP%5D%20Stardew%20Valley%20Expanded/code/Shops/vanilla/FlowerFestival.json",
+ "source_version": "1.15.11@7481ed586043802876d047d09aeaa3a6b7834858",
+ "fetched_at": "2026-12-08T09:42:29Z",
+ "sha256": "a6b820a7c9966af5382c20c35cd755ca5046102b73f9f2b0fc85ef02c49e5aa7"
+}

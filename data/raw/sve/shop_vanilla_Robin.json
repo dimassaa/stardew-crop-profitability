@@ -1,0 +1,8 @@
+{
+ "name": "shop:vanilla/Robin",
+ "content": "{\n    \"Changes\": [\n        {\n            \"Action\": \"EditData\",\n            \"Target\": \"Data/Shops\",\n            \"Priority\": \"Early - 100\",\n            \"TargetField\": [ \"Carpenter\", \"Items\" ],\n            \"Entries\": {\n                \"FlashShifter.StardewValleyExpandedCP_Small_Hardwood_Fence_Tilesheet\": {\n                    \"Id\": \"FlashShifter.StardewValleyExpandedCP_Small_Hardwood_Fence_Tilesheet\",\n                    \"ItemId\": \"FlashShifter.StardewValleyExpandedCP_Small_Hardwood_Fence_Tilesheet\",\n                    \"Price\": \"7000\",\n                    \"IsRecipe\": \"true\"\n                }\n            }\n        }\n    ]\n}\n",
+ "source_url": "https://raw.githubusercontent.com/FlashShifter/StardewValleyExpanded/7481ed586043802876d047d09aeaa3a6b7834858/Stardew%20Valley%20Expanded/%5BCP%5D%20Stardew%20Valley%20Expanded/code/Shops/vanilla/Robin.json",
+ "source_version": "1.15.11@7481ed586043802876d047d09aeaa3a6b7834858",
+ "fetched_at": "2026-12-08T09:42:29Z",
+ "sha256": "840e2b23f20a5ffb35397ced8a7ad924de4b2aee550fadc4a1bec8adf91df1a9"
+}

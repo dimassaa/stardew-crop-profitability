@@ -1,0 +1,8 @@
+{
+ "name": "shop:vanilla/Casino",
+ "content": "{\n    \"Changes\": [\n        {\n            \"Action\": \"EditData\",\n            \"Target\": \"Data/Shops\",\n            \"Priority\": \"Early - 100\",\n            \"TargetField\": [ \"Casino\", \"Items\" ],\n            \"Entries\": {\n                \"FlashShifter.StardewValleyExpandedCP_Statue_Of_Treasure\": {\n                    \"Id\": \"FlashShifter.StardewValleyExpandedCP_Statue_Of_Treasure\",\n                    \"ItemId\": \"FlashShifter.StardewValleyExpandedCP_Statue_Of_Treasure\",\n                    \"Price\": \"12000\",\n                    \"AvailableStock\": 1,\n                    \"AvailableStockLimit\": \"Player\"\n                }\n            },\n            \"MoveEntries\": [\n                {\n                    \"Id\": \"FlashShifter.StardewValleyExpandedCP_Statue_Of_Treasure\",\n                    \"BeforeId\": \"(F)1552\"\n                }\n            ]\n        }\n    ]\n}\n",
+ "source_url": "https://raw.githubusercontent.com/FlashShifter/StardewValleyExpanded/7481ed586043802876d047d09aeaa3a6b7834858/Stardew%20Valley%20Expanded/%5BCP%5D%20Stardew%20Valley%20Expanded/code/Shops/vanilla/Casino.json",
+ "source_version": "1.15.11@7481ed586043802876d047d09aeaa3a6b7834858",
+ "fetched_at": "2026-12-08T09:42:29Z",
+ "sha256": "fcfbcf0527361d06ece7e9311d345f69d8e8c3c9f7ba7fe7ea958fac29418dca"
+}

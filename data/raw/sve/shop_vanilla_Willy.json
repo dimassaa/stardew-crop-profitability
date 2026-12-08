@@ -1,0 +1,8 @@
+{
+ "name": "shop:vanilla/Willy",
+ "content": "{\n    \"Changes\": [\n        {\n            \"Action\": \"EditData\",\n            \"Target\": \"Data/Shops\",\n            \"Priority\": \"Early - 100\",\n            \"TargetField\": [ \"FishShop\", \"Items\" ],\n            \"Entries\": {\n                \"FlashShifter.StardewValleyExpandedCP_Seaweed_Salad\": {\n                    \"Id\": \"FlashShifter.StardewValleyExpandedCP_Seaweed_Salad\",\n                    \"ItemId\": \"FlashShifter.StardewValleyExpandedCP_Seaweed_Salad\",\n                    \"Price\": \"1250\",\n                    \"IsRecipe\": \"true\"\n                }\n            },\n            \"MoveEntries\": [\n                {\n                    \"Id\": \"FlashShifter.StardewValleyExpandedCP_Seaweed_Salad\",\n                    \"BeforeId\": \"(O)219\"\n                }\n            ]\n        }\n    ]\n}\n",
+ "source_url": "https://raw.githubusercontent.com/FlashShifter/StardewValleyExpanded/7481ed586043802876d047d09aeaa3a6b7834858/Stardew%20Valley%20Expanded/%5BCP%5D%20Stardew%20Valley%20Expanded/code/Shops/vanilla/Willy.json",
+ "source_version": "1.15.11@7481ed586043802876d047d09aeaa3a6b7834858",
+ "fetched_at": "2026-12-08T09:42:29Z",
+ "sha256": "374cf1092cd45428a36b20242ba1a79018243d46778b40302cc344b898f2dfe2"
+}

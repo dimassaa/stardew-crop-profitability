@@ -1,0 +1,8 @@
+{
+ "name": "shop:vanilla/Fair",
+ "content": "{\n    \"Changes\": [\n        {\n            \"Action\": \"EditData\",\n            \"Target\": \"Data/Shops\",\n            \"Priority\": \"Early - 100\",\n            \"TargetField\": [ \"Festival_StardewValleyFair_StarTokens\", \"Items\" ],\n            \"Entries\": {\n                \"FlashShifter.StardewValleyExpandedCP_Furniture_Catalogue_2\": {\n                    \"Id\": \"FlashShifter.StardewValleyExpandedCP_Furniture_Catalogue_2\",\n                    \"ItemId\": \"FlashShifter.StardewValleyExpandedCP_Furniture_Catalogue_2\",\n                    \"Currency\": 1,\n                    \"Price\": \"9999\"\n                },\n                \"FlashShifter.StardewValleyExpandedCP_Prismatic_Pop\": {\n                    \"Id\": \"FlashShifter.StardewValleyExpandedCP_Prismatic_Pop\",\n                    \"ItemId\": \"FlashShifter.StardewValleyExpandedCP_Prismatic_Pop\",\n                    \"Currency\": 1,\n                    \"Price\": \"3000\",\n                    \"Condition\": \"YEAR 2 99\",\n                    \"IsRecipe\": \"true\"\n                }\n            }\n        }\n    ]\n}\n",
+ "source_url": "https://raw.githubusercontent.com/FlashShifter/StardewValleyExpanded/7481ed586043802876d047d09aeaa3a6b7834858/Stardew%20Valley%20Expanded/%5BCP%5D%20Stardew%20Valley%20Expanded/code/Shops/vanilla/Fair.json",
+ "source_version": "1.15.11@7481ed586043802876d047d09aeaa3a6b7834858",
+ "fetched_at": "2026-12-08T09:42:29Z",
+ "sha256": "7769e04b107832387e427dcca95157b422363a59fa4e60f36b69b79010022d64"
+}

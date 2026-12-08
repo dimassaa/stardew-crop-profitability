@@ -1,0 +1,8 @@
+{
+ "name": "shop:vanilla/Sandy",
+ "content": "{\n    \"Changes\": [\n        {\n            \"Action\": \"EditData\",\n            \"Target\": \"Data/Shops\",\n            \"Priority\": \"Early - 100\",\n            \"TargetField\": [ \"Sandy\", \"Items\" ],\n            \"Entries\": {\n                \"FlashShifter.StardewValleyExpandedCP_Vegan_Cone\": {\n                    \"Id\": \"FlashShifter.StardewValleyExpandedCP_Vegan_Cone\",\n                    \"ItemId\": \"FlashShifter.StardewValleyExpandedCP_Vegan_Cone\",\n                    \"Price\": \"3000\",\n                    \"IsRecipe\": \"true\"\n                }\n            }\n        }\n    ]\n}\n",
+ "source_url": "https://raw.githubusercontent.com/FlashShifter/StardewValleyExpanded/7481ed586043802876d047d09aeaa3a6b7834858/Stardew%20Valley%20Expanded/%5BCP%5D%20Stardew%20Valley%20Expanded/code/Shops/vanilla/Sandy.json",
+ "source_version": "1.15.11@7481ed586043802876d047d09aeaa3a6b7834858",
+ "fetched_at": "2026-12-08T09:42:29Z",
+ "sha256": "184e0a578f9b0c4d6eeda1653190926b65a89cd132379965a8e6f2fc43eed974"
+}

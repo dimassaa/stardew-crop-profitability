@@ -1,0 +1,8 @@
+{
+ "name": "shop:vanilla/Luau",
+ "content": "{\n    \"Changes\": [\n        {\n            \"Action\": \"EditData\",\n            \"Target\": \"Data/Shops\",\n            \"Priority\": \"Early - 100\",\n            \"TargetField\": [ \"Festival_Luau_Pierre\", \"Items\" ],\n            \"Entries\": {\n                \"FlashShifter.StardewValleyExpandedCP_Ice_Cream_Sundae\": {\n                    \"Id\": \"FlashShifter.StardewValleyExpandedCP_Ice_Cream_Sundae\",\n                    \"ItemId\": \"FlashShifter.StardewValleyExpandedCP_Ice_Cream_Sundae\",\n                    \"Price\": \"2000\",\n                    \"IsRecipe\": \"true\"\n                }\n            }\n        }\n    ]\n}\n",
+ "source_url": "https://raw.githubusercontent.com/FlashShifter/StardewValleyExpanded/7481ed586043802876d047d09aeaa3a6b7834858/Stardew%20Valley%20Expanded/%5BCP%5D%20Stardew%20Valley%20Expanded/code/Shops/vanilla/Luau.json",
+ "source_version": "1.15.11@7481ed586043802876d047d09aeaa3a6b7834858",
+ "fetched_at": "2026-12-08T09:42:29Z",
+ "sha256": "c82434139675598463829b41830e2bd510249b2d53a30022f641006e810a10d9"
+}

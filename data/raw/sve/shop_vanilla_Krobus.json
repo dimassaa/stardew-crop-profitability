@@ -1,0 +1,8 @@
+{
+ "name": "shop:vanilla/Krobus",
+ "content": "{\n    \"Changes\": [\n        {\n            \"Action\": \"EditData\",\n            \"Target\": \"Data/Shops\",\n            \"Priority\": \"Early - 100\",\n            \"TargetField\": [ \"ShadowShop\", \"Items\" ],\n            \"Entries\": {\n                \"FlashShifter.StardewValleyExpandedCP_Void_Salmon_Sushi\": {\n                    \"Id\": \"FlashShifter.StardewValleyExpandedCP_Void_Salmon_Sushi\",\n                    \"ItemId\": \"FlashShifter.StardewValleyExpandedCP_Void_Salmon_Sushi\",\n                    \"Price\": \"5000\",\n                    \"IsRecipe\": \"true\"\n                },\n                \"FlashShifter.StardewValleyExpandedCP_Void_Delight\": {\n                    \"Id\": \"FlashShifter.StardewValleyExpandedCP_Void_Delight\",\n                    \"ItemId\": \"FlashShifter.StardewValleyExpandedCP_Void_Delight\",\n                    \"Price\": \"5000\",\n                    \"IsRecipe\": \"true\",\n                    \"Condition\": \"PLAYER_HEARTS Any Krobus 10\"\n                }\n            }\n        }\n    ]\n}\n",
+ "source_url": "https://raw.githubusercontent.com/FlashShifter/StardewValleyExpanded/7481ed586043802876d047d09aeaa3a6b7834858/Stardew%20Valley%20Expanded/%5BCP%5D%20Stardew%20Valley%20Expanded/code/Shops/vanilla/Krobus.json",
+ "source_version": "1.15.11@7481ed586043802876d047d09aeaa3a6b7834858",
+ "fetched_at": "2026-12-08T09:42:29Z",
+ "sha256": "3d82b9bc1436397a204b78f0de6ad4a8cbf3a693ff51fc6644ea7a3793c8059e"
+}

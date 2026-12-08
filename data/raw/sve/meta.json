@@ -1,0 +1,341 @@
+{
+ "fetched_at": "2026-12-08T09:42:29Z",
+ "repo": "FlashShifter/StardewValleyExpanded",
+ "branch": "master",
+ "commit": "7481ed586043802876d047d09aeaa3a6b7834858",
+ "version": "1.15.11",
+ "source_version": "1.15.11@7481ed586043802876d047d09aeaa3a6b7834858",
+ "tree_truncated": false,
+ "file_count": 47,
+ "files": {
+  "manifest": {
+   "path": "Stardew Valley Expanded/[CP] Stardew Valley Expanded/manifest.json",
+   "file": "manifest.json",
+   "blob_sha": "2d7fa2d41d5000f414d7ee84bc325bebff2e7b2e",
+   "size": 909,
+   "sha256": "ea75ed5b8caf584fd668d022ffcb4845741ef31481671fc9089c35562d527997"
+  },
+  "crops": {
+   "path": "Stardew Valley Expanded/[CP] Stardew Valley Expanded/code/Items/Crops.json",
+   "file": "crops.json",
+   "blob_sha": "02ca1bc616e1df5eea899442d011ff84b78f8165",
+   "size": 14944,
+   "sha256": "b56ca8c9cfe0b274ca73f34ea4f366d3c7b241e53f2ac38b2265c97f369b21f3"
+  },
+  "objects": {
+   "path": "Stardew Valley Expanded/[CP] Stardew Valley Expanded/code/Items/Objects.json",
+   "file": "objects.json",
+   "blob_sha": "e189e0b24a6e09ef002561f6b073feb2bc51e02f",
+   "size": 232470,
+   "sha256": "4f3daed1785420df19cf0053bac41c8e4265ac92763515b149e141df34a9136a"
+  },
+  "shop:SVE/AdventurerLedger": {
+   "path": "Stardew Valley Expanded/[CP] Stardew Valley Expanded/code/Shops/SVE/AdventurerLedger.json",
+   "file": "shop_SVE_AdventurerLedger.json",
+   "blob_sha": "f801a20fd8615251b766cfc7c6f1d19c65a99e41",
+   "size": 5821,
+   "sha256": "f381ebcdf415125a90615e6256c70c3f1860e45e33d9a027e50b9f745ca65858"
+  },
+  "shop:SVE/AlesiaVendor": {
+   "path": "Stardew Valley Expanded/[CP] Stardew Valley Expanded/code/Shops/SVE/AlesiaVendor.json",
+   "file": "shop_SVE_AlesiaVendor.json",
+   "blob_sha": "eb01e72ce793f92768c78a109a0d4248393ea669",
+   "size": 3415,
+   "sha256": "716ec291c85e1bc79b335d25af37ad0c04c04c6cbe508e212a90d808cfc33785"
+  },
+  "shop:SVE/AuroraLedger": {
+   "path": "Stardew Valley Expanded/[CP] Stardew Valley Expanded/code/Shops/SVE/AuroraLedger.json",
+   "file": "shop_SVE_AuroraLedger.json",
+   "blob_sha": "8783cc666d3615fe461d9ccd8b8cca615f853551",
+   "size": 1493,
+   "sha256": "2231b71b98e2d0b7afc877ef5eb06a6e79765e04d4827d2e7ca87d8fe0c59640"
+  },
+  "shop:SVE/AxelVendor1": {
+   "path": "Stardew Valley Expanded/[CP] Stardew Valley Expanded/code/Shops/SVE/AxelVendor1.json",
+   "file": "shop_SVE_AxelVendor1.json",
+   "blob_sha": "68bce1847ca2bec198df4d7ed2000ca13d5f8ce6",
+   "size": 2480,
+   "sha256": "de553a8c4a050daeb234ec65cb49dccdf43ee2e453a05a601a04150fd36976fe"
+  },
+  "shop:SVE/AxelVendor2": {
+   "path": "Stardew Valley Expanded/[CP] Stardew Valley Expanded/code/Shops/SVE/AxelVendor2.json",
+   "file": "shop_SVE_AxelVendor2.json",
+   "blob_sha": "8bd786226fe8b63d5e50768b64b6d90f0eac1b62",
+   "size": 3987,
+   "sha256": "eb285b6db3974d033135f0253f87535459dac991d03140cc70a496bfe5c6178a"
+  },
+  "shop:SVE/BearVendor": {
+   "path": "Stardew Valley Expanded/[CP] Stardew Valley Expanded/code/Shops/SVE/BearVendor.json",
+   "file": "shop_SVE_BearVendor.json",
+   "blob_sha": "7684a7201ffb72809fb83235be952e94b22fa261",
+   "size": 4305,
+   "sha256": "f8d8fee15d805a36c6aaf56d35150bc48972036151397a8b2080058de4d9a778"
+  },
+  "shop:SVE/BlueJunimoVendor": {
+   "path": "Stardew Valley Expanded/[CP] Stardew Valley Expanded/code/Shops/SVE/BlueJunimoVendor.json",
+   "file": "shop_SVE_BlueJunimoVendor.json",
+   "blob_sha": "c14beecf29e217509bcef10d9a0e01126c3c2232",
+   "size": 4563,
+   "sha256": "c4d6d74eedceb5ca5d3d634d8a5ab39b245684a48d8c2f0be074587f70acf40c"
+  },
+  "shop:SVE/BrooklynVendor": {
+   "path": "Stardew Valley Expanded/[CP] Stardew Valley Expanded/code/Shops/SVE/BrooklynVendor.json",
+   "file": "shop_SVE_BrooklynVendor.json",
+   "blob_sha": "d86a221a71d9c3954880711cab1b90984a45c49a",
+   "size": 14606,
+   "sha256": "78be4ef08a06cffb95bee90fb8c143717fb212d19ee7f3e8f0d2abb1bf1901a2"
+  },
+  "shop:SVE/CamillaVendor": {
+   "path": "Stardew Valley Expanded/[CP] Stardew Valley Expanded/code/Shops/SVE/CamillaVendor.json",
+   "file": "shop_SVE_CamillaVendor.json",
+   "blob_sha": "b91ce486d672d5d3875606ae0de6f055b6541281",
+   "size": 2683,
+   "sha256": "5fe1e828899547082c3d82b0f8f47ea258d42e23c7377d0fd931e4e59e538443"
+  },
+  "shop:SVE/ChloeVendor1": {
+   "path": "Stardew Valley Expanded/[CP] Stardew Valley Expanded/code/Shops/SVE/ChloeVendor1.json",
+   "file": "shop_SVE_ChloeVendor1.json",
+   "blob_sha": "5f2c3fbb90cf57aa3b0ed4609b4dd5b863256fb6",
+   "size": 3598,
+   "sha256": "cf42f671282463417d5ababa788869e06927361a6d54e86a9a26608bb993e53d"
+  },
+  "shop:SVE/ChloeVendor2": {
+   "path": "Stardew Valley Expanded/[CP] Stardew Valley Expanded/code/Shops/SVE/ChloeVendor2.json",
+   "file": "shop_SVE_ChloeVendor2.json",
+   "blob_sha": "667a4f3eda192bf346a14100937c3c81aad81d94",
+   "size": 2285,
+   "sha256": "e358054e0d09fcdaddd5e645668d2e17fac1adf6899d2f78c3bface54479300b"
+  },
+  "shop:SVE/ChloeVendor3": {
+   "path": "Stardew Valley Expanded/[CP] Stardew Valley Expanded/code/Shops/SVE/ChloeVendor3.json",
+   "file": "shop_SVE_ChloeVendor3.json",
+   "blob_sha": "b8e3ddfa0868a87c2bc66bd0f6075028fe19ad26",
+   "size": 2796,
+   "sha256": "ed5c542f0c17c0ff63b53122aa28b42ef407125224ecbff45ff3b03313cc315b"
+  },
+  "shop:SVE/ChloeVendor4": {
+   "path": "Stardew Valley Expanded/[CP] Stardew Valley Expanded/code/Shops/SVE/ChloeVendor4.json",
+   "file": "shop_SVE_ChloeVendor4.json",
+   "blob_sha": "32237d1ab6f62e07fb9ce9271c1722a1d2a5abbd",
+   "size": 2534,
+   "sha256": "def966da4ee5ab6e2512d4e896f71409a272c78235a96ff5e60eb96ee2ef8165"
+  },
+  "shop:SVE/FurnitureCatalogue2": {
+   "path": "Stardew Valley Expanded/[CP] Stardew Valley Expanded/code/Shops/SVE/FurnitureCatalogue2.json",
+   "file": "shop_SVE_FurnitureCatalogue2.json",
+   "blob_sha": "6d68951f9f21592eb0f642324580bd64dfb8da7a",
+   "size": 3154,
+   "sha256": "2bbd78ae2e98abc81c2af8f8691b6704f55bc9548b2a73a998951fdd2d482015"
+  },
+  "shop:SVE/GreyJunimoVendor": {
+   "path": "Stardew Valley Expanded/[CP] Stardew Valley Expanded/code/Shops/SVE/GreyJunimoVendor.json",
+   "file": "shop_SVE_GreyJunimoVendor.json",
+   "blob_sha": "4e101ccdc43a8e06dfbd175c28f0ff88f87aefc6",
+   "size": 4448,
+   "sha256": "a8ac72cce9fda666aceee65752143f932c3c210fc1426012570eaded28f5e8d4"
+  },
+  "shop:SVE/HighlandsDwarfShop": {
+   "path": "Stardew Valley Expanded/[CP] Stardew Valley Expanded/code/Shops/SVE/HighlandsDwarfShop.json",
+   "file": "shop_SVE_HighlandsDwarfShop.json",
+   "blob_sha": "33ff99a1ddc0def247a54288c69a5efc0855a401",
+   "size": 16443,
+   "sha256": "007be91ca736d1fb84a5527c9c23aeac5726c75ba3e8873745b904fa04f28f3d"
+  },
+  "shop:SVE/IsaacVendor": {
+   "path": "Stardew Valley Expanded/[CP] Stardew Valley Expanded/code/Shops/SVE/IsaacVendor.json",
+   "file": "shop_SVE_IsaacVendor.json",
+   "blob_sha": "86b0f64d4ff750915956b866eea49483f64323fb",
+   "size": 3079,
+   "sha256": "20acb2a9920423ef2e8cb8706f4f38bf5756fb16a00efe775d971a3a47f0b9a1"
+  },
+  "shop:SVE/JaceVendor": {
+   "path": "Stardew Valley Expanded/[CP] Stardew Valley Expanded/code/Shops/SVE/JaceVendor.json",
+   "file": "shop_SVE_JaceVendor.json",
+   "blob_sha": "e6b835d4b948db5feb5a40fa96c09d2855b68e15",
+   "size": 14319,
+   "sha256": "57f400987ecee79367dfbf0bf00ffefe368dfbdd07a2f3a80933d1de106f8730"
+  },
+  "shop:SVE/LewisLedger": {
+   "path": "Stardew Valley Expanded/[CP] Stardew Valley Expanded/code/Shops/SVE/LewisLedger.json",
+   "file": "shop_SVE_LewisLedger.json",
+   "blob_sha": "13fdbb80f311cf70b02473c90ed1b25d745d84ac",
+   "size": 1483,
+   "sha256": "503b416738d37e6ef6eb8177e5f15e8fff17c1df0fc725926011f6599c43f31b"
+  },
+  "shop:SVE/MorrisLedger": {
+   "path": "Stardew Valley Expanded/[CP] Stardew Valley Expanded/code/Shops/SVE/MorrisLedger.json",
+   "file": "shop_SVE_MorrisLedger.json",
+   "blob_sha": "2f4d96648aa998e2e1d3d1f932132af96fad4804",
+   "size": 1486,
+   "sha256": "8614dd5061218825420303720521b2b18b7f8faffba82473ebb93232e0b0eed2"
+  },
+  "shop:SVE/OrangeJunimoVendor": {
+   "path": "Stardew Valley Expanded/[CP] Stardew Valley Expanded/code/Shops/SVE/OrangeJunimoVendor.json",
+   "file": "shop_SVE_OrangeJunimoVendor.json",
+   "blob_sha": "d506ecbeee1aac9f91a797bcabefea291c1e775f",
+   "size": 14956,
+   "sha256": "33488ab2c84730a905b74645a975c04d8395cbe5b41d5f98763a0f48a96f98a8"
+  },
+  "shop:SVE/PurpleJunimoVendor": {
+   "path": "Stardew Valley Expanded/[CP] Stardew Valley Expanded/code/Shops/SVE/PurpleJunimoVendor.json",
+   "file": "shop_SVE_PurpleJunimoVendor.json",
+   "blob_sha": "6cd3551e994aacc18e0494fb024c421ecd7274d3",
+   "size": 3003,
+   "sha256": "6faacfd42af77113a08c356466de716e7073495883fd195bbddb82c89c1b903c"
+  },
+  "shop:SVE/RedJunimoVendor": {
+   "path": "Stardew Valley Expanded/[CP] Stardew Valley Expanded/code/Shops/SVE/RedJunimoVendor.json",
+   "file": "shop_SVE_RedJunimoVendor.json",
+   "blob_sha": "4d6a1550e0a425589031f723a82dbbf44227c42f",
+   "size": 9782,
+   "sha256": "ecbd6faa769da214483c3ee5dafa5b3d3d75d126bf69857b5efd04776b36c374"
+  },
+  "shop:SVE/SophiaLedger": {
+   "path": "Stardew Valley Expanded/[CP] Stardew Valley Expanded/code/Shops/SVE/SophiaLedger.json",
+   "file": "shop_SVE_SophiaLedger.json",
+   "blob_sha": "f356e2bd338241e20b27addf182397240ff4b127",
+   "size": 3023,
+   "sha256": "aa452ed964fe49f1d77a0fe3934401412d62e710db9a46239368b62c8c3053be"
+  },
+  "shop:SVE/YellowJunimoVendor": {
+   "path": "Stardew Valley Expanded/[CP] Stardew Valley Expanded/code/Shops/SVE/YellowJunimoVendor.json",
+   "file": "shop_SVE_YellowJunimoVendor.json",
+   "blob_sha": "21293e71c6556d39dbdf233d8c35f47957e945b5",
+   "size": 3370,
+   "sha256": "45d7c51f933e42fe17d66b88353e4e2dbca7fe11d24659d244088a048131b4ac"
+  },
+  "shop:SVE/ZoeyVendor": {
+   "path": "Stardew Valley Expanded/[CP] Stardew Valley Expanded/code/Shops/SVE/ZoeyVendor.json",
+   "file": "shop_SVE_ZoeyVendor.json",
+   "blob_sha": "bd32df96f165a16958db10f54e67f031db10c1a3",
+   "size": 4697,
+   "sha256": "ab571c515ce1d3cd20204d4c10393a2680854ece35ac37cb6ce7ac0781bf3501"
+  },
+  "shop:vanilla/Alex": {
+   "path": "Stardew Valley Expanded/[CP] Stardew Valley Expanded/code/Shops/vanilla/Alex.json",
+   "file": "shop_vanilla_Alex.json",
+   "blob_sha": "5a555e094ddacb22eca11974089a4cbddb2cfd55",
+   "size": 834,
+   "sha256": "d33fa732b074f63e5c01706f3fae51e5efcc73a7d3eb799b9c02cf040c2f4159"
+  },
+  "shop:vanilla/Casino": {
+   "path": "Stardew Valley Expanded/[CP] Stardew Valley Expanded/code/Shops/vanilla/Casino.json",
+   "file": "shop_vanilla_Casino.json",
+   "blob_sha": "1d9ec776e8fc5735975baed7d5c72072bba2ac04",
+   "size": 855,
+   "sha256": "fcfbcf0527361d06ece7e9311d345f69d8e8c3c9f7ba7fe7ea958fac29418dca"
+  },
+  "shop:vanilla/Clint": {
+   "path": "Stardew Valley Expanded/[CP] Stardew Valley Expanded/code/Shops/vanilla/Clint.json",
+   "file": "shop_vanilla_Clint.json",
+   "blob_sha": "d909b12237c83d97311f4b222ac725c3433f0d03",
+   "size": 518,
+   "sha256": "a2dcec8eb5a82716742583d7df755a1d28196948020933a1d92fa1e1ea449729"
+  },
+  "shop:vanilla/DesertTrader": {
+   "path": "Stardew Valley Expanded/[CP] Stardew Valley Expanded/code/Shops/vanilla/DesertTrader.json",
+   "file": "shop_vanilla_DesertTrader.json",
+   "blob_sha": "8b31e6c3bde4183e7253e14c6f9bb66ed29bb0b0",
+   "size": 643,
+   "sha256": "c5bf91b85ac40534d4d07a04eea239924faf666129a3f3043f4fc6959a6d2de1"
+  },
+  "shop:vanilla/Fair": {
+   "path": "Stardew Valley Expanded/[CP] Stardew Valley Expanded/code/Shops/vanilla/Fair.json",
+   "file": "shop_vanilla_Fair.json",
+   "blob_sha": "54d4101b07a5dfe99f90ff0b82f02b50493364db",
+   "size": 1040,
+   "sha256": "7769e04b107832387e427dcca95157b422363a59fa4e60f36b69b79010022d64"
+  },
+  "shop:vanilla/FlowerFestival": {
+   "path": "Stardew Valley Expanded/[CP] Stardew Valley Expanded/code/Shops/vanilla/FlowerFestival.json",
+   "file": "shop_vanilla_FlowerFestival.json",
+   "blob_sha": "e14a7852c936e36e2c38e62a5821fb0724162596",
+   "size": 1195,
+   "sha256": "a6b820a7c9966af5382c20c35cd755ca5046102b73f9f2b0fc85ef02c49e5aa7"
+  },
+  "shop:vanilla/Gus": {
+   "path": "Stardew Valley Expanded/[CP] Stardew Valley Expanded/code/Shops/vanilla/Gus.json",
+   "file": "shop_vanilla_Gus.json",
+   "blob_sha": "dd4862883815dd9b4dbd707dabd8a1086099c841",
+   "size": 1985,
+   "sha256": "6adee02e5e849ea85771c456546d0824f50fd201be43f3a6140bbf13a6fb5a5c"
+  },
+  "shop:vanilla/Hospital": {
+   "path": "Stardew Valley Expanded/[CP] Stardew Valley Expanded/code/Shops/vanilla/Hospital.json",
+   "file": "shop_vanilla_Hospital.json",
+   "blob_sha": "081f4205392351762352c1d36bbc306ea70ab87c",
+   "size": 1021,
+   "sha256": "055592205d06c084f0f4aa3966b14d4353416c99c93ac20fbe94aab4207ed44f"
+  },
+  "shop:vanilla/Joja": {
+   "path": "Stardew Valley Expanded/[CP] Stardew Valley Expanded/code/Shops/vanilla/Joja.json",
+   "file": "shop_vanilla_Joja.json",
+   "blob_sha": "474d264cce3389d96358fcbb8fd439e45249555b",
+   "size": 52621,
+   "sha256": "850770004fb08fa55ca225f32dcece9b3869ea6fba2a5e08ebde6fbae4be6486"
+  },
+  "shop:vanilla/Krobus": {
+   "path": "Stardew Valley Expanded/[CP] Stardew Valley Expanded/code/Shops/vanilla/Krobus.json",
+   "file": "shop_vanilla_Krobus.json",
+   "blob_sha": "3976553b9eb8fdc32ebf679293cb5bdfc65251d5",
+   "size": 986,
+   "sha256": "3d82b9bc1436397a204b78f0de6ad4a8cbf3a693ff51fc6644ea7a3793c8059e"
+  },
+  "shop:vanilla/Luau": {
+   "path": "Stardew Valley Expanded/[CP] Stardew Valley Expanded/code/Shops/vanilla/Luau.json",
+   "file": "shop_vanilla_Luau.json",
+   "blob_sha": "28a577833f9ad2bcebc8cb717507b5e1636db012",
+   "size": 601,
+   "sha256": "c82434139675598463829b41830e2bd510249b2d53a30022f641006e810a10d9"
+  },
+  "shop:vanilla/Marlon": {
+   "path": "Stardew Valley Expanded/[CP] Stardew Valley Expanded/code/Shops/vanilla/Marlon.json",
+   "file": "shop_vanilla_Marlon.json",
+   "blob_sha": "e4c5efeba6fe2387de0896eb2daf3de1a1086ce9",
+   "size": 6961,
+   "sha256": "364128d82dcbd021dabef9c311d793427b8db20dd59db6d6edbcc98919a484ea"
+  },
+  "shop:vanilla/Pierre": {
+   "path": "Stardew Valley Expanded/[CP] Stardew Valley Expanded/code/Shops/vanilla/Pierre.json",
+   "file": "shop_vanilla_Pierre.json",
+   "blob_sha": "e901e4423eeeef6acda4a5a783980f50bcd469bb",
+   "size": 3570,
+   "sha256": "c7008424205a99570e9f25a426da405b639d87c01449c81a7ace0134f8bb42de"
+  },
+  "shop:vanilla/Robin": {
+   "path": "Stardew Valley Expanded/[CP] Stardew Valley Expanded/code/Shops/vanilla/Robin.json",
+   "file": "shop_vanilla_Robin.json",
+   "blob_sha": "6cd0fd5ee2763b2098543be30a935a5e52fe8b65",
+   "size": 632,
+   "sha256": "840e2b23f20a5ffb35397ced8a7ad924de4b2aee550fadc4a1bec8adf91df1a9"
+  },
+  "shop:vanilla/Sandy": {
+   "path": "Stardew Valley Expanded/[CP] Stardew Valley Expanded/code/Shops/vanilla/Sandy.json",
+   "file": "shop_vanilla_Sandy.json",
+   "blob_sha": "86171bfa3a84aa547bd46e53e092c1e2c91d2041",
+   "size": 568,
+   "sha256": "184e0a578f9b0c4d6eeda1653190926b65a89cd132379965a8e6f2fc43eed974"
+  },
+  "shop:vanilla/Suki": {
+   "path": "Stardew Valley Expanded/[CP] Stardew Valley Expanded/code/Shops/vanilla/Suki.json",
+   "file": "shop_vanilla_Suki.json",
+   "blob_sha": "b2461c9155eeb7b13acdf732ce8a1f78387ebd98",
+   "size": 9301,
+   "sha256": "3de4ee7502ff0661b9216cd15632e20f2cec24fda8941823c6ec2340cd863cc5"
+  },
+  "shop:vanilla/Willy": {
+   "path": "Stardew Valley Expanded/[CP] Stardew Valley Expanded/code/Shops/vanilla/Willy.json",
+   "file": "shop_vanilla_Willy.json",
+   "blob_sha": "45c48d650520a4bad8859b80a13f7722fc9e3c51",
+   "size": 781,
+   "sha256": "374cf1092cd45428a36b20242ba1a79018243d46778b40302cc344b898f2dfe2"
+  },
+  "tree": {
+   "path": "(recursive tree listing)",
+   "file": "tree.json",
+   "blob_sha": "7481ed586043802876d047d09aeaa3a6b7834858",
+   "size": null,
+   "sha256": "e30730f8f9d53598c506f98004502bb1ef5545cbcabec3b02dae920c500eba8b"
+  }
+ }
+}

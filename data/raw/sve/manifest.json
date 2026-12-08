@@ -1,0 +1,8 @@
+{
+ "name": "manifest",
+ "content": "{\n    \"Name\": \"Stardew Valley Expanded\",\n    \"Author\": \"FlashShifter\",\n    \"Version\": \"1.15.11\",\n    \"Description\": \"An expansive fanmade mod for ConcernedApe's Stardew Valley.\",\n    \"UniqueID\": \"FlashShifter.StardewValleyExpandedCP\",\n    \"MinimumApiVersion\": \"4.1.7\",\n    \"UpdateKeys\": [ \"Nexus:???\" ],\n    \"ContentPackFor\": {\n        \"UniqueID\": \"Pathoschild.ContentPatcher\"\n    },\n    \"Dependencies\": [\n        {\n            \"UniqueID\": \"FlashShifter.SVE-FTM\",\n            \"IsRequired\": true\n        },\n        {\n            \"UniqueID\": \"FlashShifter.SVECode\",\n            \"IsRequired\": true\n        },\n        {\n            \"UniqueID\": \"MoreFish\",\n            \"IsRequired\": false\n        },\n        {\n            \"UniqueID\": \"Tanpoponoko.SeasonalOutfits\",\n            \"IsRequired\": false\n        },\n        {\n            \"UniqueID\": \"Rose.craftables\",\n            \"IsRequired\": false\n        }\n    ]\n}\n",
+ "source_url": "https://raw.githubusercontent.com/FlashShifter/StardewValleyExpanded/7481ed586043802876d047d09aeaa3a6b7834858/Stardew%20Valley%20Expanded/%5BCP%5D%20Stardew%20Valley%20Expanded/manifest.json",
+ "source_version": "1.15.11@7481ed586043802876d047d09aeaa3a6b7834858",
+ "fetched_at": "2026-12-08T09:42:29Z",
+ "sha256": "ea75ed5b8caf584fd668d022ffcb4845741ef31481671fc9089c35562d527997"
+}

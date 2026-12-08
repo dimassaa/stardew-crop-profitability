@@ -1,0 +1,8 @@
+{
+ "name": "shop:vanilla/Hospital",
+ "content": "{\n    \"Changes\": [\n        {\n            \"Action\": \"EditData\",\n            \"Target\": \"Data/Shops\",\n            \"Priority\": \"Early - 100\",\n            \"TargetField\": [ \"Hospital\", \"Items\" ],\n            \"Entries\": {\n                \"FlashShifter.StardewValleyExpandedCP_Sports_Drink\": {\n                    \"Id\": \"FlashShifter.StardewValleyExpandedCP_Sports_Drink\",\n                    \"ItemId\": \"FlashShifter.StardewValleyExpandedCP_Sports_Drink\",\n                    \"Price\": \"750\",\n                    \"AvailableStock\": 3,\n                    \"AvailableStockLimit\": \"Player\"\n                },\n                \"FlashShifter.StardewValleyExpandedCP_Stamina_Capsule\": {\n                    \"Id\": \"FlashShifter.StardewValleyExpandedCP_Stamina_Capsule\",\n                    \"ItemId\": \"FlashShifter.StardewValleyExpandedCP_Stamina_Capsule\",\n                    \"Price\": \"4000\",\n                    \"AvailableStock\": 1,\n                    \"AvailableStockLimit\": \"Player\"\n                }\n            }\n        }\n    ]\n}\n",
+ "source_url": "https://raw.githubusercontent.com/FlashShifter/StardewValleyExpanded/7481ed586043802876d047d09aeaa3a6b7834858/Stardew%20Valley%20Expanded/%5BCP%5D%20Stardew%20Valley%20Expanded/code/Shops/vanilla/Hospital.json",
+ "source_version": "1.15.11@7481ed586043802876d047d09aeaa3a6b7834858",
+ "fetched_at": "2026-12-08T09:42:29Z",
+ "sha256": "055592205d06c084f0f4aa3966b14d4353416c99c93ac20fbe94aab4207ed44f"
+}
