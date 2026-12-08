@@ -1,0 +1,81 @@
+crop_id,name,mod,season,year_round,net,gross,seed_cost,net_per_day,gross_per_day,per_season_net,farm_scale_net,harvests,first_harvest_day,last_harvest_day,feasible,flags
+sve:ancient_ferns,Ancient Ferns,sve,summer,false,1080.79,1080.79,0.00,38.60,38.60,1080.79,3703874.30,2,13,25,true,seed_unknown;sve_single_source
+sve:butternut_squash,Butternut Squash,sve,summer,false,609.70,669.70,60.00,21.77,23.92,609.70,2089424.77,2,13,25,true,sve_single_source
+sve:cucumber,Cucumber,sve,spring,false,883.79,958.79,75.00,31.56,34.24,883.79,3028736.34,8,13,27,true,sve_single_source
+sve:fungus,Fungus,sve,fall,false,2846.20,2846.20,0.00,101.65,101.65,2846.20,9753940.25,2,14,27,true,seed_unknown;sve_single_source
+sve:gold_carrot,Gold Carrot,sve,spring,false,21765.09,21765.09,0.00,259.11,259.11,21765.09,74588954.86,13,7,79,true,seed_unknown;sve_single_source
+sve:gold_carrot,Gold Carrot,sve,summer,false,15068.14,15068.14,0.00,269.07,269.07,15068.14,51638507.21,9,7,55,true,seed_unknown;sve_single_source
+sve:gold_carrot,Gold Carrot,sve,fall,false,6696.95,6696.95,0.00,239.18,239.18,6696.95,22950447.65,4,7,25,true,seed_unknown;sve_single_source
+sve:joja_berry,Joja Berry,sve,spring,false,11544.40,18044.40,6500.00,137.43,214.81,11544.40,39562672.03,15,26,82,true,sve_single_source
+sve:joja_berry,Joja Berry,sve,summer,false,3123.68,9623.68,6500.00,55.78,171.85,3123.68,10704858.42,8,26,54,true,sve_single_source
+sve:joja_berry,Joja Berry,sve,fall,false,-5297.04,1202.96,6500.00,-189.18,42.96,-5297.04,-18152955.20,1,26,26,true,sve_single_source
+sve:joja_veggie,Joja Veggie,sve,spring,false,8611.78,12211.78,3600.00,102.52,145.38,8611.78,29512585.48,6,14,79,true,sve_single_source
+sve:joja_veggie,Joja Veggie,sve,summer,false,5741.19,8141.19,2400.00,102.52,145.38,5741.19,19675056.99,4,14,53,true,sve_single_source
+sve:joja_veggie,Joja Veggie,sve,fall,false,2870.59,4070.59,1200.00,102.52,145.38,2870.59,9837528.49,2,14,27,true,sve_single_source
+sve:shrub,Shrub,sve,spring,false,3056.76,3056.76,0.00,54.59,54.59,3056.76,10475521.32,11,14,54,true,seed_unknown;sve_single_source
+sve:shrub,Shrub,sve,summer,false,1111.55,1111.55,0.00,39.70,39.70,1111.55,3809280.48,4,14,26,true,seed_unknown;sve_single_source
+sve:slime,Slime,sve,spring,false,724.19,724.19,0.00,25.86,25.86,724.19,2481801.32,4,14,26,true,seed_unknown;sve_single_source
+sve:stalk,Stalk,sve,summer,false,2553.21,2553.21,0.00,91.19,91.19,2553.21,8749858.17,1,26,26,true,seed_unknown;sve_single_source
+sve:sweet_potato,Sweet Potato,sve,fall,false,847.57,937.57,90.00,30.27,33.48,847.57,2904632.67,2,13,25,true,sve_single_source
+sve:void,Void,sve,winter,false,1180.34,1180.34,0.00,42.15,42.15,1180.34,4045016.40,3,9,25,true,seed_unknown;sve_single_source
+vanilla:amaranth,Amaranth,vanilla,fall,false,543.41,753.41,210.00,19.41,26.91,543.41,1862255.36,3,8,22,true,
+vanilla:ancient_fruit,Ancient Fruit,vanilla,spring,false,7366.65,7366.65,0.00,87.70,87.70,7366.65,25245492.42,8,29,78,true,seed_unknown
+vanilla:ancient_fruit,Ancient Fruit,vanilla,summer,false,3683.32,3683.32,0.00,65.77,65.77,3683.32,12622746.21,4,29,50,true,seed_unknown
+vanilla:ancient_fruit,Ancient Fruit,vanilla,fall,false,0.00,0.00,0.00,0.00,0.00,0.00,0.00,0,,,false,seed_unknown
+vanilla:artichoke,Artichoke,vanilla,fall,false,713.63,803.63,90.00,25.49,28.70,713.63,2445623.72,3,9,25,true,
+vanilla:beet,Beet,vanilla,fall,false,589.70,669.70,80.00,21.06,23.92,589.70,2020884.77,4,7,25,true,
+vanilla:blue_jazz,Blue Jazz,vanilla,spring,false,161.14,251.14,90.00,5.75,8.97,161.14,552211.79,3,8,22,true,
+vanilla:blueberry,Blueberry,vanilla,summer,false,658.93,738.93,80.00,23.53,26.39,658.93,2258150.14,4,14,26,true,
+vanilla:bok_choy,Bok Choy,vanilla,fall,false,503.63,803.63,300.00,17.99,28.70,503.63,1725953.72,6,5,25,true,
+vanilla:broccoli,Broccoli,vanilla,fall,false,585.98,585.98,0.00,20.93,20.93,585.98,2008164.17,5,9,25,true,seed_unknown
+vanilla:cactus_fruit,Cactus Fruit,vanilla,spring,true,4119.31,4269.31,150.00,36.78,38.12,4119.31,14116860.38,34,13,112,true,year_round
+vanilla:cactus_fruit,Cactus Fruit,vanilla,summer,true,2863.63,3013.63,150.00,34.09,35.88,2863.63,9813651.44,24,13,82,true,year_round
+vanilla:cactus_fruit,Cactus Fruit,vanilla,fall,true,1733.52,1883.52,150.00,30.96,33.63,1733.52,5940763.40,15,13,55,true,year_round
+vanilla:cactus_fruit,Cactus Fruit,vanilla,winter,true,603.41,753.41,150.00,21.55,26.91,603.41,2067875.36,6,13,28,true,year_round
+vanilla:carrot,Carrot,vanilla,spring,false,527.38,527.38,0.00,18.84,18.84,527.38,1807347.75,9,4,28,true,seed_unknown
+vanilla:cauliflower,Cauliflower,vanilla,spring,false,425.98,585.98,160.00,15.21,20.93,425.98,1459844.17,2,13,25,true,
+vanilla:coffee_bean,Coffee Bean,vanilla,spring,false,-880.35,1619.65,2500.00,-15.72,28.92,-880.35,-3016950.01,23,11,55,true,
+vanilla:coffee_bean,Coffee Bean,vanilla,summer,false,-1866.22,633.78,2500.00,-66.65,22.63,-1866.22,-6395545.66,9,11,27,true,
+vanilla:corn,Corn,vanilla,summer,false,770.83,920.83,150.00,13.76,16.44,770.83,2641636.55,11,15,55,true,
+vanilla:corn,Corn,vanilla,fall,false,184.85,334.85,150.00,6.60,11.96,184.85,633472.38,4,15,27,true,
+vanilla:cranberries,Cranberries,vanilla,fall,false,804.51,1044.51,240.00,28.73,37.30,804.51,2757041.13,5,8,28,true,
+vanilla:eggplant,Eggplant,vanilla,fall,false,482.87,502.87,20.00,17.25,17.96,482.87,1654803.89,5,6,26,true,
+vanilla:fairy_rose,Fairy Rose,vanilla,fall,false,571.06,971.06,400.00,20.39,34.68,571.06,1957014.91,2,13,25,true,
+vanilla:fiber,Fiber,vanilla,spring,true,92.77,92.77,0.00,0.83,0.83,92.77,317905.92,15,8,106,true,seed_unknown;year_round
+vanilla:fiber,Fiber,vanilla,summer,true,68.03,68.03,0.00,0.81,0.81,68.03,233131.01,11,8,78,true,seed_unknown;year_round
+vanilla:fiber,Fiber,vanilla,fall,true,43.29,43.29,0.00,0.77,0.77,43.29,148356.10,7,8,50,true,seed_unknown;year_round
+vanilla:fiber,Fiber,vanilla,winter,true,18.55,18.55,0.00,0.66,0.66,18.55,63581.18,3,8,22,true,seed_unknown;year_round
+vanilla:garlic,Garlic,vanilla,spring,false,362.73,602.73,240.00,12.95,21.53,362.73,1243060.29,6,5,25,true,
+vanilla:grape,Grape,vanilla,fall,false,743.63,803.63,60.00,26.56,28.70,743.63,2548433.72,6,11,26,true,
+vanilla:green_bean,Green Bean,vanilla,spring,false,341.82,401.82,60.00,12.21,14.35,341.82,1171406.86,6,11,26,true,
+vanilla:hops,Hops,vanilla,summer,false,651.55,711.55,60.00,23.27,25.41,651.55,2232865.06,17,12,28,true,
+vanilla:hot_pepper,Hot Pepper,vanilla,summer,false,505.65,545.65,40.00,18.06,19.49,505.65,1732872.51,8,6,27,true,
+vanilla:kale,Kale,vanilla,spring,false,456.66,736.66,280.00,16.31,26.31,456.66,1564989.24,4,7,25,true,
+vanilla:melon,Melon,vanilla,summer,false,677.12,837.12,160.00,24.18,29.90,677.12,2320485.96,2,13,25,true,
+vanilla:parsnip,Parsnip,vanilla,spring,false,231.59,351.59,120.00,8.27,12.56,231.59,793658.50,6,5,25,true,
+vanilla:pineapple,Pineapple,vanilla,summer,false,1004.54,1004.54,0.00,35.88,35.88,1004.54,3442567.15,2,15,22,true,seed_unknown
+vanilla:poppy,Poppy,vanilla,summer,false,403.18,703.18,300.00,14.40,25.11,403.18,1381697.00,3,8,22,true,
+vanilla:potato,Potato,vanilla,spring,false,415.76,615.76,200.00,14.85,21.99,415.76,1424795.81,4,7,25,true,
+vanilla:powdermelon,Powdermelon,vanilla,winter,false,301.36,301.36,0.00,10.76,10.76,301.36,1032770.14,3,8,22,true,seed_unknown
+vanilla:pumpkin,Pumpkin,vanilla,fall,false,871.51,1071.51,200.00,31.13,38.27,871.51,2986671.62,2,14,27,true,
+vanilla:radish,Radish,vanilla,summer,false,442.73,602.73,160.00,15.81,21.53,442.73,1517220.29,4,7,25,true,
+vanilla:red_cabbage,Red Cabbage,vanilla,summer,false,1005.91,1305.91,300.00,35.93,46.64,1005.91,3447237.29,3,10,28,true,
+vanilla:rhubarb,Rhubarb,vanilla,spring,false,536.66,736.66,200.00,19.17,26.31,536.66,1839149.24,2,14,27,true,
+vanilla:starfruit,Starfruit,vanilla,summer,false,1711.36,2511.36,800.00,61.12,89.69,1711.36,5864817.87,2,14,27,true,
+vanilla:strawberry,Strawberry,vanilla,spring,false,916.79,1016.79,100.00,32.74,36.31,916.79,3141830.41,5,9,25,true,
+vanilla:summer_spangle,Summer Spangle,vanilla,summer,false,302.04,452.04,150.00,10.79,16.14,302.04,1035105.22,3,9,25,true,
+vanilla:summer_squash,Summer Squash,vanilla,summer,false,602.73,602.73,0.00,21.53,21.53,602.73,2065540.29,8,7,28,true,seed_unknown
+vanilla:sunflower,Sunflower,vanilla,summer,false,-396.37,803.63,1200.00,-7.08,14.35,-396.37,-1358346.28,6,9,49,true,
+vanilla:sunflower,Sunflower,vanilla,fall,false,-198.18,401.82,600.00,-7.08,14.35,-198.18,-679173.14,3,9,25,true,
+vanilla:sweet_gem_berry,Sweet Gem Berry,vanilla,fall,false,4022.71,5022.71,1000.00,143.67,179.38,4022.71,13785835.74,1,25,25,true,
+vanilla:taro_root,Taro Root,vanilla,summer,false,334.85,334.85,0.00,11.96,11.96,334.85,1147522.38,2,11,21,true,seed_unknown
+vanilla:tea_leaves,Tea Leaves,vanilla,spring,true,7701.49,7701.49,0.00,68.76,68.76,7701.49,26393014.80,92,21,112,true,seed_unknown;year_round
+vanilla:tea_leaves,Tea Leaves,vanilla,summer,true,5357.56,5357.56,0.00,63.78,63.78,5357.56,18360358.12,64,21,84,true,seed_unknown;year_round
+vanilla:tea_leaves,Tea Leaves,vanilla,fall,true,3013.63,3013.63,0.00,53.81,53.81,3013.63,10327701.44,36,21,56,true,seed_unknown;year_round
+vanilla:tea_leaves,Tea Leaves,vanilla,winter,true,669.70,669.70,0.00,23.92,23.92,669.70,2295044.77,8,21,28,true,seed_unknown;year_round
+vanilla:tomato,Tomato,vanilla,summer,false,468.06,518.06,50.00,16.72,18.50,468.06,1604044.10,5,12,28,true,
+vanilla:tulip,Tulip,vanilla,spring,false,120.91,200.91,80.00,4.32,7.18,120.91,414353.43,4,7,25,true,
+vanilla:unmilled_rice,Unmilled Rice,vanilla,spring,false,40.68,160.68,120.00,1.45,5.74,40.68,139415.07,3,9,25,true,
+vanilla:wheat,Wheat,vanilla,summer,false,414.13,544.13,130.00,7.40,9.72,414.13,1419213.87,13,5,53,true,
+vanilla:wheat,Wheat,vanilla,fall,false,191.14,251.14,60.00,6.83,8.97,191.14,655021.79,6,5,25,true,
+vanilla:yam,Yam,vanilla,fall,false,415.76,535.76,120.00,14.85,19.13,415.76,1424795.81,2,11,21,true,
