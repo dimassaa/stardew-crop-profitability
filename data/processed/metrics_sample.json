@@ -1,0 +1,302 @@
+[
+ {
+  "cropId": "vanilla:potato",
+  "season": "spring",
+  "scenario": {
+   "fertilizer": "deluxe",
+   "speedGro": false,
+   "tiller": false,
+   "agriculturist": false,
+   "processing": "raw",
+   "artisan": false,
+   "aging": false
+  },
+  "net": 415.756,
+  "netPerDay": 14.8484
+ },
+ {
+  "cropId": "vanilla:blueberry",
+  "season": "summer",
+  "scenario": {
+   "fertilizer": "deluxe",
+   "speedGro": false,
+   "tiller": true,
+   "agriculturist": false,
+   "processing": "raw",
+   "artisan": false,
+   "aging": false
+  },
+  "net": 732.822,
+  "netPerDay": 26.1722
+ },
+ {
+  "cropId": "vanilla:cranberries",
+  "season": "fall",
+  "scenario": {
+   "fertilizer": "deluxe",
+   "speedGro": false,
+   "tiller": true,
+   "agriculturist": false,
+   "processing": "raw",
+   "artisan": false,
+   "aging": false
+  },
+  "net": 908.9563,
+  "netPerDay": 32.4627
+ },
+ {
+  "cropId": "vanilla:corn",
+  "season": "summer",
+  "scenario": {
+   "fertilizer": "quality",
+   "speedGro": false,
+   "tiller": false,
+   "agriculturist": false,
+   "processing": "raw",
+   "artisan": false,
+   "aging": false
+  },
+  "net": 607.9688,
+  "netPerDay": 10.8566
+ },
+ {
+  "cropId": "vanilla:corn",
+  "season": "fall",
+  "scenario": {
+   "fertilizer": "quality",
+   "speedGro": true,
+   "tiller": false,
+   "agriculturist": true,
+   "processing": "raw",
+   "artisan": false,
+   "aging": false
+  },
+  "net": 194.5312,
+  "netPerDay": 6.9475
+ },
+ {
+  "cropId": "vanilla:starfruit",
+  "season": "summer",
+  "scenario": {
+   "fertilizer": "deluxe",
+   "speedGro": false,
+   "tiller": false,
+   "agriculturist": false,
+   "processing": "keg",
+   "artisan": true,
+   "aging": false
+  },
+  "net": 5500.0,
+  "netPerDay": 196.4286
+ },
+ {
+  "cropId": "vanilla:melon",
+  "season": "summer",
+  "scenario": {
+   "fertilizer": "quality",
+   "speedGro": false,
+   "tiller": false,
+   "agriculturist": false,
+   "processing": "keg_aged",
+   "artisan": true,
+   "aging": true
+  },
+  "net": 4040.0,
+  "netPerDay": 144.2857
+ },
+ {
+  "cropId": "vanilla:ancient_fruit",
+  "season": "spring",
+  "scenario": {
+   "fertilizer": "deluxe",
+   "speedGro": false,
+   "tiller": false,
+   "agriculturist": false,
+   "processing": "raw",
+   "artisan": false,
+   "aging": false
+  },
+  "net": 7366.645,
+  "netPerDay": 87.6982
+ },
+ {
+  "cropId": "vanilla:tea_leaves",
+  "season": "year_round",
+  "scenario": {
+   "fertilizer": "none",
+   "speedGro": false,
+   "tiller": false,
+   "agriculturist": false,
+   "processing": "raw",
+   "artisan": false,
+   "aging": false
+  },
+  "net": 5464.57,
+  "netPerDay": 48.7908
+ },
+ {
+  "cropId": "vanilla:fiber",
+  "season": "year_round",
+  "scenario": {
+   "fertilizer": "none",
+   "speedGro": false,
+   "tiller": false,
+   "agriculturist": false,
+   "processing": "raw",
+   "artisan": false,
+   "aging": false
+  },
+  "net": 85.4708,
+  "netPerDay": 0.7631
+ },
+ {
+  "cropId": "vanilla:hops",
+  "season": "summer",
+  "scenario": {
+   "fertilizer": "deluxe",
+   "speedGro": false,
+   "tiller": false,
+   "agriculturist": false,
+   "processing": "keg",
+   "artisan": true,
+   "aging": false
+  },
+  "net": 7080.0,
+  "netPerDay": 252.8571
+ },
+ {
+  "cropId": "vanilla:wheat",
+  "season": "summer",
+  "scenario": {
+   "fertilizer": "quality",
+   "speedGro": false,
+   "tiller": false,
+   "agriculturist": false,
+   "processing": "keg",
+   "artisan": true,
+   "aging": false
+  },
+  "net": 3510.0,
+  "netPerDay": 62.6786
+ },
+ {
+  "cropId": "vanilla:pumpkin",
+  "season": "fall",
+  "scenario": {
+   "fertilizer": "deluxe",
+   "speedGro": false,
+   "tiller": false,
+   "agriculturist": false,
+   "processing": "jar",
+   "artisan": true,
+   "aging": false
+  },
+  "net": 1732.0,
+  "netPerDay": 61.8571
+ },
+ {
+  "cropId": "vanilla:tomato",
+  "season": "summer",
+  "scenario": {
+   "fertilizer": "quality",
+   "speedGro": false,
+   "tiller": false,
+   "agriculturist": true,
+   "processing": "raw",
+   "artisan": false,
+   "aging": false
+  },
+  "net": 379.227,
+  "netPerDay": 13.5438
+ },
+ {
+  "cropId": "vanilla:grape",
+  "season": "fall",
+  "scenario": {
+   "fertilizer": "deluxe",
+   "speedGro": false,
+   "tiller": false,
+   "agriculturist": false,
+   "processing": "keg_aged",
+   "artisan": true,
+   "aging": true
+  },
+  "net": 3972.0,
+  "netPerDay": 141.8571
+ },
+ {
+  "cropId": "vanilla:sweet_gem_berry",
+  "season": "fall",
+  "scenario": {
+   "fertilizer": "quality",
+   "speedGro": false,
+   "tiller": false,
+   "agriculturist": false,
+   "processing": "raw",
+   "artisan": false,
+   "aging": false
+  },
+  "net": 3134.375,
+  "netPerDay": 111.942
+ },
+ {
+  "cropId": "vanilla:pineapple",
+  "season": "summer",
+  "scenario": {
+   "fertilizer": "deluxe",
+   "speedGro": false,
+   "tiller": true,
+   "agriculturist": false,
+   "processing": "raw",
+   "artisan": false,
+   "aging": false
+  },
+  "net": 1104.9968,
+  "netPerDay": 39.4642
+ },
+ {
+  "cropId": "sve:joja_berry",
+  "season": "summer",
+  "scenario": {
+   "fertilizer": "deluxe",
+   "speedGro": false,
+   "tiller": false,
+   "agriculturist": false,
+   "processing": "keg",
+   "artisan": true,
+   "aging": false
+  },
+  "net": 19194.1176,
+  "netPerDay": 342.7521
+ },
+ {
+  "cropId": "sve:butternut_squash",
+  "season": "summer",
+  "scenario": {
+   "fertilizer": "deluxe",
+   "speedGro": false,
+   "tiller": false,
+   "agriculturist": false,
+   "processing": "jar",
+   "artisan": true,
+   "aging": false
+  },
+  "net": 1200.0,
+  "netPerDay": 42.8571
+ },
+ {
+  "cropId": "sve:cucumber",
+  "season": "spring",
+  "scenario": {
+   "fertilizer": "quality",
+   "speedGro": false,
+   "tiller": false,
+   "agriculturist": true,
+   "processing": "raw",
+   "artisan": false,
+   "aging": false
+  },
+  "net": 910.3594,
+  "netPerDay": 32.5128
+ }
+]

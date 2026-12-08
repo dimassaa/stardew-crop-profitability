@@ -1,0 +1,134 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Stardew crop profitability</title>
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<div class="wrap">
+  <header class="top">
+    <div>
+      <h1>Stardew crop profitability</h1>
+      <p class="meta" id="meta-line">Loading dataset…</p>
+    </div>
+    <div class="filters" aria-label="Filters">
+      <div class="field">
+        <label for="f-season">Season</label>
+        <select id="f-season">
+          <option value="spring" selected>Spring</option>
+          <option value="summer">Summer</option>
+          <option value="fall">Fall</option>
+          <option value="year_round">Year-round</option>
+        </select>
+      </div>
+      <div class="field">
+        <label for="f-mod">Mod</label>
+        <select id="f-mod">
+          <option value="all" selected>All</option>
+          <option value="vanilla">Vanilla</option>
+          <option value="sve">SVE</option>
+        </select>
+      </div>
+      <div class="field">
+        <label for="f-fert">Fertilizer</label>
+        <select id="f-fert">
+          <option value="none">None</option>
+          <option value="quality">Quality</option>
+          <option value="deluxe" selected>Deluxe</option>
+        </select>
+      </div>
+      <div class="field">
+        <label for="f-speed">Speed-Gro</label>
+        <label class="toggle"><input type="checkbox" id="f-speed"> Deluxe</label>
+      </div>
+      <div class="field">
+        <label for="f-prof">Profession</label>
+        <select id="f-prof">
+          <option value="none" selected>None</option>
+          <option value="tiller">Tiller</option>
+          <option value="agri">Agriculturist</option>
+          <option value="both">Tiller + Agri</option>
+        </select>
+      </div>
+      <div class="field">
+        <label for="f-proc">Processing</label>
+        <select id="f-proc">
+          <option value="raw" selected>Raw</option>
+          <option value="keg">Keg</option>
+          <option value="keg_aged">Keg + aged</option>
+          <option value="jar">Jar</option>
+        </select>
+      </div>
+      <div class="field">
+        <label for="f-metric">Metric</label>
+        <select id="f-metric">
+          <option value="net" selected>Net</option>
+          <option value="gross">Gross</option>
+        </select>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <section class="kpi-row" id="kpis" aria-label="Key numbers"></section>
+
+    <section class="block" id="block-ranking">
+      <div class="block-head">
+        <h2>Net gold per day per tile — top 20</h2>
+        <p class="caption" id="ranking-caption"></p>
+      </div>
+      <div class="rank-list" id="ranking-list"></div>
+      <p class="caption" id="ranking-note" style="margin-top:10px"></p>
+    </section>
+
+    <section class="block" id="block-timeline">
+      <div class="block-head">
+        <h2>Cumulative profit by day</h2>
+        <p class="caption">Tick up to five rows above. Step line, gold per tile.</p>
+      </div>
+      <div class="legend" id="timeline-legend" style="margin:0 0 4px"></div>
+      <div class="chart" id="timeline-chart" role="img" aria-label="Cumulative net gold by day for selected crops"></div>
+    </section>
+
+    <section class="block" id="block-quality">
+      <div class="block-head">
+        <h2>Quality breakdown at Farming 10</h2>
+        <p class="caption">Share of harvest quality; EV is the expected sell multiplier.</p>
+      </div>
+      <div class="quality-grid" id="quality-bars"></div>
+      <div class="legend" id="quality-legend"></div>
+    </section>
+
+    <section class="block" id="block-artisan">
+      <div class="block-head">
+        <h2>Artisan value per item</h2>
+        <p class="caption" id="artisan-caption"></p>
+      </div>
+      <div class="chart" id="artisan-chart" role="img" aria-label="Raw versus processed value per item"></div>
+    </section>
+
+    <section class="block" id="block-heatmap">
+      <div class="block-head">
+        <h2>Planting-window heatmap</h2>
+        <p class="caption">Net per tile if planted on that day; the season boundary is fixed.</p>
+      </div>
+      <div class="heat-scroll" id="heatmap"></div>
+      <div class="heat-legend" id="heat-legend"></div>
+    </section>
+  </main>
+
+  <footer id="footer"></footer>
+</div>
+
+<aside id="drilldown" hidden role="dialog" aria-labelledby="drill-title" aria-modal="false">
+  <button class="drill-close" id="drill-close" aria-label="Close details">&times;</button>
+  <div id="drill-body"></div>
+</aside>
+
+<script src="vendor/echarts.min.js"></script>
+<script src="data.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
