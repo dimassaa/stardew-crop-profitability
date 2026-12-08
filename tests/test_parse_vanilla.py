@@ -13,7 +13,7 @@ from scripts.parse_vanilla import ParseError, parse_vanilla_crops
 
 ENVELOPE = json.loads(Path("data/raw/vanilla/crops.json").read_text(encoding="utf-8"))
 FIXTURE = ENVELOPE["content"]
-CROPS = parse_vanilla_crops(FIXTURE, ENVELOPE["source_version"])
+CROPS = parse_vanilla_crops(FIXTURE, source_version=ENVELOPE["source_version"])
 
 EXPECTED_NAMES = {
     "Amaranth",
@@ -78,14 +78,14 @@ def test_pinned_crop_set():
 def test_parsnip():
     c = by_name(CROPS)["Parsnip"]
     assert (c.phases, c.seed_price, c.sell_price) == ((1, 1, 1, 1), 20, 35)
-    assert c.wiki_gpd == (3.75, None)
+    assert c.wiki_gpd == (3.75,)
 
 
 def test_potato_extra_units():
     c = by_name(CROPS)["Potato"]
     assert c.extra_harvest_chance == pytest.approx(0.2)
     assert c.growth_days() == 6 and c.harvest_min == 1 and c.harvest_max == 1
-    assert c.wiki_gpd[1] == pytest.approx(8.33, abs=0.01)
+    assert c.wiki_gpd == pytest.approx((5.0, 8.33))
 
 
 def test_blueberry_and_corn():
@@ -194,8 +194,8 @@ def test_wiki_gpd_values():
     assert crops["Strawberry"].wiki_gpd == (20.83, 11.67)
     # Fiber and Tea Leaves print no gold-per-day cell.
     assert crops["Fiber"].wiki_gpd is None and crops["Tea Leaves"].wiki_gpd is None
-    # Coffee Bean prints three variants; the model keeps the first two.
-    assert crops["Coffee Bean"].wiki_gpd == (-20.74, 20.77)
+    # Coffee Bean prints three variants; every printed value is kept.
+    assert crops["Coffee Bean"].wiki_gpd == pytest.approx((-20.74, 20.77, 25.56))
     assert "3 gold/day values" in crops["Coffee Bean"].notes
 
 

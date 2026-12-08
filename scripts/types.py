@@ -28,7 +28,9 @@ class Crop:
     source_url: str
     source_version: str
     notes: str = ""
-    wiki_gpd: tuple[float, float | None] | None = None  # validation only
+    # Validation only: every gold/day the page prints, in printed order. Values
+    # are variants (season window, extra produce, free seeds), not a base/bonus pair.
+    wiki_gpd: tuple[float, ...] | None = None
 
     def growth_days(self) -> int:
         return sum(self.phases)

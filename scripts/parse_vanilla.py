@@ -32,6 +32,23 @@ _SEASON_SECTIONS = {
     "fall crops": "fall",
     "winter crops": "winter",
 }
+# Per-crop pages carry the same seasons as categories. Categories win over
+# page sections because a section header cannot list every season (Coffee Bean
+# is filed under Spring only, while its own page says Spring and Summer).
+_CATEGORY_SEASONS = _SEASON_SECTIONS
+
+# Crop types named by the individual pages' lead sentences. Crop pages are not
+# in a Fruits/Flowers category, so the type comes from the pinned page text.
+_TYPE_NAMES = ("Fruits", "Vegetables", "Flowers")
+# A fruit goes into a Keg as wine, a vegetable as juice; flowers are not processed.
+_TYPE_PRODUCTS = {"Fruits": "wine", "Vegetables": "juice", "Flowers": None}
+# Products the page names explicitly; these bypass the fruit/vegetable mapping.
+_ARTISAN_OVERRIDES = {
+    "Wheat": "beer",
+    "Hops": "ale",
+    "Coffee Bean": "coffee",
+    "Tea Leaves": "tea",
+}
 
 # Festivals that sell seeds directly. Matched before the vendor icons because a
 # festival stall is still listed with the seller's icon (e.g. Strawberry seeds
@@ -154,6 +171,33 @@ def _seasons_from_prose(prose: str) -> list[str]:
     return found
 
 
+def _seasons_from_categories(categories: list[str]) -> tuple[str, ...]:
+    found = {
+        _CATEGORY_SEASONS[value.lower()]
+        for value in categories
+        if value.lower() in _CATEGORY_SEASONS
+    }
+    return tuple(season for season in SEASONS if season in found)
+
+
+def _crop_type(name: str, entry: dict) -> str | None:
+    """Read the crop type from its page metadata.
+
+    The fetched entry keeps the lead sentence's link target under ``type``. The
+    category fallback exists because a hand-authored meta entry may only carry
+    categories; multiple conflicting types raise instead of picking one.
+    """
+    explicit = entry.get("type")
+    if explicit is not None:
+        if explicit not in _TYPE_NAMES:
+            raise ParseError(f"{name}: unknown crop type {explicit!r}")
+        return explicit
+    from_categories = {value for value in entry["categories"] if value in _TYPE_NAMES}
+    if len(from_categories) > 1:
+        raise ParseError(f"{name}: categories name several crop types: {sorted(from_categories)}")
+    return from_categories.pop() if from_categories else None
+
+
 def _seed_source(cell: str, notes: list[str]) -> tuple[int | None, str]:
     """Classify the seed cell into (seed_price, availability)."""
     for festival in _FESTIVALS:
@@ -262,7 +306,10 @@ def _parse_section(
     artisan: str | None,
     source_version: str,
     multi_season: bool,
+    meta_entry: dict | None = None,
 ) -> Crop:
+    """Build one Crop. `artisan` is the page-derived keg product, used only
+    without `meta_entry`; the metadata supplies seasons and type when present."""
     table_match = re.search(r"^\{\|.*?^\|\}\s*$", body, re.S | re.M)
     if table_match is None:
         raise ParseError(f"{name}: no wikitable")
@@ -291,13 +338,9 @@ def _parse_section(
         raise ParseError(f"{name}: regrowth")
 
     gpd_values = [float(value) for _, value in _WIKI_GPD.findall(body)]
-    wiki_gpd: tuple[float, float | None] | None = None
-    if gpd_values:
-        base = gpd_values[0]
-        bonus = gpd_values[1] if len(gpd_values) > 1 else None
-        wiki_gpd = (base, bonus)
-        if len(gpd_values) > 2:
-            notes.append(f"page prints {len(gpd_values)} gold/day values; first two kept")
+    wiki_gpd = tuple(gpd_values) if gpd_values else None
+    if len(gpd_values) > 2:
+        notes.append(f"page prints {len(gpd_values)} gold/day values (variants kept in order)")
 
     seed_cells = _split_cells(rows[1])
     if not seed_cells:
@@ -310,10 +353,16 @@ def _parse_section(
         seasons = [season] + [value for value in seasons if value != season]
     if multi_season and not prose_seasons:
         # Corn, Sunflower, and Wheat print "Can be grown in ..."; Coffee Bean does
-        # not, and is named only in the page intro's multi-season list.
+        # not and is named only in the page intro's multi-season list.
         notes.append(
             "page intro lists this crop as multi-season; section prints no season list"
         )
+    if meta_entry is not None:
+        category_seasons = _seasons_from_categories(meta_entry["categories"])
+        if category_seasons:
+            seasons = list(category_seasons)
+        else:
+            notes.append("no '<season> crops' category; page section seasons kept")
     if not seasons:
         low = prose.lower()
         if any(marker in low for marker in ("greenhouse", "garden pot", "ginger island")):
@@ -326,6 +375,16 @@ def _parse_section(
         else:
             raise ParseError(f"{name}: seasons")
     seasons = tuple(value for value in SEASONS if value in seasons)
+
+    if meta_entry is not None:
+        crop_type = _crop_type(name, meta_entry)
+        artisan = _ARTISAN_OVERRIDES.get(name) or _TYPE_PRODUCTS.get(crop_type)
+        if crop_type is None and artisan is None:
+            # No type link in the page's lead sentence: leave the artisan block
+            # empty rather than infer a type from nearby crops.
+            notes.append(
+                "crop page states no fruit/vegetable/flower type; artisan product left unset"
+            )
 
     harvest_min, harvest_max = _harvest_units(prose)
     chance = _extra_harvest_chance(prose)
@@ -356,15 +415,24 @@ def _parse_section(
 
 
 def parse_vanilla_crops(
-    wikitext: str, source_version: str = DEFAULT_SOURCE_VERSION
+    wikitext: str,
+    meta: dict[str, dict] | None = None,
+    *,
+    source_version: str = DEFAULT_SOURCE_VERSION,
 ) -> list[Crop]:
     """Parse the `Crops` page wikitext into one Crop per crop section.
 
-    `source_version` is copied verbatim from the raw envelope (``revid:<id>``);
-    pass it whenever the envelope is available so provenance stays pinned.
-    Sections that only describe seed packets (Mixed Seeds, Wild Seeds) hold no
-    crop table and are skipped; a crop section with a table but missing fields
-    raises `ParseError`.
+    `meta` is the decoded content of ``data/raw/vanilla/crop_meta.json``:
+    ``{name: {"categories": [...], "lastrevid": N, "type": ...}}``. When given,
+    per-page categories supply seasons and the page type supplies the artisan
+    product, because the Crops page cannot express either for every crop. When
+    omitted, page-section seasons and page-printed keg products are kept.
+
+    `source_version` is copied verbatim from the raw envelope (``revid:<id>``)
+    and is keyword-only so a bare revision string cannot be mistaken for
+    `meta`. Sections that only describe seed packets (Mixed Seeds, Wild Seeds)
+    hold no crop table and are skipped; a crop section with a table but missing
+    fields raises `ParseError`.
     """
     lines = wikitext.splitlines()
     season: str | None = None
@@ -406,6 +474,11 @@ def parse_vanilla_crops(
             # Seed-packet summaries (Mixed Seeds, Mixed Flower Seeds, Wild Seeds)
             # have no growth table: they are not crops in the model's sense.
             continue
+        meta_entry = None
+        if meta is not None:
+            meta_entry = meta.get(name)
+            if meta_entry is None:
+                raise ParseError(f"{name}: no crop_meta entry")
         crop = _parse_section(
             section_season,
             name,
@@ -414,6 +487,7 @@ def parse_vanilla_crops(
             overrides.get(name),
             source_version,
             name in multi_season,
+            meta_entry=meta_entry,
         )
         existing = crops.get(name)
         if existing is None:
