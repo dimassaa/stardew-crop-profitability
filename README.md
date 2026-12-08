@@ -1,10 +1,10 @@
 # Stardew Crop Profitability
 
-**Which crop should you plant?** A pinned, auditable profit model for Stardew Valley 1.6 and Stardew Valley Expanded 1.15.11, with an offline dashboard, static charts, and a wiki cross-check.
+**Which crop should you plant?** A pinned, auditable profit model for Stardew Valley 1.6 and Stardew Valley Expanded 1.15.11, with an offline dashboard, a season planner, static charts, and a wiki cross-check.
 
-![Dashboard overview: filters, headline numbers, and the spring crop ranking](docs/images/dashboard-overview.png)
+![Planner and headline numbers: date, gold, tiles, recommended mix, and the spring ranking below](docs/images/dashboard-overview.png)
 
-Most crop guides compare raw sell prices. This project simulates the whole planting: seed cost per cycle, the days a tile is actually occupied, multi-season windows, regrow intervals, extra produce, quality rolls, Speed-Gro, professions, and keg/jar/cask processing. Every number is traceable to a pinned snapshot: Stardew Valley Wiki revisions and a specific SVE commit.
+Most crop guides compare raw sell prices. This project simulates the whole planting: seed cost per cycle, the days a tile is actually occupied, multi-season windows, regrow intervals, extra produce, quality rolls, Speed-Gro, professions, and keg/jar/cask processing. The planner turns those numbers into a concrete answer for your own save: date, gold, and free tiles in, recommended crop mix and expected profit out. Every number is traceable to a pinned snapshot: Stardew Valley Wiki revisions and a specific SVE commit.
 
 ## At a glance
 
@@ -27,6 +27,16 @@ Deluxe fertilizer, Farming 10, standard farm outdoor soil, net gold per day per 
 | Fall | Sweet Gem Berry | 143.67 | 28 d | Joja Veggie | 242.14 | 28 d |
 
 The 84-day entries are multi-season crops, not 28-day crops: they are planted in spring and keep producing through fall, so the denominator carries the whole window and the seed cost. The dashboard marks those rows with an `84d` chip. SVE rows are single-source from the pinned mod repository; see [Data provenance](#data-provenance-and-validation).
+
+## Plan a planting
+
+The planner answers the practical question: *I am on day D with G gold and T free tiles — what should I plant for the rest of the season?* It uses the same pinned data pack as the charts, so there is no second model to drift.
+
+![Planner: date, gold, tiles, fertilizer, SVE and processing inputs; recommended mix, expected net, seed cost, ROI, and single-crop alternatives](docs/images/planner.png)
+
+Inputs: season and day, gold available, free tiles, fertilizer, Deluxe Speed-Gro, include SVE, processing mode (raw, keg, keg + aged, jar), and professions (Tiller / Agriculturist / both, plus Artisan for processed goods). Output: a recommended tile allocation, expected net after seeds, seed cost, ROI, and the best single-crop alternatives.
+
+The allocation is a near-optimal 2-crop search, not a global integer solver: it evaluates single-crop all-in plans plus the budget/slots vertices for every crop pair, then picks the best total. The budget is seed-only; fertilizer and machine costs are not charged, and processed mode assumes enough kegs/jars for every harvest. Crops with no gold seed price are excluded because a zero-cost seed would invent a marketplace fact.
 
 ## The dashboard
 
@@ -223,7 +233,7 @@ python3 -m venv .venv
 .venv/bin/pytest -q
 ```
 
-The suite covers parsers with saved snapshots, model edge cases, wiki validation, dashboard data parity between Python and JavaScript, icon coverage, and chart outputs. Current snapshot: 112 tests passing.
+The suite covers parsers with saved snapshots, model edge cases, wiki validation, dashboard data parity between Python and JavaScript, icon coverage, and chart outputs. Current snapshot: 114 tests passing.
 
 ## Limitations
 
@@ -231,14 +241,15 @@ The suite covers parsers with saved snapshots, model edge cases, wiki validation
 - Greenhouse, Ginger Island, winter-only outdoor crops, and year-round crops in the seasonal rankings are excluded. Year-round crops (Tea Leaves, Fiber, Cactus Fruit) have a separate 112-day group.
 - 16 rows have no gold seed price (9 vanilla, 7 SVE), including Ancient Fruit and the SVE barter/drop seeds. They are gross-only with a `seed cost unknown` flag; a zero seed cost would invent a marketplace fact.
 - No Seed Maker economics. Fertilizer purchase cost, scarecrow/sprinkler overhead, and labor are not charged.
-- Processed per-tile figures assume unlimited kegs/jars; the artisan panel isolates the machine-bound view.
+- Processed per-tile figures assume unlimited kegs/jars; the artisan panel isolates the machine-bound view. The planner uses the same assumption and a seed-only budget; fertilizer and machine costs are not charged.
+- The planner's allocation is a near-optimal 2-crop search, not a global integer solver. It is labelled as a recommendation; the full ranking remains the authoritative table.
 - SVE numbers are single-source. Fertilizer and Joja-price alternatives are reported as warnings, not modeled as ranking rows.
 - Outputs are deterministic expectations: no RNG variance, daily-luck double harvests, or confidence intervals.
 
 ## Project layout
 
 ```
-dashboard/            offline HTML/CSS/JS app, data.js, vendored ECharts, icons
+dashboard/            offline HTML/CSS/JS app, planner.js, data.js, vendored ECharts, icons
 data/raw/             pinned snapshots: wiki wikitext, SVE JSON, sha256 metadata
 data/processed/       crops.csv/json, summary.csv, quality_ev.csv, validation report
 scripts/              fetch, parsers, model, validator, exporters, icon fetcher
