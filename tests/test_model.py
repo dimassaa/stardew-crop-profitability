@@ -6,10 +6,8 @@ extra-harvest cap, level-scaled stacks) use synthetic crops because no real
 crop exercises them.
 
 Pinned production values assume none fertilizer, Farming 10, no profession
-(EV = 1.18795). One pinned value is deliberately not reproduced verbatim:
-Blueberry's 22.5989/day drops the game's 2% extra-blueberry loop; the code
-(marked below) does not, and the pin's own arithmetic is reproduced by zeroing
-that chance.
+(EV = 1.18795). Quality is rolled for exactly one item per harvest (Crop.harvest),
+so multi-stack crops get `EV + (units - 1)` per harvest, not `units * EV`.
 """
 
 from __future__ import annotations
@@ -27,6 +25,7 @@ from scripts.model import (
     artisan_value,
     expected_units,
     growth_days_with_boost,
+    harvest_revenue,
     price_per_unit,
     quality_distribution,
     quality_multiplier,
@@ -111,7 +110,7 @@ def test_potato_extra_units():
     result = simulate(potato(), "spring", Scenario())
     assert len(result.harvests) == 4
     assert result.harvests[0].units == pytest.approx(1.25)
-    assert result.net_per_day == pytest.approx(9.82786, abs=1e-3)
+    assert result.net_per_day == pytest.approx(9.290857, abs=1e-3)
 
 
 def test_blueberry_regrow():
@@ -120,10 +119,10 @@ def test_blueberry_regrow():
     # The 2% extra-blueberry loop (Crop.cs 582-587) applies to multi-stack
     # crops too, so expected units are 3 + 0.02/0.98, not 3.
     assert result.harvests[0].units == pytest.approx(3 + 0.02 / 0.98)
-    assert result.net_per_day == pytest.approx(22.77210, abs=1e-3)
-    # Pinned 22.5989 is this same chain with the extra loop removed.
+    assert result.net_per_day == pytest.approx(20.059701, abs=1e-3)
+    # With the extra loop removed: 3 units, one quality item, two normal.
     no_extra = simulate(replace(blueberry(), extra_harvest_chance=0.0), "summer", Scenario())
-    assert no_extra.net_per_day == pytest.approx(22.5989, abs=1e-3)
+    assert no_extra.net_per_day == pytest.approx(19.9139, abs=1e-3)
 
 
 def test_corn_multi_season():
@@ -393,3 +392,10 @@ def test_window_charges_the_tile_not_the_last_harvest():
     assert result.harvests[-1].day == 25
     assert result.window_days == 28
     assert result.net_per_day == pytest.approx(result.net / 28)
+
+
+def test_quality_applies_to_one_item_of_a_multi_stack():
+    # Crop.harvest rolls quality once; the rest of the stack is normal quality.
+    crop = replace(parsnip(), sell_price=100)
+    assert harvest_revenue(crop, Scenario(), 10, 3.0) == pytest.approx(100 * (1.18795 + 2))
+    assert harvest_revenue(crop, Scenario(), 10, 3.25) == pytest.approx(100 * (1.18795 + 2.25))

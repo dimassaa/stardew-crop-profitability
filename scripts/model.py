@@ -314,6 +314,31 @@ def price_per_unit(
     return value
 
 
+def harvest_revenue(
+    crop: Crop, scenario: Scenario, farming_level: int, units: float
+) -> float:
+    """Expected gold from one harvest of `units` items.
+
+    `Crop.harvest` rolls quality for exactly one item and creates the remaining
+    `units - 1` items at normal quality, so quality EV applies to one item, not
+    to the whole stack. Processed goods ignore input quality and multiply the
+    full stack by the machine value.
+    """
+    if scenario.processing == "raw":
+        ev = quality_multiplier(scenario.fertilizer, farming_level)
+        value = crop.sell_price * (ev + max(0.0, units - 1.0))
+        if scenario.tiller:
+            value *= TILLER_MULT
+        return value
+    value, _ = artisan_value(
+        crop,
+        scenario.processing,
+        artisan=scenario.artisan,
+        aging=scenario.aging,
+    )
+    return value * units
+
+
 def artisan_rows(crops: list[Crop]) -> list[dict]:
     """Per-crop processed value versus raw value, per artisan mode.
 
@@ -395,13 +420,13 @@ def simulate(
     """
     window = season_window(crop, start_season)
     growth = growth_days_with_boost(crop, scenario.growth_boost())
-    unit_price = price_per_unit(crop, scenario, farming_level)
-    if unit_price is None:
+    units = expected_units(crop, farming_level)
+    if scenario.processing != "raw" and crop.artisan_product is None:
         raise UnsupportedProcessing(
             f"{crop.id}: processing {scenario.processing!r} is not supported for "
             f"{crop.name}"
         )
-    units = expected_units(crop, farming_level)
+    revenue_per_harvest = harvest_revenue(crop, scenario, farming_level, units)
     # A seed with no gold price is a gross-only row; the cost is unknown, and
     # treating it as free is the wiki convention, not a marketplace fact.
     seed_price = crop.seed_price or 0
@@ -421,7 +446,7 @@ def simulate(
             seed_cost = float(seed_price * cycles)
 
     harvests = tuple(
-        Harvest(day=day, units=units, revenue=units * unit_price)
+        Harvest(day=day, units=units, revenue=revenue_per_harvest)
         for day in harvest_days
     )
     gross = sum(harvest.revenue for harvest in harvests)
