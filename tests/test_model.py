@@ -100,10 +100,10 @@ def make_crop(**overrides: object) -> Crop:
 
 def test_parsnip_season():
     result = simulate(parsnip(), "spring", Scenario())
-    assert result.harvests[-1].day == 28
-    assert len(result.harvests) == 7
-    assert result.net == pytest.approx(151.04775, abs=1e-2)
-    assert result.net_per_day == pytest.approx(5.39456, abs=1e-3)
+    # 4 growth days -> first harvest day 5, then every 4 days: 5..25 (6 cycles).
+    assert [h.day for h in result.harvests] == [5, 9, 13, 17, 21, 25]
+    assert result.net == pytest.approx(129.4695, abs=1e-2)
+    assert result.net_per_day == pytest.approx(4.62391, abs=1e-3)
 
 
 def test_potato_extra_units():
@@ -115,7 +115,7 @@ def test_potato_extra_units():
 
 def test_blueberry_regrow():
     result = simulate(blueberry(), "summer", Scenario())
-    assert [harvest.day for harvest in result.harvests] == [13, 17, 21, 25]
+    assert [harvest.day for harvest in result.harvests] == [14, 18, 22, 26]
     # The 2% extra-blueberry loop (Crop.cs 582-587) applies to multi-stack
     # crops too, so expected units are 3 + 0.02/0.98, not 3.
     assert result.harvests[0].units == pytest.approx(3 + 0.02 / 0.98)
@@ -136,7 +136,7 @@ def test_ancient_fruit_window():
     crop = ancient_fruit()
     result = simulate(crop, "spring", Scenario())
     assert result.window_days == 84
-    assert len(result.harvests) == 9
+    assert len(result.harvests) == 8
     # Ancient Fruit seeds are crafted: no gold price, so net is gross here.
     assert crop.seed_price is None
     assert result.seed_cost == 0
@@ -144,12 +144,12 @@ def test_ancient_fruit_window():
     # The pinned 68.8137/day assumes a 100 g seed; with that cost the rest of
     # the chain (window, harvest count, EV) reproduces exactly.
     with_seed = simulate(replace(crop, seed_price=100), "spring", Scenario())
-    assert with_seed.net_per_day == pytest.approx(68.8137, abs=1e-2)
+    assert with_seed.net_per_day == pytest.approx(61.03548, abs=1e-2)
 
 
 def test_tiller():
     result = simulate(parsnip(), "spring", Scenario(tiller=True))
-    assert result.net_per_day == pytest.approx(6.43402, abs=1e-3)
+    assert result.net_per_day == pytest.approx(5.51487, abs=1e-3)
 
 
 def test_quality_ev_at_farming_10():
@@ -357,7 +357,7 @@ def test_stack_max_scales_with_level():
 def test_single_harvest_pays_one_seed_per_cycle():
     crop = make_crop(phases=(5,), seed_price=10, sell_price=100)
     result = simulate(crop, "spring", Scenario())
-    assert len(result.harvests) == 5  # 28 // 5
+    assert len(result.harvests) == 5  # first at day 6, then every 5 through day 26
     assert result.seed_cost == 50
     unit_price = 100 * quality_multiplier("none", 10)
     assert result.net == pytest.approx(5 * unit_price - 50)
@@ -366,7 +366,7 @@ def test_single_harvest_pays_one_seed_per_cycle():
 def test_regrow_pays_one_seed():
     crop = make_crop(phases=(5,), regrow_days=4, seed_price=10, sell_price=100)
     result = simulate(crop, "spring", Scenario())
-    assert [harvest.day for harvest in result.harvests] == [5, 9, 13, 17, 21, 25]
+    assert [harvest.day for harvest in result.harvests] == [6, 10, 14, 18, 22, 26]
     assert result.seed_cost == 10
 
 
@@ -389,7 +389,7 @@ def test_planting_out_of_season_is_infeasible():
 def test_window_charges_the_tile_not_the_last_harvest():
     # Regrow crop: last harvest on day 25, but the tile is occupied 28 days.
     result = simulate(blueberry(), "summer", Scenario())
-    assert result.harvests[-1].day == 25
+    assert result.harvests[-1].day == 26
     assert result.window_days == 28
     assert result.net_per_day == pytest.approx(result.net / 28)
 

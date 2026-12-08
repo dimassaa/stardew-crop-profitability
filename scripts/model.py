@@ -433,17 +433,21 @@ def simulate(
 
     harvest_days: list[int] = []
     seed_cost = 0.0
-    if window > 0 and 0 < growth <= window:
+    # Game timing: a crop with N growth days is ready on day N+1 (it grows
+    # overnight), so the first harvest is at growth+1, not growth.
+    if window > 0 and 0 < growth and growth + 1 <= window:
         if crop.regrow_days:
-            day = growth
+            day = growth + 1
             while day <= window:
                 harvest_days.append(day)
                 day += crop.regrow_days
             seed_cost = float(seed_price)
         else:
-            cycles = window // growth
-            harvest_days = [growth * cycle for cycle in range(1, cycles + 1)]
-            seed_cost = float(seed_price * cycles)
+            day = growth + 1
+            while day <= window:
+                harvest_days.append(day)
+                day += growth
+            seed_cost = float(seed_price * len(harvest_days))
 
     harvests = tuple(
         Harvest(day=day, units=units, revenue=revenue_per_harvest)
@@ -477,7 +481,7 @@ def simulate_cycle(
     """
     window = season_window(crop, start_season)
     growth = crop.growth_days()
-    if window <= 0 or growth <= 0 or growth > window:
+    if window <= 0 or growth <= 0 or growth + 1 > window:
         return (0.0, 0)
 
     if use_extra_units:
@@ -487,7 +491,9 @@ def simulate_cycle(
     seed_price = crop.seed_price or 0
 
     if crop.regrow_days:
-        harvests = 1 + (window - growth) // crop.regrow_days
+        # First harvest on growth+1; the wiki's day count is growth + (n-1)*r,
+        # i.e. the day before the last harvest, for both single and regrow crops.
+        harvests = 1 + (window - growth - 1) // crop.regrow_days
         days = growth + (harvests - 1) * crop.regrow_days
         net = harvests * crop.sell_price * units - seed_price
     else:
