@@ -606,6 +606,142 @@
     if (artisanChart) artisanChart.resize();
   });
 
+  // ---------- planner ----------
+  function plannerInput() {
+    var profession = document.getElementById("p-prof").value;
+    return {
+      season: document.getElementById("p-season").value,
+      day: document.getElementById("p-day").value,
+      budget: document.getElementById("p-gold").value,
+      slots: document.getElementById("p-slots").value,
+      fertilizer: document.getElementById("p-fert").value,
+      speedGro: document.getElementById("p-speed").checked,
+      sve: document.getElementById("p-sve").checked,
+      processing: document.getElementById("p-proc").value,
+      tiller: profession === "tiller" || profession === "both",
+      agriculturist: profession === "agri" || profession === "both",
+      artisan: document.getElementById("p-artisan").checked
+    };
+  }
+
+  function cropLabel(crop) {
+    return '<span class="crop-cell"><img src="' + esc(crop.icon) + '" alt="" width="18" height="18">' +
+      esc(crop.name) + (crop.mod === "sve" ? "<small>SVE</small>" : "") + "</span>";
+  }
+
+  function plannerNote(result, input) {
+    var parts = [];
+    if (result.winter) {
+      parts.push("Winter outdoor planting is not modeled. Use the greenhouse or wait for spring.");
+    } else if (result.best) {
+      parts.push("Seed cost and seed-only budget. Fertilizer and machine costs are not charged.");
+      if (input.processing !== "raw") {
+        parts.push("Processed mode assumes enough kegs/jars for every harvest.");
+      }
+      if (result.best.remainingSlots > 0) {
+        parts.push(result.best.remainingSlots + " tiles left unused.");
+      }
+      if (result.best.remainingGold > 0) {
+        parts.push(fmt(result.best.remainingGold) + " gold left unspent.");
+      }
+      if (result.skipped.seedUnknown > 0) {
+        parts.push(result.skipped.seedUnknown + " crops excluded: no gold seed price.");
+      }
+      if (input.sve) {
+        parts.push("SVE rows are single-source from the pinned mod repository.");
+      }
+    } else {
+      if (result.skipped.tooExpensive > 0) {
+        parts.push(result.skipped.tooExpensive + " crops need more gold than the budget.");
+      }
+      if (result.skipped.noHarvest > 0) {
+        parts.push(result.skipped.noHarvest + " crops cannot mature before the window ends.");
+      }
+      if (result.skipped.seedUnknown > 0) {
+        parts.push(result.skipped.seedUnknown + " crops excluded: no gold seed price.");
+      }
+      parts.push("Raise the budget or tile count, move the day earlier, or change the processing mode.");
+    }
+    return parts.join(" ");
+  }
+
+  function renderPlanner() {
+    if (!window.CropPlanner) return;
+    var input = plannerInput();
+    var result = window.CropPlanner.plan(P, input);
+    document.getElementById("p-artisan").disabled = input.processing === "raw";
+    var out = document.getElementById("planner-results");
+    document.getElementById("planner-note").textContent = plannerNote(result, input);
+
+    if (result.winter) {
+      out.innerHTML = '<div class="p-empty"><strong>Winter: no outdoor planting model.</strong>' +
+        "The dataset covers spring, summer, and fall outdoor crops. " +
+        "Use the greenhouse or wait for spring.</div>";
+      return;
+    }
+    if (!result.best) {
+      out.innerHTML = '<div class="p-empty"><strong>No profitable crop fits these constraints.</strong>' +
+        "Try a different date, budget, or processing mode.</div>";
+      return;
+    }
+
+    var best = result.best;
+    var kpis =
+      '<div class="p-kpis">' +
+        '<div class="p-kpi"><span>Expected net</span><strong class="gold">' + fmt(best.totalNet) +
+          '</strong><small>gold after seeds</small></div>' +
+        '<div class="p-kpi"><span>Seed cost</span><strong>' + fmt(best.totalCost) +
+          '</strong><small>of ' + fmt(input.budget) + "</small></div>" +
+        '<div class="p-kpi"><span>Tiles</span><strong>' + best.tiles +
+          '</strong><small>of ' + input.slots + "</small></div>" +
+        '<div class="p-kpi"><span>ROI</span><strong>' + best.roi.toFixed(2) +
+          '×</strong><small>net per seed gold</small></div>' +
+      "</div>";
+
+    var rows = best.rows.map(function (row) {
+      var share = best.totalNet > 0 ? Math.round(row.totalNet / best.totalNet * 100) : 0;
+      return "<tr><td>" + cropLabel(row.crop) +
+        '<span class="plan-share"><span style="width:' + share + '%"></span></span></td>' +
+        "<td>" + row.tiles + "</td><td>" + fmt(row.totalCost) + "</td>" +
+        "<td>" + fmt(row.totalNet) + "</td>" +
+        "<td>" + row.harvests + " · " + row.firstHarvest + "–" + row.lastHarvest + " d</td></tr>";
+    }).join("");
+    var table =
+      '<p class="p-section-title">Recommended plan</p>' +
+      '<table class="plan-table"><thead><tr><th>Crop</th><th>Tiles</th><th>Seed</th>' +
+      "<th>Net</th><th>Harvests</th></tr></thead><tbody>" + rows + "</tbody></table>";
+
+    var alternatives = result.alternatives.slice(0, 5).map(function (row) {
+      return "<tr><td>" + cropLabel(row.crop) + "</td>" +
+        "<td>" + fmt(row.netPerTile) + "</td><td>" + fmt(row.costPerTile) + "</td>" +
+        "<td>" + row.allInTiles + "</td><td>" + fmt(row.allInNet) + "</td>" +
+        "<td>" + row.firstHarvest + " d</td></tr>";
+    }).join("");
+    var altTable = alternatives
+      ? '<p class="p-section-title">Best single-crop alternatives</p>' +
+        '<table class="alt-table"><thead><tr><th>Crop</th><th>Net / tile</th><th>Seed / tile</th>' +
+        "<th>Max tiles</th><th>All-in net</th><th>First</th></tr></thead><tbody>" +
+        alternatives + "</tbody></table>"
+      : "";
+
+    out.innerHTML = kpis + table + altTable;
+  }
+
+  function initPlanner() {
+    if (!window.CropPlanner) return;
+    document.getElementById("planner-form").addEventListener("submit", function (event) {
+      event.preventDefault();
+      renderPlanner();
+    });
+    ["p-season", "p-day", "p-gold", "p-slots", "p-fert", "p-speed", "p-sve",
+      "p-proc", "p-prof", "p-artisan"].forEach(function (id) {
+      document.getElementById(id).addEventListener("input", renderPlanner);
+      document.getElementById(id).addEventListener("change", renderPlanner);
+    });
+    renderPlanner();
+  }
+
   renderMeta();
   renderAll();
+  initPlanner();
 })();

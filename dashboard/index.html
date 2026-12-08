@@ -72,6 +72,65 @@
   </header>
 
   <main>
+    <section class="block planner-block" id="block-planner">
+      <div class="block-head">
+        <h2>Plan a planting</h2>
+        <p class="caption">Your in-game date, gold, and free tiles. The planner returns the best mix for the remaining window; it is independent of the ranking filters above.</p>
+      </div>
+      <form class="planner" id="planner-form">
+        <div class="p-controls">
+          <div class="p-grid">
+            <label class="p-field"><span>Season</span>
+              <select id="p-season">
+                <option value="spring" selected>Spring</option>
+                <option value="summer">Summer</option>
+                <option value="fall">Fall</option>
+                <option value="winter">Winter</option>
+              </select>
+            </label>
+            <label class="p-field"><span>Day</span>
+              <input id="p-day" type="number" min="1" max="28" step="1" value="1" inputmode="numeric">
+            </label>
+            <label class="p-field"><span>Gold available</span>
+              <input id="p-gold" type="number" min="0" step="100" value="10000" inputmode="numeric">
+            </label>
+            <label class="p-field"><span>Free tiles</span>
+              <input id="p-slots" type="number" min="1" max="3427" step="1" value="100" inputmode="numeric">
+            </label>
+            <label class="p-field"><span>Fertilizer</span>
+              <select id="p-fert">
+                <option value="none">None</option>
+                <option value="quality">Quality</option>
+                <option value="deluxe" selected>Deluxe</option>
+              </select>
+            </label>
+            <label class="p-field"><span>Processing</span>
+              <select id="p-proc">
+                <option value="raw" selected>Raw</option>
+                <option value="keg">Keg</option>
+                <option value="keg_aged">Keg + aged</option>
+                <option value="jar">Jar</option>
+              </select>
+            </label>
+            <label class="p-field"><span>Profession</span>
+              <select id="p-prof">
+                <option value="none" selected>None</option>
+                <option value="tiller">Tiller</option>
+                <option value="agri">Agriculturist</option>
+                <option value="both">Tiller + Agri</option>
+              </select>
+            </label>
+            <label class="p-field p-check"><input id="p-speed" type="checkbox"><span>Deluxe Speed-Gro</span></label>
+            <label class="p-field p-check"><input id="p-sve" type="checkbox" checked><span>Include SVE</span></label>
+            <label class="p-field p-check"><input id="p-artisan" type="checkbox"><span>Artisan (processed)</span></label>
+          </div>
+          <button type="submit" class="p-submit">Plan</button>
+          <p class="p-note" id="planner-note"></p>
+        </div>
+        <div class="p-results" id="planner-results" aria-live="polite"></div>
+      </form>
+    </section>
+
     <section class="kpi-row" id="kpis" aria-label="Key numbers"></section>
 
     <section class="block" id="block-ranking">
@@ -129,6 +188,7 @@
 
 <script src="vendor/echarts.min.js"></script>
 <script src="data.js"></script>
+<script src="planner.js"></script>
 <script src="app.js"></script>
 </body>
 </html>
