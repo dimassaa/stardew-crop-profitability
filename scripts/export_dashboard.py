@@ -26,7 +26,6 @@ from __future__ import annotations
 import json
 import re
 import sys
-from datetime import datetime, timezone
 from hashlib import sha256
 from pathlib import Path
 
@@ -321,10 +320,15 @@ def build_pack(crops: list[Crop], icons: dict[str, str]) -> dict:
     }
     winter_only = [crop.id for crop in crops if set(crop.seasons) == {"winter"}]
     echarts_sha = sha256(ECHARTS.read_bytes()).hexdigest() if ECHARTS.exists() else ""
+    # Pin the timestamp to the raw snapshot so re-exporting an unchanged
+    # dataset produces byte-identical output (no daily git churn).
+    generated_at = json.loads(
+        (ROOT / "data/raw/sve/meta.json").read_text(encoding="utf-8")
+    )["fetched_at"]
     meta = {
         "gameVersion": "1.6.x",
         "sveVersion": manifest.get("Version", ""),
-        "generatedAt": datetime.now(timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ"),
+        "generatedAt": generated_at,
         "echartsSha256": echarts_sha,
         "tillableTiles": TILLABLE_TILES,
         "sources": sources,
