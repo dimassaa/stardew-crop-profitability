@@ -256,10 +256,16 @@ def write_summary(crops: list[Crop], path: Path = SUMMARY_CSV) -> None:
         writer.writeheader()
         for crop in crops:
             year_round = len(crop.seasons) == 4
-            for season in SEASONS:
-                if season not in crop.seasons:
-                    continue
-                result = simulate(crop, season, PRIMARY_SCENARIO)
+            # Year-round crops get one 112-day row, not four overlapping
+            # seasonal rows; the dashboard and README group them the same way.
+            seasons = (
+                ("year_round",)
+                if year_round
+                else tuple(season for season in SEASONS if season in crop.seasons)
+            )
+            for season in seasons:
+                sim_season = "spring" if season == "year_round" else season
+                result = simulate(crop, sim_season, PRIMARY_SCENARIO)
                 if not (result.feasible or result.window_days > 0):
                     continue
                 first = result.harvests[0].day if result.harvests else ""

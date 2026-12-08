@@ -1,10 +1,10 @@
 """Tests for the wiki gold/day validator and the primary-scenario summary.
 
-The real-dataset test is the acceptance gate: the parser and the cycle
-simulator must reproduce every value the wiki prints (footnoted variants
-included), not just the first one. A synthetic crop with a deliberately wrong
-printed value proves the comparison can fail; a seed-price-less crop proves the
-missing-price path is a skip rather than a failure.
+The real-dataset test is the acceptance gate: the first printed wiki value
+(base scenario) must match a computed cycle; footnoted alternatives are WARNs.
+A synthetic crop with a deliberately wrong printed value proves the comparison
+can fail; a seed-price-less crop proves the missing-price path is a skip rather
+than a failure.
 """
 
 from __future__ import annotations
@@ -91,3 +91,9 @@ def test_summary_has_both_mods_and_vanilla_coverage():
     year_round = [row for row in rows if row["year_round"]]
     assert year_round
     assert all("year_round" in row["flags"] for row in year_round)
+
+
+def test_summary_groups_year_round_crops_once():
+    rows = load_summary()
+    seasons = [row["season"] for row in rows if row["crop_id"] == "vanilla:cactus_fruit"]
+    assert seasons == ["year_round"]
