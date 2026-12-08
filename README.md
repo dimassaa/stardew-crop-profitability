@@ -8,44 +8,62 @@ Most crop guides compare raw sell prices. This project simulates the whole plant
 
 ## At a glance
 
-Deluxe fertilizer, Farming 10, standard farm outdoor soil, net gold per day per tile.
+Deluxe fertilizer, Farming 10, standard farm outdoor soil, net gold per day per tile. Use the dashboard's `Mod` filter to switch between the base game and SVE.
 
-| Season | Best raw | Window | Best keg + Artisan | Window |
-| --- | --- | ---: | --- | ---: |
-| Spring | Joja Berry (SVE) — 137.43 | 84 d | Joja Berry — 496.15 | 84 d |
-| Summer | Joja Veggie (SVE) — 102.52 | 56 d | Joja Berry — 342.75 | 56 d |
-| Fall | Sweet Gem Berry — 143.67 | 28 d | Joja Veggie — 242.14 | 28 d |
+### Vanilla only
 
-The 84-day entries are multi-season crops, not 28-day crops: they are planted in spring and keep producing through fall, so the denominator carries the whole window and the seed cost. The dashboard marks these rows with an `84d` chip.
+| Season | Best raw | Net/day | Window | Best keg + Artisan | Net/day | Window |
+| --- | --- | ---: | ---: | --- | ---: | ---: |
+| Spring | Strawberry | 32.74 | 28 d | Coffee Bean | 302.12 | 56 d |
+| Summer | Starfruit | 61.12 | 28 d | Hops | 252.86 | 28 d |
+| Fall | Sweet Gem Berry | 143.67 | 28 d | Cranberries | 110.18 | 28 d |
 
-> [!NOTE]
-> SVE-free winners: raw spring Strawberry 32.74, summer Starfruit 61.12, fall Sweet Gem Berry 143.67; keg spring Coffee Bean 302.12, summer Hops 252.86, fall Cranberries 110.18. The full tables are below.
+### With SVE enabled
+
+| Season | Best raw | Net/day | Window | Best keg + Artisan | Net/day | Window |
+| --- | --- | ---: | ---: | --- | ---: | ---: |
+| Spring | Joja Berry | 137.43 | 84 d | Joja Berry | 496.15 | 84 d |
+| Summer | Joja Veggie | 102.52 | 56 d | Joja Berry | 342.75 | 56 d |
+| Fall | Sweet Gem Berry | 143.67 | 28 d | Joja Veggie | 242.14 | 28 d |
+
+The 84-day entries are multi-season crops, not 28-day crops: they are planted in spring and keep producing through fall, so the denominator carries the whole window and the seed cost. The dashboard marks those rows with an `84d` chip. SVE rows are single-source from the pinned mod repository; see [Data provenance](#data-provenance).
 
 ## The dashboard
 
 Open `dashboard/index.html` directly in a browser. It is fully offline: no server, no CDN, no runtime requests. Filters cover season, mod, fertilizer, Speed-Gro, profession, processing, and net/gross; clicking a crop opens its price and harvest breakdown.
 
-### Ranking
+Screenshots below use the **Vanilla** filter unless labeled otherwise.
 
-![Ranking: net gold per day per tile, top 20 spring crops with icons and window chips](docs/images/ranking.png)
+### Vanilla ranking
 
-### Cumulative profit and quality
+![Vanilla ranking: net gold per day per tile for spring crops, with icons and window chips](docs/images/ranking-vanilla.png)
+
+### Profit over time and quality
 
 <p align="center">
-  <img src="docs/images/timeline.png" alt="Cumulative net gold by day for the top three spring crops" width="49%">
-  <img src="docs/images/quality.png" alt="Quality distribution at Farming 10 for none, quality, and deluxe fertilizer" width="49%">
+  <img src="docs/images/timeline-vanilla.png" alt="Vanilla cumulative net gold by day for the top three spring crops" width="49%">
+  <img src="docs/images/quality-vanilla.png" alt="Quality distribution at Farming 10 for none, quality, and deluxe fertilizer" width="49%">
 </p>
 
 ### Processing and planting windows
 
 <p align="center">
-  <img src="docs/images/artisan.png" alt="Raw versus keg value per item and machine days" width="49%">
-  <img src="docs/images/heatmap.png" alt="Heatmap of net gold for each crop planted on each day of the season" width="49%">
+  <img src="docs/images/artisan-vanilla.png" alt="Vanilla raw versus keg value per item and machine days" width="49%">
+  <img src="docs/images/heatmap-vanilla.png" alt="Vanilla heatmap of net gold for each crop planted on each day of the season" width="49%">
 </p>
 
-### Crop drilldown
+### Vanilla crop drilldown
 
-![Crop drilldown for Joja Berry: net per day, net per planting, seed cost, growth, harvests, and provenance](docs/images/drilldown.png)
+![Vanilla crop drilldown for Strawberry: net per day, net per planting, seed cost, growth, harvests, and provenance](docs/images/drilldown-vanilla.png)
+
+### SVE filter
+
+The `SVE` mod filter isolates the twelve Expanded crops; five have a gold seed price and enter the net ranking, the rest are gross-only.
+
+<p align="center">
+  <img src="docs/images/dashboard-overview-sve.png" alt="SVE-filtered dashboard overview with Joja Berry leading the spring ranking" width="49%">
+  <img src="docs/images/ranking-sve.png" alt="SVE-filtered ranking: Joja Berry, Joja Veggie, and Cucumber" width="49%">
+</p>
 
 ## Full results
 
@@ -143,18 +161,33 @@ These tables are generated from `data/processed/summary.csv` and `dashboard/data
 - **Professions.** Tiller ×1.10 on raw crops, Agriculturist +0.10 growth speed, Artisan ×1.40 on processed goods; the dashboard toggles them independently.
 - **Processing is separate.** Wine 3× fruit base, juice 2.25× vegetable base, jelly/pickles 2× + 50, beer/ale/coffee/tea fixed. Machine days: keg 7, jar 3, cask 56. Per-tile processed numbers assume unlimited machine throughput; the artisan panel is the machine-bound view.
 
-## Data and validation
+## Data provenance and validation
 
-| Source | Snapshot | Used for |
+Every number in the tables is fetched, not remembered. The raw snapshots are committed with sha256 hashes, so the parsers and the dashboard can be audited without network access.
+
+### What came from where
+
+| Artifact | Source | Pinned snapshot |
 | --- | --- | --- |
-| [Stardew Valley Wiki — Crops](https://stardewvalleywiki.com/Crops) | revid:193979 | Vanilla crop fields and the printed gold/day oracle |
-| [Stardew Valley Wiki — Fertilizer](https://stardewvalleywiki.com/Fertilizer) | revid:194274 | Quality probability tables per Farming level |
-| [Stardew Valley Wiki — Farm Maps](https://stardewvalleywiki.com/Farm_Maps) | revid:195262 | 3,427 tillable tiles on the standard farm |
-| [SVE 1.15.11](https://github.com/FlashShifter/StardewValleyExpanded/tree/7481ed586043802876d047d09aeaa3a6b7834858) | commit `7481ed5` | SVE crops, objects, shop prices, icon sheets |
+| Vanilla seed prices, sell prices, growth stages, regrow, seasons, printed gold/day | [Stardew Valley Wiki — Crops](https://stardewvalleywiki.com/Crops) wikitext | `revid:193979` |
+| Quality probability tables for every Farming level and fertilizer tier | [Stardew Valley Wiki — Fertilizer](https://stardewvalleywiki.com/Fertilizer) wikitext | `revid:194274` |
+| 3,427 tillable tiles on the standard farm | [Stardew Valley Wiki — Farm Maps](https://stardewvalleywiki.com/Farm_Maps) wikitext | `revid:195262` |
+| Vanilla crop icons, gold coin, silver/gold/iridium quality markers | [Stardew Valley Wiki](https://stardewvalleywiki.com/) MediaWiki `imageinfo` API | original PNG files, URL recorded per icon |
+| SVE crop definitions, produce prices, shop seed prices | [SVE repository](https://github.com/FlashShifter/StardewValleyExpanded) — `code/Items/Crops.json`, `code/Items/Objects.json`, `code/Shops/**` | `1.15.11` at commit `7481ed586043802876d047d09aeaa3a6b7834858` |
+| SVE produce icons | Same repository, `Data/Objects` `Texture` + `SpriteIndex`, sliced from the object spritesheets | same commit |
+| Exact quality roll, harvest quantity, and Speed-Gro algorithms | Community 1.6.8 decompilation: [`Dannode36/StardewValleyDecompiled`](https://github.com/Dannode36/StardewValleyDecompiled) — `Crop.cs`, `HoeDirt.cs` | commit `5844070873dcdd35f69750518e9fe0322f6523d9` |
+| Wiki gold/day oracle | Printed values on the `Crops` page, one row per crop | `revid:193979` |
 
-Raw snapshots and sha256 hashes live in `data/raw/`; the SVE version and commit are in `data/raw/sve/meta.json`. The vanilla simulator reproduces the wiki's printed gold/day: **32 checked, 32 passed, 0 failed, 7 skipped** because those seeds have no gold price, plus 5 alternative-variant warnings for Joja seed, irrigated rice, mature cactus, and free-seed cases. Details: `data/processed/validation_report.md`.
+The decompiled source is used only to verify mechanics (quality roll order, stack behaviour, growth-day removal); no game code is copied into this repository. The SVE Fandom wiki is unreachable from this environment (Cloudflare 403), so SVE values come from the mod repository and are marked `single-source`.
 
-The SVE wiki is unreachable from this environment (Cloudflare 403), so SVE rows come from the pinned mod repository and are marked `single-source`. Twelve SVE crops are included; five have a gold seed price and enter the net ranking.
+### Snapshots
+
+- `data/raw/vanilla/*.json` — wiki wikitext envelopes with page title, revision id, fetch time, and sha256.
+- `data/raw/sve/*.json` — mod JSON envelopes with repository path, commit, version, and sha256.
+- `data/raw/vanilla/meta.json`, `data/raw/sve/meta.json` — fetch summaries and the exact revision/commit pins.
+- `data/processed/validation_report.md` — per-crop comparison against the wiki.
+
+The vanilla simulator reproduces the wiki's printed gold/day: **32 checked, 32 passed, 0 failed, 7 skipped** because those seeds have no gold price, plus 5 alternative-variant warnings for Joja seed, irrigated rice, mature cactus, and free-seed cases. The 16 rows without a gold seed price (9 vanilla, 7 SVE) are never treated as zero cost.
 
 ## Run it
 
@@ -216,7 +249,9 @@ tests/                pytest suite plus the Python↔JS parity test
 
 ## License
 
-No license is declared yet. The code is not granted for reuse until a `LICENSE` file is added. Game assets and SVE assets used for icons remain the property of ConcernedApe and the SVE authors; this repository uses them only for a non-commercial research artifact. If you plan to publish, add a license for the code (MIT is a common choice) and keep the asset notice separate.
+MIT for the source code. See [LICENSE](LICENSE). Copyright (c) 2026 dimassaa. Derived data tables keep the attribution and terms of the sources above.
+
+Stardew Valley game assets and Stardew Valley Expanded assets used as crop icons are **not** covered by the MIT license. They remain the property of ConcernedApe and the SVE authors and are used here only for a non-commercial research artifact.
 
 ## Acknowledgements
 
