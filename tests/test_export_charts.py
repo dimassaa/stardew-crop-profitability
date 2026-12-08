@@ -27,3 +27,12 @@ def test_all_charts_exist_and_are_nonempty(tmp_path):
         with Image.open(path) as image:
             assert image.format == "PNG", name
             assert image.width >= 1200 and image.height >= 700, name
+
+
+def test_tables_list_year_round_crops():
+    from scripts.export_charts import render_tables
+
+    text = render_tables(load_summary(), load_data_js(ROOT / "dashboard" / "data.js"))
+    assert "#### Year-round group (separate 112-day window)" in text
+    assert "Cactus Fruit 36.78 net/day" in text
+    assert "Tea Leaves 68.76 gross/day" in text

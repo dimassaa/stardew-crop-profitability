@@ -625,7 +625,7 @@ def render_tables(summary: list[dict], data_pack: dict) -> str:
 
     lines += [
         "Net-ranked crops only: a seed with no gold price cannot produce a net "
-        "result and is reported as gross-only under Caveats. Year-round crops "
+        "result and is reported as gross-only under Limitations. Year-round crops "
         "are a separate group below.",
         "",
     ]
@@ -669,7 +669,7 @@ def render_tables(summary: list[dict], data_pack: dict) -> str:
         (
             row
             for row in summary
-            if row["season"] == "spring" and row["year_round"] and row["feasible"]
+            if row["season"] == "year_round" and row["year_round"] and row["feasible"]
         ),
         key=lambda row: row["gross_per_day"],
         reverse=True,

@@ -533,8 +533,8 @@
       '<span class="chip">' + crop.mod + "</span>" + flags.join("") + "</div></div></div>" +
       '<dl class="drill-grid">' +
       "<div><dt>Net / day</dt><dd>" + fmt(row.value) + " g</dd></div>" +
-      "<div><dt>Net / season</dt><dd>" + fmt(row.net) + " g</dd></div>" +
-      "<div><dt>Gross / season</dt><dd>" + fmt(row.revenue) + " g</dd></div>" +
+      "<div><dt>Net / planting</dt><dd>" + fmt(row.net) + " g</dd></div>" +
+      "<div><dt>Gross / window</dt><dd>" + fmt(row.revenue) + " g</dd></div>" +
       "<div><dt>Seed cost (total)</dt><dd>" + fmt(row.seed) + " g</dd></div>" +
       "<div><dt>Growth</dt><dd>" + crop.growthDays + " d</dd></div>" +
       "<div><dt>Regrow</dt><dd>" + (crop.regrowDays ? crop.regrowDays + " d" : "—") + "</dd></div>" +
@@ -547,7 +547,8 @@
       "<div><dt>First / last harvest</dt><dd>" + firstHarvest + " / " + lastHarvest + " d</dd></div>" +
       "</dl>" +
       '<p class="provenance">Source · ' + esc(crop.sourceVersion) + "<br>" +
-      '<a href="' + esc(crop.sourceUrl) + '" rel="noreferrer">' + esc(crop.sourceUrl) + "</a></p>";
+      '<a href="' + esc(crop.sourceUrl) + '" rel="noreferrer" target="_blank">' +
+      "Open source snapshot</a></p>";
     var panel = document.getElementById("drilldown");
     panel.hidden = false;
     document.getElementById("drill-close").focus();
