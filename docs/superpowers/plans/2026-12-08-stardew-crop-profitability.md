@@ -646,7 +646,7 @@ git commit -m "feat: fetch vanilla and SVE crop icons"
             sellPrice, baseUnits, extraUnits, notes }],
   quality: { "<none|quality|deluxe>": { normal, silver, gold, iridium, ev } },
   prices: { "<cropId>|<fertilizer>|<tiller>|<processing>|<artisan>": {
-              unitPrice, product, machineDays } },
+              unitPrice, stackBonus, product, machineDays } },
   sims: { "<cropId>|<startSeason>|<growthVariant>": {
             windowDays, feasible,
             seedCosts: [{ day, amount }],
@@ -654,7 +654,7 @@ git commit -m "feat: fetch vanilla and SVE crop icons"
   artisan: [{ cropId, product, rawValue, processedValue, machineDays, upliftPerDay }]
 }
 ```
-`growthVariant ∈ {plain, speed, agri, speed+agri}` for Speed-Gro × Agriculturist; `processing ∈ {raw, keg, keg_aged, jar}`, where `keg_aged` maps to `processing=keg, aging=True`. The exporter precomputes harvest schedules and per-unit prices (quality EV, Tiller, Artisan, aging already applied), so the dashboard only multiplies units by price and subtracts seed costs — no model rules are reimplemented in JS. Cap `data.js` at 2.0 MB, total `dashboard/` at 4 MB, and write `window.CROP_DATA = <json>;`.
+`growthVariant ∈ {plain, speed, agri, speed+agri}` for Speed-Gro × Agriculturist; `processing ∈ {raw, keg, keg_aged, jar}`, where `keg_aged` maps to `processing=keg, aging=True`. The exporter precomputes harvest schedules and prices with quality EV, Tiller, Artisan, and aging already applied. Because quality is rolled for only one item per stack, `stackBonus` carries the extra value of that one quality item; revenue per harvest is `units * unitPrice + stackBonus` (zero for processed goods). The dashboard only does that arithmetic and subtracts seed costs — no model rules are reimplemented in JS. Cap `data.js` at 2.0 MB, total `dashboard/` at 4 MB, and write `window.CROP_DATA = <json>;`.
 
 Parity: `export_dashboard.py` also writes `data/processed/metrics_sample.json` with 20 `(crop, season, scenario)` rows computed by `simulate`; `tests/test_dashboard_math.mjs` recomputes them from `data.js` and fails on any mismatch > 0.01. `pytest` invokes that Node test.
 
