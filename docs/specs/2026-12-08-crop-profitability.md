@@ -30,7 +30,7 @@ Determine which Stardew Valley crops are most profitable to plant, with numbers 
 ## Model definitions
 
 - **Season:** 28 days. Planting day 1. A crop lives while its `Seasons` list covers consecutive seasons starting from the planting season; crops die at the first season boundary not in the list.
-- **Simulation:** deterministic expectation, day-based. Single-harvest crops are replanted immediately while another full growth cycle fits; regrow crops are harvested at `growth, growth+regrow, …`; multi-season crops use the full window.
+- **Simulation:** deterministic expectation, day-based. A crop with N growth days matures on day N+1 (`Crop.newDay` runs overnight); single-harvest crops are replanted immediately while another cycle fits; regrow crops are harvested at `growth+1, growth+1+regrow, …`; multi-season crops use the full window.
 - **Primary metric:** `net / window_days` (net gold per day per tile), where `net = Σ revenue − Σ seed cost`.
 - **Secondary:** gross/day, net per season per tile, farm-scale net per season (standard farm = 3427 tillable tiles, wiki `Farm Maps`; theoretical maximum, no sprinkler/scarecrow overhead), wiki-style gold/day (validation only).
 - **Quality:** exact 1.6 algorithm (`Crop.harvest`). With `g = 0.2*(FL/10) + 0.2*fertLevel*((FL+2)/12) + 0.01`, `s = min(0.75, 2g)`: iridium = `g/2` only at deluxe; gold = `(1−P_iridium)*g`; silver = remainder × `s`, or remainder × 1 at deluxe; normal = remainder. Multipliers: normal 1.0, silver 1.25, gold 1.5, iridium 2.0. Validated against the four tables on the wiki `Fertilizer` page at every Farming level.

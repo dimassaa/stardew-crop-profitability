@@ -414,7 +414,7 @@ git commit -m "feat: merge vanilla and SVE crops with schema validation"
 - `price_per_unit(crop, scenario, farming_level=10) -> float | None` — `None` for unsupported processing.
 - `artisan_value(crop, processing, artisan=False, aging=False) -> tuple[float, int]` — `(value_per_item, machine_days)`; raises `UnsupportedProcessing` for flowers/unsupported crops.
 - `simulate(crop, start_season, scenario, farming_level=10) -> Simulation` with `harvests: list[Harvest(day, units, revenue)]`, `seed_cost`, `gross`, `net`, `window_days`, `net_per_day`, `gross_per_day`, `feasible`.
-- `simulate_cycle(crop, start_season, level, use_extra_units: bool) -> tuple[float, int]` — wiki-style: one planting, window = `growth + (n−1)*regrow` clipped by the season window, no quality, no professions; returns `(net, days)`.
+- `simulate_cycle(crop, start_season, level, use_extra_units: bool) -> tuple[float, int]` — wiki-style: one planting, window = `growth + (n−1)*regrow` (the wiki's day count), clipped by the season window, no quality, no professions; returns `(net, days)`.
 - `artisan_rows(crops) -> list[dict]` — product, raw value, processed value, machine days, uplift per machine day.
 - `scenario_grid() -> list[Scenario]` — 3 fertilizers × 2 Speed-Gro × 4 profession combos (none, Tiller, Agriculturist, both) × 4 processing modes (raw, keg, keg_aged, jar); `keg_aged` maps to `processing="keg", aging=True`.
 - `simulate` applies quality EV at `farming_level` (default 10); `simulate_cycle` deliberately does not, because the wiki's printed gold/day is pre-quality.
@@ -423,8 +423,8 @@ git commit -m "feat: merge vanilla and SVE crops with schema validation"
 - Quality: `g = 0.2*(FL/10) + 0.2*boost*((FL+2)/12) + 0.01`, `s = min(0.75, 2g)`; `P_irid = g/2` only when boost == 3; `P_gold = (1−P_irid)*g`; `P_silver = (1−P_irid−P_gold)*(1 if boost==3 else s)`; `P_normal = rest`.
 - Speed: `total = sum(phases)`; `remove = ceil(total * boost)`; up to 3 passes over phases, decrement phase if `(i > 0 or phase > 1) and phase > 0`, stop at `remove == 0`. Regrow untouched.
 - Units: `max_adj = harvest_max + floor(FL * inc)`; base expectation `(harvest_min + max_adj)/2`; extra `p/(1−p)` with `p = min(0.9, extra_harvest_chance)`. Total expected units per harvest, apply quality EV to price, not to units.
-- Single harvest: cycles `= window // growth`; harvest days `growth, 2*growth, …`; seeds paid per cycle.
-- Regrow: harvest days `growth, growth+regrow, … ≤ window`; one seed.
+- Single harvest: first harvest at `growth+1`, then every `growth` days while `≤ window`; seeds paid per cycle.
+- Regrow: harvest days `growth+1, growth+1+regrow, … ≤ window`; one seed.
 - Processing: wine 3×, juice 2.25×, beer 200, ale 300, coffee 150, tea 100; jar `2×base+50`; Artisan ×1.4; aged iridium wine ×2 with 56 machine days (not tile days); quality ignored for keg/jar.
 - Farm scale: `net_per_season_per_tile * 3427` (export only).
 
@@ -538,7 +538,7 @@ git commit -m "feat: add profitability model with exact 1.6 crop mechanics"
 
 Checks:
 1. Schema (reuse `check_schema`).
-2. For every vanilla crop with `wiki_gpd` and a known seed price: run `simulate_cycle` for each start season at Farming 0, with and without extra produce, then require *every* printed value to match at least one computed value within 0.11; record which variant matched. Crops with `seed_price is None` are skipped and listed as `not_validated:no_seed_price` (their printed value assumes free seeds).
+2. For every vanilla crop with `wiki_gpd` and a known seed price: run `simulate_cycle` for each start season at Farming 0, with and without extra produce. The **first** printed value (base scenario) must match a computed value within 0.11; later variants (Joja seed, irrigated rice, mature cactus, free seeds) are compared and reported `WARN` when the model does not represent them. Crops with `seed_price is None` are skipped and listed as `not_validated:no_seed_price`.
 3. SVE rows: 5 net-ranked; 7 with `seed_price is None` flagged `seed_unknown` and ranked by gross only; never treated as zero.
 4. Coverage: ≥30 vanilla rows with a printed gold/day value were checked; exactly 12 SVE rows present, with the 7 seed-price gaps flagged rather than failed.
 5. Provenance present on every row.
@@ -788,4 +788,4 @@ git commit -m "docs: add static charts, README, and final acceptance results"
 - **Data dependency order:** T1 → (T2 ∥ T3) → T4 → T5 → T6 → T7 → T8 → T9. T6 depends on T5 because validation reuses the simulator; T8 depends on T5/T7.
 - **No silent zeros:** seed price and produce price resolution raise or flag; tests pin it.
 - **No double-counting:** processing rows bypass quality EV; aging multiplies processed value only.
-- **Numbers in tests:** EV-free cycle pins (parsnip 15/4 = 3.75, potato 30/6 and 50/6) validate against the wiki; production pins include quality EV at Farming 10 (parsnip 5.3946/day, potato 9.8279, blueberry 22.5989, corn 8.9888, ancient fruit 68.8137) and are re-derived by T6 from the same rules. Starfruit processing pins 2250/3150/1550.
+- **Numbers in tests:** EV-free cycle pins (parsnip 15/4 = 3.75, potato 30/6 and 50/6) validate against the wiki; production pins include quality EV at Farming 10 and one quality item per stack (parsnip 4.6239/day, potato 9.2909, blueberry 20.0597, corn 8.9888, ancient fruit 8 harvests gross-only). Starfruit processing pins 2250/3150/1550.
