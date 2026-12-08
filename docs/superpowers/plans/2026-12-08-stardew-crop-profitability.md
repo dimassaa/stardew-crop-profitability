@@ -61,7 +61,7 @@ class Crop:
     source_url: str
     source_version: str
     notes: str = ""
-    wiki_gpd: tuple[float, float | None] | None = None  # validation only
+    wiki_gpd: tuple[float, ...] | None = None  # validation only; every printed variant
 
     def growth_days(self) -> int: ...
 ```
@@ -154,7 +154,7 @@ git commit -m "chore: scaffold repo and pin raw Stardew data sources"
 
 **Interfaces:**
 - `parse_vanilla_crops(wikitext: str) -> list[Crop]` — one `Crop` per `===[[File:...]] [[Name]]===` section on the `Crops` page.
-- `wiki_gpd` holds the table's printed values: `(base_value, bonus_value_or_None)`; the bonus is the second value when the cell prints two (potato: `5.0` and `≈8.33`).
+- `wiki_gpd` holds every printed gold/day value in table order. Values are variants, not a fixed pair: potato prints base and extra-produce values (`5.0`, `≈8.33`), corn prints summer-only and summer+fall values (`≈1.92`, `≈7.41`), coffee prints bought-seed and free-seed values. Keep the order and the raw text notes.
 
 **Parsing pins** (verify against the saved raw file, not from memory):
 - Stage durations from the row after the stage icons (`1 day`, `2 days`); `growth_days` from `Total: N days`.
@@ -165,7 +165,7 @@ git commit -m "chore: scaffold repo and pin raw Stardew data sources"
 - `regrow_days`: from the "Regrowth" row (`Regrowth: N days` / prose "regrows every N days"), else `None`.
 - `availability`: `"shop"` when a Pierre/Joja price is printed; `"festival"` when the seed is festival-only (e.g., Strawberry at the Egg Festival); `"rare"` for Traveling Cart/Rare Seed items; `"special"` for quest/artifact-gated crops (Ancient Fruit).
 - `seasons` from the page's season sections (Spring/Summer/Fall crops), preserving order.
-- `wiki_gpd`: every `{{Price|X}}/d` value in the gold-per-day cell, base first, `≈`-prefixed value second.
+- `wiki_gpd`: every `{{Price|X}}/d` value in the gold-per-day cell, in printed order (with any `≈` prefix stripped); keep the cell's footnote text in `notes`.
 - Multi-season crops may appear under several season sections (Corn under Summer and Fall). Merge sections with the same crop name, union `seasons` preserving page order, and assert no duplicate names in the result.
 - `source_url = "https://stardewvalleywiki.com/Crops"`, `source_version` copied from the raw envelope.
 
@@ -177,12 +177,13 @@ FIXTURE = json.loads(Path("data/raw/vanilla/crops.json").read_text(encoding="utf
 def test_parsnip():
     c = by_name(parse_vanilla_crops(FIXTURE))["Parsnip"]
     assert (c.phases, c.seed_price, c.sell_price) == ((1, 1, 1, 1), 20, 35)
-    assert c.wiki_gpd == (3.75, None)
+    assert c.wiki_gpd == (3.75,)
 
 def test_potato_extra_units():
     c = by_name(parse_vanilla_crops(FIXTURE))["Potato"]
     assert c.extra_harvest_chance == pytest.approx(0.2)
     assert c.growth_days() == 6 and c.harvest_min == 1 and c.harvest_max == 1
+    assert c.wiki_gpd[0] == pytest.approx(5.0, abs=0.01)
     assert c.wiki_gpd[1] == pytest.approx(8.33, abs=0.01)
 
 def test_blueberry_and_corn():
@@ -221,6 +222,60 @@ Expected: PASS, ≥30 crops.
 ```bash
 git add scripts/parse_vanilla.py tests/test_parse_vanilla.py
 git commit -m "feat: parse vanilla crop data from the wiki"
+```
+
+---
+
+### Task 2b: Enrich vanilla crops with types and season variants
+
+**Why:** the `Crops` page does not print fruit/vegetable type, and it prints several gold/day variants per crop (season, extra produce, free seeds). Without types, the artisan block is nearly empty; without variant semantics, validation cannot tell a parsing bug from a legitimate alternative. Individual crop pages carry category tags (`Fruits`, `Vegetables`, `Spring crops`, …).
+
+**Files:**
+- Create: `scripts/fetch_crop_meta.py`, `tests/test_parse_vanilla_meta.py`
+- Modify: `scripts/parse_vanilla.py`
+- Output: `data/raw/vanilla/crop_meta.json`
+
+**Interfaces:**
+- `fetch_crop_meta(names: list[str]) -> RawDoc` — batched MediaWiki query, max 50 titles per request, `prop=categories|info`, `cllimit=max`; store `{name: {categories: [...], lastrevid: N}}` as JSON; `source_version = f"meta:{max_lastrevid}"`.
+- `parse_vanilla_crops(wikitext: str, meta: dict[str, list[str]] | None = None) -> list[Crop]` — when `meta` is present, use it for both fields; when absent, keep the page-section seasons and `artisan_product=None` (the existing Task 2 behaviour stays valid on its own).
+- Season mapping: category `Spring crops`/`Summer crops`/`Fall crops`/`Winter crops` → season. Categories win over page sections, which fixes Coffee Bean (`spring`, `summer`).
+- Artisan mapping: `Fruits` → `"wine"`, `Vegetables` → `"juice"`, `Flowers` → `None`; explicit overrides by name: Wheat → `"beer"`, Hops → `"ale"`, Coffee Bean → `"coffee"`, Tea Leaves → `"tea"`.
+
+- [ ] **Step 1: Write failing tests**
+
+```python
+def test_coffee_bean_seasons():
+    crops = by_name(parse_vanilla_crops(FIXTURE, META))
+    assert crops["Coffee Bean"].seasons == ("spring", "summer")
+
+def test_types_feed_artisan_block():
+    crops = by_name(parse_vanilla_crops(FIXTURE, META))
+    assert crops["Blueberry"].artisan_product == "wine"
+    assert crops["Cauliflower"].artisan_product == "juice"
+    assert crops["Tulip"].artisan_product is None
+    assert crops["Wheat"].artisan_product == "beer"
+
+def test_gpd_variants_kept_in_order():
+    crops = by_name(parse_vanilla_crops(FIXTURE, META))
+    assert crops["Corn"].wiki_gpd == pytest.approx((1.92, 7.41))
+    assert crops["Potato"].wiki_gpd == pytest.approx((5.0, 8.33))
+```
+
+- [ ] **Step 2: Fetch categories for all parsed crop names**
+
+Run: `.venv/bin/python -m scripts.fetch_crop_meta`
+Expected: every crop name resolves to at least one category; `crop_meta.json` records lastrevid per page.
+
+- [ ] **Step 3: Extend the parser and run tests**
+
+Run: `.venv/bin/pytest tests/test_parse_vanilla_meta.py tests/test_parse_vanilla.py -q`
+Expected: PASS; Coffee Bean has two seasons; every fruit/vegetable has an artisan product; `wiki_gpd` keeps all variants.
+
+- [ ] **Step 4: Commit**
+
+```bash
+git add scripts/fetch_crop_meta.py scripts/parse_vanilla.py tests/test_parse_vanilla_meta.py data/raw/vanilla/crop_meta.json
+git commit -m "feat: add vanilla crop types and season variants"
 ```
 
 ---
@@ -358,7 +413,7 @@ git commit -m "feat: merge vanilla and SVE crops with schema validation"
 - `price_per_unit(crop, scenario, farming_level=10) -> float | None` — `None` for unsupported processing.
 - `artisan_value(crop, processing, artisan=False, aging=False) -> tuple[float, int]` — `(value_per_item, machine_days)`; raises `UnsupportedProcessing` for flowers/unsupported crops.
 - `simulate(crop, start_season, scenario, farming_level=10) -> Simulation` with `harvests: list[Harvest(day, units, revenue)]`, `seed_cost`, `gross`, `net`, `window_days`, `net_per_day`, `gross_per_day`, `feasible`.
-- `simulate_cycle(crop, level, use_bonus_extra: bool) -> tuple[float, int]` — wiki-style: one planting, window = `growth + (n−1)*regrow`, no quality, no professions; returns `(net, days)`.
+- `simulate_cycle(crop, start_season, level, use_extra_units: bool) -> tuple[float, int]` — wiki-style: one planting, window = `growth + (n−1)*regrow` clipped by the season window, no quality, no professions; returns `(net, days)`.
 - `artisan_rows(crops) -> list[dict]` — product, raw value, processed value, machine days, uplift per machine day.
 - `scenario_grid() -> list[Scenario]` — 3 fertilizers × 2 Speed-Gro × 4 profession combos (none, Tiller, Agriculturist, both) × 4 processing modes (raw, keg, keg_aged, jar); `keg_aged` maps to `processing="keg", aging=True`.
 - `simulate` applies quality EV at `farming_level` (default 10); `simulate_cycle` deliberately does not, because the wiki's printed gold/day is pre-quality.
@@ -402,9 +457,11 @@ def test_ancient_fruit_window():
     assert r.net_per_day == pytest.approx(68.8137, abs=1e-2)
 
 def test_cycle_matches_wiki_without_quality():
-    assert simulate_cycle(parsnip(), 0, False) == (15.0, 4)
-    assert simulate_cycle(potato(), 0, False) == (30.0, 6)
-    assert simulate_cycle(potato(), 0, True) == (50.0, 6)
+    assert simulate_cycle(parsnip(), "spring", 0, False) == (15.0, 4)
+    assert simulate_cycle(potato(), "spring", 0, False) == (30.0, 6)
+    assert simulate_cycle(potato(), "spring", 0, True) == (50.0, 6)
+    assert simulate_cycle(corn(), "summer", 0, False) == (400.0, 54)
+    assert simulate_cycle(corn(), "fall", 0, False) == (50.0, 26)
 
 def test_season_window_boundaries():
     assert season_window(corn(), "summer") == 56
@@ -480,7 +537,7 @@ git commit -m "feat: add profitability model with exact 1.6 crop mechanics"
 
 Checks:
 1. Schema (reuse `check_schema`).
-2. For every vanilla crop with `wiki_gpd`: no-bonus reproduction `|simulated − printed| ≤ 0.11`; bonus reproduction where printed; proceeds without quality, at Farming 0, using the parsed `extra_harvest_chance`.
+2. For every vanilla crop with `wiki_gpd` and a known seed price: run `simulate_cycle` for each start season at Farming 0, with and without extra produce, then require *every* printed value to match at least one computed value within 0.11; record which variant matched. Crops with `seed_price is None` are skipped and listed as `not_validated:no_seed_price` (their printed value assumes free seeds).
 3. SVE rows: 5 net-ranked; 7 with `seed_price is None` flagged `seed_unknown` and ranked by gross only; never treated as zero; the 2 zero-yield rows are unmodelled.
 4. Coverage: ≥30 vanilla rows with a printed gold/day value were checked; exactly 12 SVE rows present, with the 7 seed-price gaps and 2 zero-yield rows flagged rather than failed.
 5. Provenance present on every row.
@@ -489,7 +546,7 @@ Checks:
 
 ```python
 def test_validator_flags_wrong_value():
-    crop = replace(make_crop(name="Fake", wiki_gpd=(99.0, None)), sell_price=1)
+    crop = replace(make_crop(name="Fake", wiki_gpd=(99.0,)), sell_price=1)
     issues = validate([crop])
     assert any(i.check == "wiki_gpd" and i.status == "FAIL" for i in issues)
 
