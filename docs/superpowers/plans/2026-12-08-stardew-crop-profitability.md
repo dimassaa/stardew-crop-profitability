@@ -657,7 +657,7 @@ git commit -m "feat: fetch vanilla and SVE crop icons"
 
 Parity: `export_dashboard.py` also writes `data/processed/metrics_sample.json` with 20 `(crop, season, scenario)` rows computed by `simulate`; `tests/test_dashboard_math.mjs` recomputes them from `data.js` and fails on any mismatch > 0.01. `pytest` invokes that Node test.
 
-**UI blocks** (exact order): KPI row; ranking bar; cumulative profit timeline; quality EV stacked bars; artisan ROI scatter/bar; planting-window heatmap; drilldown card. Filters: season, mod, fertilizer, Speed-Gro, profession (none/Tiller/Agriculturist/both), processing (raw/keg/keg_aged/jar), metric (net/gross). Primary number on every card is `netPerDay` at 2 decimals.
+**UI blocks** (exact order): KPI row; ranking bar; cumulative profit timeline; quality EV stacked bars; artisan ROI scatter/bar; planting-window heatmap; drilldown card. Filters: season (spring/summer/fall/year-round), mod, fertilizer, Speed-Gro, profession (none/Tiller/Agriculturist/both), processing (raw/keg/keg_aged/jar), metric (net/gross). Year-round crops (all four seasons: Tea Leaves, Fiber, Cactus Fruit) are simulated from spring with a 112-day window and grouped under the `year-round` season so they never dominate the seasonal default view. Primary number on every card is `netPerDay` at 2 decimals.
 
 **Palette tokens** in `:root` (parchment theme, WCAG-checked):
 ```css

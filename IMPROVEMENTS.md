@@ -17,6 +17,7 @@ Ledger rule: decisions are recorded when made; risks are never deleted, only res
 - **D10 — Deliverable.** One static, offline HTML dashboard (English UI, warm light palette, locally vendored ECharts), openable from `file://`; plus CSV/JSON tables, a validation report, static PNG charts, and a README with per-season top-5.
 - **D11 — Engineering.** Python 3.14 venv (`.venv`), pytest, beautifulsoup4, Pillow, matplotlib. Tests use fixtures and never touch the network; live fetches happen only in the ingestion script. Every row carries `source_url`, `source_version`, `fetched_at`.
 - **D12 — VCS.** Git repo initialized at the user's request. System identity `DimAss <dimon.kharkevich@gmail.com>` verified. One commit per task; no pushes without explicit approval.
+- **D13 — Year-round plants.** Crops whose `Seasons` list covers all four seasons (Tea Leaves, Fiber, Cactus Fruit) are simulated from spring with a 112-day window and shown under a separate `year-round` season group. Default seasonal rankings exclude them, so a tea bush does not pose as a spring crop. Cactus Fruit has no documented fruit/vegetable type in the wiki lead, so its artisan product stays `None` (flag) until settled from game data.
 
 ## Risks
 
