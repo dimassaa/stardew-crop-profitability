@@ -1,28 +1,56 @@
-# Stardew Valley Crop Profitability
+# Stardew Crop Profitability
 
-Vanilla 1.6.x plus Stardew Valley Expanded 1.15.11, ranked by **net gold per day
-per tile** with every number traceable to a pinned source snapshot. The
-deliverable is an offline dashboard, four static charts, the processed tables,
-and a validation report — not a wiki copy.
+**Which crop should you plant?** A pinned, auditable profit model for Stardew Valley 1.6 and Stardew Valley Expanded 1.15.11, with an offline dashboard, static charts, and a wiki cross-check.
 
-## What this answers
+![Dashboard overview: filters, headline numbers, and the spring crop ranking](docs/images/dashboard-overview.png)
 
-Which crops are worth planting in each season, at Farming 10 with deluxe
-fertilizer, once seed cost and the days a tile is occupied are charged? A
-secondary table answers the same question after keg processing. The primary
-metric is `net / window_days`, where the window is the crop's full occupied
-season window, not the day of its last harvest.
+Most crop guides compare raw sell prices. This project simulates the whole planting: seed cost per cycle, the days a tile is actually occupied, multi-season windows, regrow intervals, extra produce, quality rolls, Speed-Gro, professions, and keg/jar/cask processing. Every number is traceable to a pinned snapshot: Stardew Valley Wiki revisions and a specific SVE commit.
 
-## Results
+## At a glance
 
-The tables below are generated from `data/processed/summary.csv` (raw, deluxe
-fertilizer) and `dashboard/data.js` (keg rows, harvest schedules, quality) with:
+Deluxe fertilizer, Farming 10, standard farm outdoor soil, net gold per day per tile.
 
-```bash
-.venv/bin/python -m scripts.export_charts --tables
-```
+| Season | Best raw | Window | Best keg + Artisan | Window |
+| --- | --- | ---: | --- | ---: |
+| Spring | Joja Berry (SVE) — 137.43 | 84 d | Joja Berry — 496.15 | 84 d |
+| Summer | Joja Veggie (SVE) — 102.52 | 56 d | Joja Berry — 342.75 | 56 d |
+| Fall | Sweet Gem Berry — 143.67 | 28 d | Joja Veggie — 242.14 | 28 d |
 
-Do not edit the generated block by hand; rerun the command after a data change.
+The 84-day entries are multi-season crops, not 28-day crops: they are planted in spring and keep producing through fall, so the denominator carries the whole window and the seed cost. The dashboard marks these rows with an `84d` chip.
+
+> [!NOTE]
+> SVE-free winners: raw spring Strawberry 32.74, summer Starfruit 61.12, fall Sweet Gem Berry 143.67; keg spring Coffee Bean 302.12, summer Hops 252.86, fall Cranberries 110.18. The full tables are below.
+
+## The dashboard
+
+Open `dashboard/index.html` directly in a browser. It is fully offline: no server, no CDN, no runtime requests. Filters cover season, mod, fertilizer, Speed-Gro, profession, processing, and net/gross; clicking a crop opens its price and harvest breakdown.
+
+### Ranking
+
+![Ranking: net gold per day per tile, top 20 spring crops with icons and window chips](docs/images/ranking.png)
+
+### Cumulative profit and quality
+
+<p align="center">
+  <img src="docs/images/timeline.png" alt="Cumulative net gold by day for the top three spring crops" width="49%">
+  <img src="docs/images/quality.png" alt="Quality distribution at Farming 10 for none, quality, and deluxe fertilizer" width="49%">
+</p>
+
+### Processing and planting windows
+
+<p align="center">
+  <img src="docs/images/artisan.png" alt="Raw versus keg value per item and machine days" width="49%">
+  <img src="docs/images/heatmap.png" alt="Heatmap of net gold for each crop planted on each day of the season" width="49%">
+</p>
+
+### Crop drilldown
+
+![Crop drilldown for Joja Berry: net per day, net per planting, seed cost, growth, harvests, and provenance](docs/images/drilldown.png)
+
+## Full results
+
+<details>
+<summary>Generated per-season tables: raw and keg, top 5 each (click to expand)</summary>
 
 ### Headline (generated)
 
@@ -31,7 +59,7 @@ Do not edit the generated block by hand; rerun the command after a data change.
 - Best keg net: **Joja Berry** — 496.15 g/day/tile, spring, 84-day window (keg + Artisan).
 - Highest spring gross/day is **Gold Carrot** — 259.11 gross/day/tile over 84 days; its seed has no gold price, so it is gross-only and cannot enter a net ranking.
 
-Net-ranked crops only: a seed with no gold price cannot produce a net result and is reported as gross-only under Caveats. Year-round crops are a separate group below.
+Net-ranked crops only: a seed with no gold price cannot produce a net result and is reported as gross-only under Limitations. Year-round crops are a separate group below.
 
 #### Spring — raw, deluxe fertilizer, net/day
 
@@ -99,139 +127,97 @@ Keg + Artisan (×1.40) with unlimited machine throughput: fertilizer and input q
 
 Net-ranked: Cactus Fruit 36.78 net/day. Gross-only: Tea Leaves 68.76 gross/day, Fiber 0.83 gross/day (no gold seed price). These are excluded from the seasonal tables so a tea bush does not pose as a spring crop.
 
+</details>
 
-Reading the tables:
+These tables are generated from `data/processed/summary.csv` and `dashboard/data.js`; regenerate instead of editing:
 
-- **Joja Berry tops spring at 137.43 net/day because it is an 84-day crop.**
-  It survives spring, summer, and fall, so the denominator is 84 days and the
-  result includes 15 harvests; it is not comparable to a 28-day spring crop.
-  The best 28-day spring row is Strawberry at 32.74, then Cucumber at 31.56.
-- **Fall's Sweet Gem Berry is the best seasonal net despite a single harvest**
-  (143.67/day at a 28-day window) because its 1,000 g seed returns a 5,022.71 g
-  harvest.
-- **SVE rows lead the raw tables** (Joja Berry, Joja Veggie, Cucumber),
-  and Gold Carrot has the highest spring gross overall. They carry the `SVE
-  single-source` flag: the mod repository is the only source, and there is no
-  independent SVE wiki cross-check.
-- **Keg net/day assumes one keg per harvested item and unlimited machines.**
-  It is a processing-potential number, not a farm layout. Artisan ×1.40 is
-  applied; fertilizer and input quality are irrelevant for processed goods.
-- **Gold Carrot is the highest spring gross/day (259.11) but not a net result.**
-  Its seed has no gold price, so it is gross-only and excluded from every net
-  table. Hiding it would overstate what is known; ranking it would invent a
-  seed cost.
+```bash
+.venv/bin/python -m scripts.export_charts --tables
+```
 
-## Methodology
+## Method
 
-- **Season simulation.** Seasons are 28 days and planting happens on day 1. A
-  crop with N growth days matures on day N+1 (`Crop.newDay` advances overnight);
-  regrow crops are harvested at `growth+1, growth+1+regrow, …`; single-harvest
-  crops are replanted whenever another full cycle fits. Multi-season crops use
-  the consecutive-season window from the planting season. Net is
-  `revenue − seed cost`, divided by the occupied window.
-- **Seed costs.** One base shop seed per planting (Pierre price; documented
-  festival/rare price where applicable), paid on planting day and on each
-  replant. Regrow crops pay one seed for the whole window. A seed with no gold
-  price is `None`, never `0`; the row becomes gross-only.
-- **Quality EV.** Exact 1.6 `Crop.harvest` probabilities at Farming 10 with
-  none/quality/deluxe fertilizer. Quality is rolled for **one item per stack**;
-  the rest of the stack stays normal. Multipliers are 1.00 / 1.25 / 1.50 /
-  2.00. Quality applies to raw produce only.
-- **Speed-Gro and Agriculturist.** Exact replica of `HoeDirt.applySpeedIncreases`:
-  `daysToRemove = ceil(total_growth_days × boost)`, one day per stage in order,
-  at most three passes, phase 0 never below 1. The regrow interval is not
-  shortened. Scenarios are none, Deluxe Speed-Gro, Agriculturist, and both.
-- **Processing is separate.** Keg/jar/cask values bypass quality EV: wine 3×
-  fruit base, juice 2.25× vegetable base, jelly/pickles 2× + 50, beer/ale/
-  coffee/tea fixed. Machine days are 7 (keg), 3 (jar), 56 (cask aging). The
-  per-tile processed numbers assume unlimited machine throughput; the artisan
-  ROI table is the machine-bound view.
+- **Season simulation.** 28-day seasons; a crop with N growth days matures on day N+1 (`Crop.newDay` advances overnight). Single-harvest crops are replanted while a full cycle fits; regrow crops harvest at `growth+1, growth+1+regrow, …`. Multi-season crops use the consecutive-season window from the planting season. Net is `revenue − seed cost`, divided by the occupied window.
+- **Quality EV.** Exact 1.6 `Crop.harvest` probabilities at Farming 10. Quality is rolled for exactly one item per stack; the rest stays normal. Multipliers are 1.00 / 1.25 / 1.50 / 2.00. Processed goods ignore input quality.
+- **Speed-Gro and Agriculturist.** Exact replica of `HoeDirt.applySpeedIncreases`: `daysToRemove = ceil(total_growth_days × boost)`, one day per stage in order, at most three passes, first stage never below one day. The regrow interval is not shortened.
+- **Professions.** Tiller ×1.10 on raw crops, Agriculturist +0.10 growth speed, Artisan ×1.40 on processed goods; the dashboard toggles them independently.
+- **Processing is separate.** Wine 3× fruit base, juice 2.25× vegetable base, jelly/pickles 2× + 50, beer/ale/coffee/tea fixed. Machine days: keg 7, jar 3, cask 56. Per-tile processed numbers assume unlimited machine throughput; the artisan panel is the machine-bound view.
 
-## Assumptions and caveats
+## Data and validation
 
-- 28-day seasons; planting day 1; Farming level 10; deluxe fertilizer for the
-  headline raw scenario; standard farm outdoor soil only; 3,427 tillable tiles
-  for farm-scale figures.
-- Greenhouse, Ginger Island, winter-only outdoor crops, and year-round crops in
-  the seasonal rankings are excluded. Year-round crops (Tea Leaves, Fiber,
-  Cactus Fruit) use a separate 112-day group.
-- No Seed Maker: Ancient Fruit and 15 other rows have no gold seed price (16
-  total: 7 SVE, 9 vanilla) and are gross-only. Two of those, Powdermelon and
-  Void, are also winter-only and out of the outdoor window.
-- The 7 SVE crops without a gold seed price are Ancient Ferns, Fungus, Gold
-  Carrot, Shrub, Slime, Stalk, and Void. Five SVE crops are net-ranked:
-  Butternut Squash, Cucumber, Joja Berry, Joja Veggie, Sweet Potato.
-- SVE numbers are single-source from the pinned mod repository; the SVE Fandom
-  wiki is unreachable from this environment. Treat SVE rows as strong but not
-  independently cross-checked.
-- Fertilizer purchase cost, scarecrow/sprinkler overhead, and labor are not
-  charged. Deluxe fertilizer is a scenario axis, not a cost line.
-- Outputs are deterministic expectations: no RNG draws, no daily-luck double
-  harvests, no variance intervals.
-
-## Data sources and versions
-
-| Source | Version | Used for |
+| Source | Snapshot | Used for |
 | --- | --- | --- |
-| [Stardew Valley Wiki — Crops](https://stardewvalleywiki.com/Crops) | revid:193979 | Vanilla crop fields and printed gold/day oracle |
-| [Stardew Valley Wiki — Fertilizer](https://stardewvalleywiki.com/Fertilizer) | revid:194274 | Quality probability tables |
-| [Stardew Valley Wiki — Farm_Maps](https://stardewvalleywiki.com/Farm_Maps) | revid:195262 | 3,427 tillable tiles |
-| [SVE 1.15.11](https://github.com/FlashShifter/StardewValleyExpanded/tree/7481ed586043802876d047d09aeaa3a6b7834858) | commit `7481ed586043802876d047d09aeaa3a6b7834858` | SVE crops, objects, shops, icon sheets |
+| [Stardew Valley Wiki — Crops](https://stardewvalleywiki.com/Crops) | revid:193979 | Vanilla crop fields and the printed gold/day oracle |
+| [Stardew Valley Wiki — Fertilizer](https://stardewvalleywiki.com/Fertilizer) | revid:194274 | Quality probability tables per Farming level |
+| [Stardew Valley Wiki — Farm Maps](https://stardewvalleywiki.com/Farm_Maps) | revid:195262 | 3,427 tillable tiles on the standard farm |
+| [SVE 1.15.11](https://github.com/FlashShifter/StardewValleyExpanded/tree/7481ed586043802876d047d09aeaa3a6b7834858) | commit `7481ed5` | SVE crops, objects, shop prices, icon sheets |
 
-Raw snapshots live under `data/raw/` with sha256 hashes; the SVE commit and
-version are recorded in `data/raw/sve/meta.json`. Validation result:
-**32 checked, 32 passed, 0 failed, 7 skipped** (`no_seed_price`), plus **5
-alternative-variant WARNs** (Joja seed, irrigated rice, mature cactus, and
-free-seed scenarios that the model does not rank). Schema and coverage pass;
-details in `data/processed/validation_report.md`.
+Raw snapshots and sha256 hashes live in `data/raw/`; the SVE version and commit are in `data/raw/sve/meta.json`. The vanilla simulator reproduces the wiki's printed gold/day: **32 checked, 32 passed, 0 failed, 7 skipped** because those seeds have no gold price, plus 5 alternative-variant warnings for Joja seed, irrigated rice, mature cactus, and free-seed cases. Details: `data/processed/validation_report.md`.
 
-## Reproduce
+The SVE wiki is unreachable from this environment (Cloudflare 403), so SVE rows come from the pinned mod repository and are marked `single-source`. Twelve SVE crops are included; five have a gold seed price and enter the net ranking.
+
+## Run it
+
+### Dashboard only (no install)
+
+Open `dashboard/index.html` in a browser. Or:
+
+```bash
+xdg-open dashboard/index.html   # Linux
+open dashboard/index.html       # macOS
+```
+
+### Reproduce the pipeline
+
+Requires Python 3.14 and network access for the two fetch steps.
 
 ```bash
 python3 -m venv .venv
 .venv/bin/pip install -r requirements.txt
 
-.venv/bin/python -m scripts.fetch            # only network step for raw data
-.venv/bin/python -m scripts.build_dataset
-.venv/bin/python -m scripts.parse_quality
-.venv/bin/python -m scripts.fetch_icons      # network: wiki/SVE icon assets
+.venv/bin/python -m scripts.fetch            # Wikipedia + SVE repository snapshots
+.venv/bin/python -m scripts.build_dataset    # data/processed/crops.{csv,json}
+.venv/bin/python -m scripts.parse_quality    # quality_ev.csv
+.venv/bin/python -m scripts.fetch_icons      # wiki and mod icon assets
 .venv/bin/python -m scripts.validate         # must exit 0
-.venv/bin/python -m scripts.export_dashboard
+.venv/bin/python -m scripts.export_dashboard # dashboard/data.js
 .venv/bin/python -m scripts.export_charts    # analysis/*.png
-
-.venv/bin/pytest -q
-open dashboard/index.html
 ```
 
-The dashboard is offline: no CDN, no runtime fetch, no external fonts. Data is
-loaded from `dashboard/data.js` via `window.CROP_DATA`, and ECharts is vendored.
+### Tests
 
-## Outputs
+```bash
+.venv/bin/pytest -q
+```
 
-| Path | Contents |
-| --- | --- |
-| `dashboard/index.html` | Offline interactive dashboard with filters and drilldown |
-| `data/processed/summary.csv` | Primary raw scenario, one row per crop-season |
-| `data/processed/crops.csv`, `crops.json` | Full crop dataset with provenance |
-| `data/processed/validation_report.md` | Wiki gold/day comparison and failures |
-| `data/processed/quality_ev.csv` | Quality probability table at every Farming level |
-| `analysis/01-ranking.png` | Spring raw net ranking, top 15 |
-| `analysis/02-timeline.png` | Cumulative net by day, top 3 spring crops |
-| `analysis/03-quality.png` | Quality distribution and EV at Farming 10 |
-| `analysis/04-artisan.png` | Top 10 keg uplifts per machine-day |
+The suite covers parsers with saved snapshots, model edge cases, wiki validation, dashboard data parity between Python and JavaScript, icon coverage, and chart outputs. Current snapshot: 112 tests passing.
 
-## Out of scope
+## Limitations
 
-Greenhouse and Ginger Island; winter-only crops on the standard farm; Seed
-Maker economics; other mods; RNG variance and confidence intervals; labor,
-fertilizer, scarecrow, and sprinkler costs; Joja-versus-Pierre seed pricing
-beyond the base shop price.
+- 28-day seasons, planting day 1, Farming 10, deluxe fertilizer for the headline scenario, standard farm outdoor soil only, 3,427 tillable tiles.
+- Greenhouse, Ginger Island, winter-only outdoor crops, and year-round crops in the seasonal rankings are excluded. Year-round crops (Tea Leaves, Fiber, Cactus Fruit) have a separate 112-day group.
+- 16 rows have no gold seed price (9 vanilla, 7 SVE), including Ancient Fruit and the SVE barter/drop seeds. They are gross-only with a `seed cost unknown` flag; a zero seed cost would invent a marketplace fact.
+- No Seed Maker economics. Fertilizer purchase cost, scarecrow/sprinkler overhead, and labor are not charged.
+- Processed per-tile figures assume unlimited kegs/jars; the artisan panel isolates the machine-bound view.
+- SVE numbers are single-source. Fertilizer and Joja-price alternatives are reported as warnings, not modeled as ranking rows.
+- Outputs are deterministic expectations: no RNG variance, daily-luck double harvests, or confidence intervals.
 
-## Icon provenance
+## Project layout
 
-Crop icons are 16×16 or 32×32 game and SVE mod assets, fetched from the wiki
-and the SVE repository; SVE produce icons are sliced from spritesheets at the
-indices declared in `Data/Objects`. All 58 crops have an icon (0 missing). They
-are used here for personal, non-commercial research and remain the property of
-their respective authors. The visual contact sheet is
-`docs/review/icons-contact-sheet.png`.
+```
+dashboard/            offline HTML/CSS/JS app, data.js, vendored ECharts, icons
+data/raw/             pinned snapshots: wiki wikitext, SVE JSON, sha256 metadata
+data/processed/       crops.csv/json, summary.csv, quality_ev.csv, validation report
+scripts/              fetch, parsers, model, validator, exporters, icon fetcher
+analysis/             four static PNG charts
+docs/                 spec, implementation plan, screenshots, icon contact sheet
+tests/                pytest suite plus the Python↔JS parity test
+```
+
+## License
+
+No license is declared yet. The code is not granted for reuse until a `LICENSE` file is added. Game assets and SVE assets used for icons remain the property of ConcernedApe and the SVE authors; this repository uses them only for a non-commercial research artifact. If you plan to publish, add a license for the code (MIT is a common choice) and keep the asset notice separate.
+
+## Acknowledgements
+
+Crop data and validation oracle: [Stardew Valley Wiki](https://stardewvalleywiki.com/). Expanded content and assets: [Stardew Valley Expanded](https://github.com/FlashShifter/StardewValleyExpanded) by FlashShifter. Stardew Valley is by ConcernedApe.
