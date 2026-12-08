@@ -6,6 +6,11 @@
 
 Most crop guides compare raw sell prices. This project simulates the whole planting: seed cost per cycle, the days a tile is actually occupied, multi-season windows, regrow intervals, extra produce, quality rolls, Speed-Gro, professions, and keg/jar/cask processing. The planner turns those numbers into a concrete answer for your own save: date, gold, and free tiles in, recommended crop mix and expected profit out. Every number is traceable to a pinned snapshot: Stardew Valley Wiki revisions and a specific SVE commit.
 
+> [!TIP]
+> Open `dashboard/index.html` — the planner is the first block. No install, no server, no runtime requests.
+
+Snapshot: 58 crops (46 vanilla + 12 SVE) · 32/32 wiki gold/day checks · 114 tests.
+
 ## At a glance
 
 Deluxe fertilizer, Farming 10, standard farm outdoor soil, net gold per day per tile. Use the dashboard's `Mod` filter to switch between the base game and SVE.
@@ -32,9 +37,9 @@ The 84-day entries are multi-season crops, not 28-day crops: they are planted in
 
 The planner answers the practical question: *I am on day D with G gold and T free tiles — what should I plant for the rest of the season?* It uses the same pinned data pack as the charts, so there is no second model to drift.
 
-![Planner: date, gold, tiles, fertilizer, SVE and processing inputs; recommended mix, expected net, seed cost, ROI, and single-crop alternatives](docs/images/planner.png)
+![Planner: 50,000 gold and 100 tiles in spring with SVE on; the recommended mix is Joja Veggie x12 plus Cucumber x88 for 181,114 gold net](docs/images/planner.png)
 
-Inputs: season and day, gold available, free tiles, fertilizer, Deluxe Speed-Gro, include SVE, processing mode (raw, keg, keg + aged, jar), and professions (Tiller / Agriculturist / both, plus Artisan for processed goods). Output: a recommended tile allocation, expected net after seeds, seed cost, ROI, and the best single-crop alternatives.
+Inputs: season and day, gold available, free tiles, fertilizer, Deluxe Speed-Gro, include SVE, processing mode (raw, keg, keg + aged, jar), and professions (Tiller / Agriculturist / both, plus Artisan for processed goods). Output: a recommended tile allocation, expected net after seeds, seed cost, ROI, and the best single-crop alternatives. The screenshot uses 50,000g, 100 tiles, spring day 1, SVE on: **Joja Veggie ×12 + Cucumber ×88**, 49,800g seed cost, **181,114.62g net**, ROI 3.64×.
 
 The allocation is a near-optimal 2-crop search, not a global integer solver: it evaluates single-crop all-in plans plus the budget/slots vertices for every crop pair, then picks the best total. The budget is seed-only; fertilizer and machine costs are not charged, and processed mode assumes enough kegs/jars for every harvest. Crops with no gold seed price are excluded because a zero-cost seed would invent a marketplace fact.
 
@@ -42,7 +47,7 @@ The allocation is a near-optimal 2-crop search, not a global integer solver: it 
 
 Open `dashboard/index.html` directly in a browser. It is fully offline: no server, no CDN, no runtime requests. Filters cover season, mod, fertilizer, Speed-Gro, profession, processing, and net/gross; clicking a crop opens its price and harvest breakdown.
 
-Screenshots below use the **Vanilla** filter unless labeled otherwise.
+Screenshots below use the **Vanilla** filter unless labeled otherwise. The planner above has its own inputs and does not change these ranking filters.
 
 ### Vanilla ranking
 
