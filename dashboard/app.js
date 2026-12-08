@@ -140,9 +140,9 @@
       gold: true
     });
     cards.push({
-      label: "Top net / season / tile",
+      label: "Top net / planting / tile",
       value: seasonNet ? fmt(seasonNet.net) : "—",
-      sub: seasonNet ? esc(seasonNet.crop.name) + " · " + seasonLabel(state.season) : "No net-ranked crop"
+      sub: seasonNet ? esc(seasonNet.crop.name) + " · " + seasonNet.sim.windowDays + " days" : "No net-ranked crop"
     });
     cards.push({
       label: "Best artisan uplift / day",
@@ -184,13 +184,14 @@
       var unknown = row.seedKnown ? "" :
         '<span class="chip warn">seed cost unknown</span>';
       var yearRound = row.crop.yearRound ? '<span class="chip">year-round</span>' : "";
+      var windowChip = row.sim.windowDays > 28 ? '<span class="chip">' + row.sim.windowDays + "d</span>" : "";
       return '<div class="rank-row" tabindex="0" role="button" data-id="' + esc(row.crop.id) +
         '" aria-label="' + esc(row.crop.name) + ", " + fmt(row.value) + ' gold per day">' +
         '<input type="checkbox" aria-label="Plot ' + esc(row.crop.name) +
         ' in the timeline"' + (selected.has(row.crop.id) ? " checked" : "") + ">" +
         '<span class="pos">' + (index + 1) + "</span>" +
         '<img src="' + esc(row.crop.icon) + '" alt="" loading="lazy">' +
-        '<span class="name">' + esc(row.crop.name) + unknown + yearRound + "</span>" +
+        '<span class="name">' + esc(row.crop.name) + windowChip + unknown + yearRound + "</span>" +
         '<span class="bar-track"><span class="bar" style="width:' + width.toFixed(1) +
         "%;background:" + (row.value < 0 ? "var(--c2)" : "var(--accent)") + '"></span></span>' +
         '<span class="value">' + fmt(row.value) + "</span></div>";
@@ -500,7 +501,7 @@
       "net per tile: " +
       ["h1", "h2", "h3", "h4"].map(function (cls, i) {
         return '<span class="swatch" style="background:' +
-          ["#6E8C77", "#5B8570", "#2F6B4F", "#1F4A37"][i] + '"></span>' +
+          ["#CFE3EE", "#8FBFD6", "#4F91B5", "#1F5F85"][i] + '"></span>' +
           (i === 0 ? "low" : i === 3 ? "high" : "");
       }).join(" ") +
       ' <span class="swatch" style="background:var(--c2)"></span>negative' +

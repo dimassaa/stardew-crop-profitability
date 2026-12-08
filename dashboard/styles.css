@@ -262,10 +262,10 @@ table.heat td {
   font-weight: 700;
 }
 
-td.h1 { background: #6E8C77; }
-td.h2 { background: #5B8570; }
-td.h3 { background: #2F6B4F; }
-td.h4 { background: #1F4A37; }
+td.h1 { background: #CFE3EE; }
+td.h2 { background: #8FBFD6; }
+td.h3 { background: #4F91B5; }
+td.h4 { background: #1F5F85; }
 td.hneg { background: var(--c2); }
 table.heat td.hna { background: var(--bg); border: 1px dashed var(--grid); color: var(--muted); font-weight: 500; }
 
