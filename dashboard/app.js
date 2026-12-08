@@ -222,8 +222,11 @@
     });
 
     if (state.metric === "net") {
-      var hidden = P.meta.gaps.missingSeedPrice.length;
-      note.textContent = hidden + " crops have no seed price and are excluded from net. " +
+      var hidden = P.meta.gaps.missingSeedPrice.filter(function (id) {
+        var crop = byId[id];
+        return crop && (state.mod === "all" || crop.mod === state.mod);
+      }).length;
+      note.textContent = hidden + " crops have no seed price in this filter and are excluded from net. " +
         "Switch metric to Gross to rank them with a visible flag.";
     } else {
       note.textContent = "Gross mode lists only crops with an unknown seed cost; " +
